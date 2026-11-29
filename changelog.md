@@ -1,5 +1,23 @@
 # 更新记录
 
+## 2026-11-29 漏网之鱼归类：昨日 11-28 日志 5 主域补录（自动化轮）
+
+- 数据来源：`log/clashx-meta-log/2026-11-28_11-12-38`（昨日日期前缀，`cp -R` 自 `~/.config/clash.meta/logs`，只读源不做 mv/rm；4 个文件：`clashx.log` / `clashx_core_28_11-12-49.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`）。同步准备：`git fetch` 见远程 `e41812d..c9c4606`（bot 的 reject.yaml 自动合并），`pull --rebase` 快进后双向 `0  0`。
+- 提取量：候选域名 28 个（`match Match` 21 / `oc-cn-domain` 7），主域归并 23 个；公网裸 IP 2 个（`1.1.1.1` / `8.8.8.8`）；skip-list 命中 0（`# skipped` 空）；manual 命中 0；伪域名 0、探针 0、私有 IP 0。
+- `check_coverage` 首轮判定：covered 20 / uncovered 5（brand-anchor 3，均为 `nic.me` 的 `rdap.nic.*` 兄弟域）。
+- 补录明细（4 主域 5 个域名，2 文件）：
+  - **`sina.com.cn`** → `cn.yaml` 新增「新浪 / Sina（2026-11-28 漏网之鱼补录）」组。命中 `money.finance.sina.com.cn`(22)，进程 `Python`，类别 `oc-cn-domain`（命中即国内直连）。归属依据：AGENTS.md「.cn 域名归国内直连侧」+ 2026-10-28 `.cn` 拆分口径（`.cn` 规则已从 `direct.yaml` 拆入 `cn.yaml`）+ 新浪财经为国内站点；`sinaimg.cn`（新浪图床）已在 `cn.yaml:51`，本轮为同厂商主站补齐。同库无其他文件含 `sina.com.cn` 子域规则，无主域宽覆盖冲突。
+  - **`codebuff.com` + `freebuff.com`** → `direct.yaml`「AI 服务 / 工具（原 direct-ai.yaml 并入，2026-11-22）」组追加。命中 `www.codebuff.com`(36) / `codebuff.com`(4) / `freebuff.com`(12)，进程 `freebuff` / `node`；`www.codebuff.com` 页面标题为「Freebuff: The free coding agent」（同一产品线）。归属依据：本机 `curl --noproxy '*'` 直连探测 `codebuff.com` 301→`www.` 200 / 0.57s、`freebuff.com` 200 / 1.59s，属可稳定直连杂项 → `direct.yaml`（同 `inputsource.pro` 的直连探测先例）。
+  - **`postgresql.org`** → `direct.yaml`「开源项目 / 开发者资源（2026-11-25 漏网之鱼补录）」组追加。命中 `www.postgresql.org`(12)，进程 `2.1.332`。归属依据：PostgreSQL 官方文档站，与同组 go-licenses / opencode 拉取 license、module 元数据性质相同；本机直连探测 200 / 1.67s。
+  - **`rdap.nic.me`** → `direct.yaml` 新增「域名查询 / RDAP（2026-11-28 漏网之鱼补录）」组，规则 `DOMAIN,rdap.nic.me`（精确主机）。命中 `rdap.nic.me`(1)，进程 `curl`。归属依据：判据 1——库内已有 `DOMAIN,rdap.nic.download` / `rdap.nic.fit` / `rdap.nic.ms`（`.me` 注册局 Identity Digital 的 RDAP 端点），品牌标签 `nic` 逐字符相同，零歧义补录；与 `.me` 主域无关，故不加 `nic.me` 后缀规则（会误覆盖他人 `*.nic.me`）。
+- 未收录及原因：
+  - covered 20 主域整批跳过（`hf.space` → proxy.yaml:1240、`usemagpie.ai` → proxy.yaml:1282、`openrouter.ai` → direct.yaml:410、`qlogo.cn` / `qpic.cn` / `weixin.com` / `wechatpay.cn` → wechat.yaml:10/11/4/15、`eastmoney.com` → direct.yaml:351、`jsdelivr.net` → direct.yaml:18、`estk.me` → proxy.yaml:1212、`workbuddy.ai` → cn-global.yaml:22、`models.dev` → proxy.yaml:1223、`inputsource.pro` → direct.yaml:437、`rdap.org` / `identitydigital.services` → direct.yaml:226/227、`tavily.com` → proxy.yaml:1245、`opencode.ai` → proxy.yaml:1217、`agnes-ai.com` → direct.yaml:408）。其中 `wx.qlogo.cn` / `shortcloud.weixin.com` / `mmbiz.qpic.cn` / `www.workbuddy.ai` / `money.finance.sina.com.cn`(补录前) / `gtimg.wechatpay.cn` 为 `oc-cn-domain` 类别，主域多已被既有 `DOMAIN-SUFFIX` 覆盖（规则集先于本地 yaml 匹配，非规则缺失），按 skill 第 7 节整批跳过。
+  - 裸 IP `1.1.1.1` / `8.8.8.8` 均已被 `dns.yaml:4/2` 覆盖，无新增。
+  - 本轮无广告/追踪类新主域、无伪域名/探针族命中、无 `manual-review` 命中。
+- 待人工确认：无新增（`issues-domain.md` 维持 0 项，skip-list `manual` 新增 0，skip-list 无新增/移除项）。
+- 自检结果：`find_duplicates` 跨文件重复 0、intra-file 重复 0，退出码 0（历史基线 `settings.crashlytics.com` 与 `config.yaml` 噪声均已不在报告内）；`direct.yaml` / `cn.yaml` `yaml.safe_load` 通过（pyyaml 解释器）；补录后 `check_coverage` 复核 `codebuff.com` / `freebuff.com` / `postgresql.org` / `sina.com.cn` 均 COVERED，`rdap.nic.me` 按预期仍显示 UNCOVERED（输入为 `.me` 主域，实测规则为精确主机，与既有 `rdap.nic.download` 同形态）。
+- Git：main 提交 → push → 校验 `0  0`。
+
 ## 2026-11-28 skill 活文档同步：修正 11-28 两轮整合遗留的已删文件失效引用
 
 - 背景：2026-11-28 两轮规则文件整合（7 国内厂商 + proxy-ai → `cn.yaml` / `proxy.yaml`；line / fin-media → `social.yaml`、nvidia → `proxy.yaml`、hk-broker → `hk-bank` 改名 `hk.yaml`）后，skill 活文档与脚本示例仍指向已删文件。只修「活文档 / 活示例」（下一轮 Agent 会照抄执行的部分），历史记录（memory 日志、`trigger_eval.py` 回归夹具、skip-list 注释、AGENTS.md 判据 5/166 行历史叙述）保持原样。

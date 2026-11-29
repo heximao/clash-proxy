@@ -75,6 +75,10 @@ payload:
   - DOMAIN-SUFFIX,feelgood.cn
   - DOMAIN-SUFFIX,rzzx.com.cn
 
+# === 新浪 / Sina（2026-11-28 漏网之鱼补录）===
+# money.finance.sina.com.cn（新浪财经行情接口，Python 进程 ×22，oc-cn-domain 命中即国内直连）
+  - DOMAIN-SUFFIX,sina.com.cn
+
 # === 爱思助手 / StartCom 证书端点（2026-11-01 漏网之鱼补录）===
   - DOMAIN-SUFFIX,i4.cn
   - DOMAIN-SUFFIX,i5.cn

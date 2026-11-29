@@ -347,6 +347,10 @@ payload:
   - DOMAIN,rdap.nic.download
   - DOMAIN,rdap.registry.cloud
 
+# === 域名查询 / RDAP（2026-11-28 漏网之鱼补录）===
+# rdap.nic.me：agent 自用 RDAP 端点（判据 1 同标签 TLD 变体，已有 rdap.nic.download / .fit / .ms）
+  - DOMAIN,rdap.nic.me
+
 # === 东方财富 / 东方财富证券（2026-10-23 漏网之鱼补录）===
   - DOMAIN-SUFFIX,eastmoney.com
   - DOMAIN-SUFFIX,eastmoneysec.com
@@ -413,6 +417,10 @@ payload:
   - DOMAIN-SUFFIX,minimax.io
   - DOMAIN-SUFFIX,aihubmix.com
   - DOMAIN-SUFFIX,ccswitch.io
+# 2026-11-28 漏网之鱼补录：Codebuff / Freebuff AI 编程代理（进程 freebuff / node，www.codebuff.com 标题
+# 「Freebuff: The free coding agent」），本机直连探测 codebuff.com 301→www 200 / 0.57s、freebuff.com 200 / 1.59s
+  - DOMAIN-SUFFIX,codebuff.com
+  - DOMAIN-SUFFIX,freebuff.com
 
 # === 开源项目 / 开发者资源（2026-11-25 漏网之鱼补录）===
 # go-licenses / curl 拉取 license 与 module 元数据（gopkg.in、k8s.io、go.yaml.in、dario.cat、opentelemetry.io、ffmpeg.org、videolan.org、mpg123.de），本机直连探测 200/30x
@@ -426,6 +434,8 @@ payload:
   - DOMAIN-SUFFIX,videolan.org
   - DOMAIN-SUFFIX,mpg123.de
   - DOMAIN-SUFFIX,ipsw.me
+# 2026-11-28 漏网之鱼补录：PostgreSQL 官方站（www.postgresql.org ×12，进程 2.1.332），本机直连探测 200 / 1.67s
+  - DOMAIN-SUFFIX,postgresql.org
 
 # === Airbnb 中国站（2026-11-25 漏网之鱼补录）===
 # airbnb.cn / f02aa.airbnb.cn 命中 oc-cn-domain（国内可达），.cn 域名归 direct
