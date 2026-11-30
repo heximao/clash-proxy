@@ -36,11 +36,10 @@ clash-proxy 的域名来自真实的网络访问请求，按厂商与服务分�
 | **meta.yaml** | Facebook、Instagram、WhatsApp、Threads、Meta Muse |
 | **microsoft.yaml** | Microsoft 服务（Office、Azure 等） |
 | **openai.yaml** | OpenAI（ChatGPT、API 等） |
-| **proxy.yaml** | 需代理的杂项域名（含需代理的 AI 服务、NVIDIA 等） |
+| **proxy.yaml** | 需代理的杂项域名（含需代理的 AI 服务、Telegram、NVIDIA 等） |
 | **reject.yaml** | 广告/追踪/恶意软件拦截（推荐设置 reject） |
 | **social.yaml** | Reddit、Discord、Pinterest、LINE / Naver、财经媒体（道琼斯、SeekingAlpha 等） |
 | **streaming.yaml** | 流媒体（Netflix、Spotify、Pornhub、Disney+、Twitch 等） |
-| **telegram.yaml** | Telegram |
 | **us-bank.yaml** | 美国银行，建议优先直连 |
 | **us-broker.yaml** | 美股券商，建议优先直连 |
 | **us-payment.yaml** | 美国支付（PayPal、Wise 等） |

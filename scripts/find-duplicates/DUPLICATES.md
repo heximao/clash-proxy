@@ -1,6 +1,6 @@
 # Duplicate Rules Report
 
-Scanned 27 YAML files; skipped: config.yaml, reject.yaml
+Scanned 26 YAML files; skipped: config.yaml, reject.yaml
 
 Rules appearing in more than one file:
 

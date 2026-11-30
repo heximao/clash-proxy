@@ -6051,6 +6051,165 @@
     "DOMAIN-SUFFIX,deepmind.com": [
       "proxy.yaml"
     ],
+    "IP-CIDR,5.28.195.2/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,91.105.192.0/23,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,91.108.0.0/16,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,95.161.64.0/20,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,109.239.140.0/24,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,149.154.160.0/20,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,185.76.151.0/24,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,194.221.250.50/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,2.0.0.0/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,4.0.0.0/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,7.0.0.0/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,9.0.0.0/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,11.0.0.0/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,16.70.234.12/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,16.118.242.12/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,16.198.43.13/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,16.230.92.13/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,32.86.68.13/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,48.86.68.13/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,48.230.217.12/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,128.67.18.155/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,128.230.63.138/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,160.146.13.152/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,208.0.248.163/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,208.21.101.13/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,208.21.226.12/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,208.26.193.137/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,208.53.150.13/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,208.69.234.12/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,208.85.68.13/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,208.117.242.12/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,208.133.76.13/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,208.149.35.13/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,208.149.41.14/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,208.149.166.13/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,208.165.250.12/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,208.197.43.13/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,208.229.92.13/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,208.229.217.12/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,208.245.51.13/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,208.37.188.5/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,208.53.147.5/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,208.229.220.5/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR6,2001:67c:4e8::/48,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR6,2001:b28:f23c::/47,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR6,2001:b28:f23f::/48,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR6,2a0a:f280::/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,t.me": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,tdesktop.com": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,telegra.ph": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,telegram.me": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,telegram.org": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,telesco.pe": [
+      "proxy.yaml"
+    ],
     "DOMAIN-SUFFIX,redd.it": [
       "social.yaml"
     ],
@@ -6347,183 +6506,6 @@
     ],
     "IP-CIDR,35.186.224.47/32,no-resolve": [
       "streaming.yaml"
-    ],
-    "IP-CIDR,5.28.195.2/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,91.105.192.0/23,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,91.108.4.0/22,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,91.108.0.0/16,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,91.108.8.0/21,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,91.108.16.0/21,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,91.108.56.0/22,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,91.108.56.187/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,95.161.64.0/20,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,109.239.140.0/24,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,149.154.160.0/20,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,185.76.151.0/24,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,194.221.250.50/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,2.0.0.0/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,4.0.0.0/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,7.0.0.0/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,9.0.0.0/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,11.0.0.0/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,16.70.234.12/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,16.118.242.12/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,16.198.43.13/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,16.230.92.13/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,32.86.68.13/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,48.86.68.13/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,48.230.217.12/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,128.67.18.155/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,128.230.63.138/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,160.146.13.152/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,208.0.248.163/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,208.21.101.13/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,208.21.226.12/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,208.26.193.137/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,208.53.150.13/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,208.69.234.12/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,208.85.68.13/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,208.117.242.12/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,208.133.76.13/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,208.149.35.13/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,208.149.41.14/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,208.149.166.13/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,208.165.250.12/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,208.197.43.13/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,208.229.92.13/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,208.229.217.12/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,208.245.51.13/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,208.37.188.5/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,208.53.147.5/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR,208.229.220.5/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR6,2001:67c:4e8::/48,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR6,2001:b28:f23c::/47,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR6,2001:b28:f23f::/48,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR6,2001:b28:f23d::/48,no-resolve": [
-      "telegram.yaml"
-    ],
-    "IP-CIDR6,2a0a:f280::/32,no-resolve": [
-      "telegram.yaml"
-    ],
-    "DOMAIN-SUFFIX,t.me": [
-      "telegram.yaml"
-    ],
-    "DOMAIN-SUFFIX,tdesktop.com": [
-      "telegram.yaml"
-    ],
-    "DOMAIN-SUFFIX,telegra.ph": [
-      "telegram.yaml"
-    ],
-    "DOMAIN-SUFFIX,telegram.me": [
-      "telegram.yaml"
-    ],
-    "DOMAIN-SUFFIX,telegram.org": [
-      "telegram.yaml"
-    ],
-    "DOMAIN-SUFFIX,telesco.pe": [
-      "telegram.yaml"
     ],
     "DOMAIN-SUFFIX,chase.com": [
       "us-bank.yaml"
@@ -6829,7 +6811,6 @@
     "proxy.yaml": [],
     "social.yaml": [],
     "streaming.yaml": [],
-    "telegram.yaml": [],
     "us-bank.yaml": [],
     "us-broker.yaml": [],
     "us-payment.yaml": [],

@@ -1,5 +1,19 @@
 # 更新记录
 
+## 2026-11-30 telegram.yaml 并入 proxy.yaml：先删 6 条冗余 IP 再合并（用户指令）
+
+- 背景：用户要求先处理 `telegram.yaml` 中被同文件更宽网段完全包住的 6 条 IP 规则，再把处理后的文件并入 `proxy.yaml`，减少一个规则文件，同时保证匹配结果不变。
+- 冗余删除（脚本用 `ipaddress` 逐条验证子网包含关系，非字符串匹配）：
+  - 5 条 IPv4：原 `telegram.yaml:4` / `:6` / `:7` / `:8` / `:9` 均完整落在原 `:5` 的 /16 内（Telegram 名下大网段），删除后匹配结果不变；
+  - 1 条 IPv6：原 `telegram.yaml:54` 的 /48 完整落在原 `:52` 的 /47 内；
+  - 删除后复查：剩余 47 条 IP 规则两两之间不再存在包含关系，影子规则 0 条。
+- 合并明细：剩余 53 条规则（47 条 IP + 6 条域名后缀）按原顺序追加到 `proxy.yaml` 尾部，新增组头 `# === Telegram（2026-11-30 由 telegram.yaml 并入）===`；`proxy.yaml` 规则数 1062 → 1115。合并前核对：与 `proxy.yaml` 既有规则零 IP 重叠、零域名重复。
+- 文件删除：`git rm telegram.yaml`；原文件 59 条规则中 6 条冗余删除、53 条全部转移，无内容丢失。
+- 文档同步：README「规则文件」表删 `telegram.yaml` 行，`proxy.yaml` 说明补充 Telegram；`.agents/skills/fill-domains-from-log/SKILL.md` 主题文件示例 `telegram.yaml` → `youtube.yaml`；`AGENTS.md` 无 `telegram.yaml` 引用，无需改动。
+- 未处理：本地未跟踪 `config.yaml` 运行副本仍保留 `telegram` rule-provider 与「电报」策略组；该文件只是运行配置副本，改它不影响正在运行的 ClashX Meta。运行配置需手动删除 telegram provider、「电报」组和 `RULE-SET,telegram,电报` 行后，Telegram 才会随 `RULE-SET,proxy,PROXY` 走 PROXY 组。
+- 自检结果：合并后、删除 `telegram.yaml` 前，`find_duplicates` 曾报 53 条跨文件重复（同一份规则同时存在于两文件，属预期中间态）；`git rm telegram.yaml` 后重跑为跨文件 0 / 文件内 0，退出码 0，`DUPLICATES.md` / `duplicates.json` 已同步更新。`proxy.yaml` `yaml.safe_load` 通过，Telegram 组 53 条、组内影子规则 0。
+- Git：同步准备 `git fetch` 见远程 `978b80c`（bot 的 reject.yaml 自动合并）→ `pull --rebase` 快进 → 双向 `0 0`；main 提交（`proxy.yaml` + README + SKILL + changelog + 报告 + `telegram.yaml` 删除）→ push → 校验 `0 0`。
+
 ## 2026-11-29 漏网之鱼归类：昨日 11-28 日志 5 主域补录（自动化轮）
 
 - 数据来源：`log/clashx-meta-log/2026-11-28_11-12-38`（昨日日期前缀，`cp -R` 自 `~/.config/clash.meta/logs`，只读源不做 mv/rm；4 个文件：`clashx.log` / `clashx_core_28_11-12-49.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`）。同步准备：`git fetch` 见远程 `e41812d..c9c4606`（bot 的 reject.yaml 自动合并），`pull --rebase` 快进后双向 `0  0`。
