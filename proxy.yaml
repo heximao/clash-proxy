@@ -229,6 +229,8 @@ payload:
 # === 云服务 / CDN / 证书（原「Top blocked sites」组，2026-10-28 拆分）===
   - DOMAIN-SUFFIX,akamaihd.net
   - DOMAIN-SUFFIX,amazonaws.com
+  - DOMAIN-SUFFIX,amazonaws.com.cn
+  - DOMAIN-SUFFIX,a2z.com
   - DOMAIN-SUFFIX,aspnetcdn.com
   - DOMAIN-SUFFIX,awsstatic.com
   - DOMAIN-SUFFIX,cachefly.net
@@ -1355,3 +1357,11 @@ payload:
   - DOMAIN-SUFFIX,telegram.me
   - DOMAIN-SUFFIX,telegram.org
   - DOMAIN-SUFFIX,telesco.pe
+
+# === 海外站点 / 日本互联网服务（2026-11-30 漏网之鱼补录）===
+# ameba.jp：CyberAgent 旗下日本博客平台（stat100.ameba.jp ×1，firefox）；
+# livedoor.com：LY Corporation 旗下日本门户网站（blog.livedoor.com ×1）；
+# mbga.jp：DeNA 旗下 Mobage 日本手游平台（ava-a.sp.mbga.jp ×1）
+  - DOMAIN-SUFFIX,ameba.jp
+  - DOMAIN-SUFFIX,livedoor.com
+  - DOMAIN-SUFFIX,mbga.jp

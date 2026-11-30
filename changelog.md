@@ -1,5 +1,31 @@
 # 更新记录
 
+## 2026-11-30 漏网之鱼归类：昨日 11-29 日志 11 主域补录 + 2 无主端点裁决（自动化轮）
+
+- 数据来源：`log/clashx-meta-log/2026-11-29_07-06-25`（昨日日期前缀，`cp -R` 自 `~/.config/clash.meta/logs`，只读源不做 mv/rm；4 个文件：`clashx.log` / `clashx_core_29_07-06-38.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`）。同步准备：`git fetch` 见远程与本地一致，双向 `0  0`（本轮无 bot 新提交）。
+- 提取量：候选域名 35 个（`match Match` 22 / `oc-cn-domain` 13），主域归并 33 个；公网裸 IP 0 个；skip-list 命中 2（`plus.hisball.com` ×2 / `techvaso.com` ×2，均 skip 已裁决无主端点）；manual 命中 0；伪域名 0、探针 0、私有 IP 0。
+- `check_coverage` 判定：covered 19 / uncovered 14（brand-anchor 4 条对应 3 主域）。
+- 补录明细（11 主域 11 个域名，3 文件）：
+  - **`ibkr.com.cn`** → `us-broker.yaml`「盈透」组追加。命中 `www.ibkr.com.cn`(7)，类别 `oc-cn-domain`。判据 1 BRAND-ANCHOR：库内已有 `DOMAIN-SUFFIX,ibkr.com` @ us-broker.yaml:11，标签 `ibkr` 逐字符相同，`.com.cn` TLD 变体零歧义补录。
+  - **`amazonaws.com.cn`** → `proxy.yaml`「云服务 / CDN / 证书」组追加。命中 `lb-pspl-rawfile.s3.cn-north-1.amazonaws.com.cn`(2)，类别 `oc-cn-domain`（AWS 中国 S3）。判据 1 BRAND-ANCHOR：库内已有 `DOMAIN-SUFFIX,amazonaws.com` @ proxy.yaml:231，标签 `amazonaws` 逐字符相同，`.com.cn` TLD 变体零歧义补录。
+  - **`a2z.com`** → `proxy.yaml`「云服务 / CDN / 证书」组追加。命中 `redirect.prod.experiment.routing.cloudfront.aws.a2z.com`(1)，类别 `mm`，进程 `firefox`。归属依据：子域结构含 `cloudfront.aws`（AWS CloudFront 路由实验端点），`amazonaws.com` 已在同组，AWS 基础设施归代理。
+  - **`agnes-ai.cn`** → `direct.yaml`「AI 服务 / 工具」组追加。命中 `api.agnes-ai.cn`(1)，类别 `oc-cn-domain`。判据 1 BRAND-ANCHOR：库内已有 `DOMAIN-SUFFIX,agnes-ai.com` @ direct.yaml:412 + `DOMAIN-SUFFIX,agnes-ai.space` @ direct.yaml:413，标签 `agnes-ai` 逐字符相同，`.cn` TLD 变体零歧义补录。
+  - **`media-amazon.com`** → `direct.yaml`「CDN / 证书 / DNS」组追加。命中 `m.media-amazon.com`(8)，类别 `mm`，进程 `firefox`。判据 2 同厂商兄弟域：同组已有 `DOMAIN-SUFFIX,images-amazon.com` @ direct.yaml:122，Amazon 商品图片 CDN，同类基础设施。
+  - **`ssl-images-amazon.com`** → `direct.yaml`「CDN / 证书 / DNS」组追加。命中 `images-na.ssl-images-amazon.com`(6) + `images-fe.ssl-images-amazon.com`(1)，类别 `mm`，进程 `firefox`。判据 2 同厂商兄弟域：与 `images-amazon.com` 同为 Amazon SSL 图片 CDN。
+  - **`siege-amazon.com`** → `direct.yaml`「CDN / 证书 / DNS」组追加。命中 `static.siege-amazon.com`(1)，类别 `mm`，进程 `firefox`。Amazon 静态资源 CDN（SIEGE = Amazon 静态内容分发网关），判据 2 同厂商兄弟域。
+  - **`ke.com`** → `direct.yaml` 新增「贝壳找房 / Beike（2026-11-30 漏网之鱼补录）」组。命中 `sz.ke.com`(1)，类别 `oc-cn-domain`（国内可达），进程 `2.1.332`。归属依据：贝壳找房深圳站，国内房地产平台，AGENTS.md issues-domain 处置规则「agent 判定高度归属国内的域名归 direct.yaml」；不新建厂商文件。
+  - **`ameba.jp`** → `proxy.yaml` 新增「海外站点 / 日本互联网服务（2026-11-30 漏网之鱼补录）」组。命中 `stat100.ameba.jp`(1)，类别 `mm`。CyberAgent 旗下日本博客平台 Ameba，海外杂项归代理。
+  - **`livedoor.com`** → `proxy.yaml` 同组追加。命中 `blog.livedoor.com`(1)，类别 `mm`。LY Corporation 旗下日本门户网站 Livedoor，海外杂项归代理。
+  - **`mbga.jp`** → `proxy.yaml` 同组追加。命中 `ava-a.sp.mbga.jp`(1)，类别 `mm`。DeNA 旗下日本手游平台 Mobage，海外杂项归代理。
+- 未收录及原因：
+  - **`proigor.com`**（无主端点，skip 模式不归类）：NameCheap 注册 + Cloudflare NS + RDAP 无注册人实体 + A 记录解析至哈萨克斯坦 VPS（ps.kz PSKZ-HOSTING-VPS-ALA）+ 首页为占位页面（`<title>Random Page</title>` + 随机 hex 文本）+ 无进程信息（2 次命中）。同 antpeak/hibchr/zorvian 特征，已同步追加 skip-list（skip 模式），不进 issues-domain.md。
+  - **`tronlit.com`**（无主端点，skip 模式不归类）：NameCheap 注册 + Cloudflare NS + RDAP 无注册人实体 + A 记录解析至 Cloudflare IP（172.67.214.105 / 104.21.78.8）+ 首页空响应（HTTP 200 / 0 bytes）+ 无进程信息（1 次命中）。同 antpeak/hibchr/zorvian 特征，已同步追加 skip-list（skip 模式），不进 issues-domain.md。
+  - covered 19 主域整批跳过（`hf.space` → proxy.yaml、`openrouter.ai` → direct.yaml、`qlogo.cn` / `weixin.com` / `qpic.cn` / `weixinbridge.com` / `servicewechat.com` / `wechat.com` → wechat.yaml、`sina.com.cn` → cn.yaml、`usemagpie.ai` → proxy.yaml、`eastmoney.com` → direct.yaml、`codebuff.com` → direct.yaml、`models.dev` / `opencode.ai` → proxy.yaml、`agnes-ai.com` → direct.yaml、`freebuff.com` → direct.yaml、`inputsource.pro` → direct.yaml、`postgresql.org` → direct.yaml、`sensenova.cn` → direct.yaml）。其中 `wx.qlogo.cn` / `money.finance.sina.com.cn` / `shortcloud.weixin.com` / `mmbiz.qpic.cn` / `cube.weixinbridge.com` / `www.ibkr.com.cn`（补录前）/ `lb-pspl-rawfile.s3.cn-north-1.amazonaws.com.cn`（补录前）/ `api.agnes-ai.cn`（补录前）/ `sz.ke.com`（补录前）为 `oc-cn-domain` 类别，主域多已被既有 `DOMAIN-SUFFIX` 覆盖（规则集先于本地 yaml 匹配，非规则缺失），按 skill 第 7 节整批跳过。
+  - skip-list 命中 2 项（`plus.hisball.com` ×2 / `techvaso.com` ×2）均为历史已裁决无主端点，自动跳过。
+  - 本轮无广告/追踪类新主域、无伪域名/探针族命中、无 `manual-review` 命中、无 issues-domain 新增。
+- 自检结果：`find_duplicates.py` 报跨文件重复 0 / 文件内重复 0，退出码 0（`DUPLICATES.md` / `duplicates.json` 已同步更新）；`yaml.safe_load` 校验 `us-broker.yaml` / `proxy.yaml` / `direct.yaml` 均通过。
+- Git：同步准备 `git fetch` 双向 `0  0`（无 bot 新提交）；提交（`us-broker.yaml` + `proxy.yaml` + `direct.yaml` + `skip-list.txt` + `changelog.md` + `DUPLICATES.md` + `duplicates.json`）→ push → 校验 `0  0`。
+
 ## 2026-11-30 telegram.yaml 并入 proxy.yaml：先删 6 条冗余 IP 再合并（用户指令）
 
 - 背景：用户要求先处理 `telegram.yaml` 中被同文件更宽网段完全包住的 6 条 IP 规则，再把处理后的文件并入 `proxy.yaml`，减少一个规则文件，同时保证匹配结果不变。

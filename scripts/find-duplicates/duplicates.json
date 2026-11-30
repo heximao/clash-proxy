@@ -1299,6 +1299,15 @@
     "DOMAIN-SUFFIX,images-amazon.com": [
       "direct.yaml"
     ],
+    "DOMAIN-SUFFIX,media-amazon.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,ssl-images-amazon.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,siege-amazon.com": [
+      "direct.yaml"
+    ],
     "DOMAIN-SUFFIX,ip.la": [
       "direct.yaml"
     ],
@@ -1857,6 +1866,9 @@
     "DOMAIN-SUFFIX,agnes-ai.space": [
       "direct.yaml"
     ],
+    "DOMAIN-SUFFIX,agnes-ai.cn": [
+      "direct.yaml"
+    ],
     "DOMAIN-SUFFIX,openrouter.ai": [
       "direct.yaml"
     ],
@@ -1915,6 +1927,9 @@
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,inputsource.pro": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,ke.com": [
       "direct.yaml"
     ],
     "IP-CIDR,8.8.8.8,no-resolve": [
@@ -3337,6 +3352,12 @@
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,amazonaws.com": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,amazonaws.com.cn": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,a2z.com": [
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,aspnetcdn.com": [
@@ -6210,6 +6231,15 @@
     "DOMAIN-SUFFIX,telesco.pe": [
       "proxy.yaml"
     ],
+    "DOMAIN-SUFFIX,ameba.jp": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,livedoor.com": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,mbga.jp": [
+      "proxy.yaml"
+    ],
     "DOMAIN-SUFFIX,redd.it": [
       "social.yaml"
     ],
@@ -6679,6 +6709,9 @@
       "us-broker.yaml"
     ],
     "DOMAIN-SUFFIX,ibkr.com": [
+      "us-broker.yaml"
+    ],
+    "DOMAIN-SUFFIX,ibkr.com.cn": [
       "us-broker.yaml"
     ],
     "DOMAIN-SUFFIX,www.clientam.com": [

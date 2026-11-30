@@ -173,3 +173,7 @@ ketchjs.com skip:广告/追踪类（Ketch CMP JS cdn.ketchjs.com），整批不�
 ninetailed.co skip:广告/追踪类（Ninetailed 个性化/实验体验 API），整批不落盘
 mountain.com skip:广告/追踪类（MNTN 联网电视效果广告平台 px./gs./dx.mountain.com），整批不落盘
 pdst.fm skip:广告/追踪类（播客广告追踪前缀 cdn.pdst.fm），整批不落盘
+
+# --- 2026-11-30 automation 轮新裁决（11-29 日志）---
+proigor.com skip:无主端点（NameCheap 注册 + Cloudflare NS + 哈萨克斯坦 VPS ps.kz + 占位首页 "Welcome to proigor.com!" 随机 hex 文本 + 无进程，2 次命中），同 antpeak/hibchr/zorvian 特征，不归类
+tronlit.com skip:无主端点（NameCheap 注册 + Cloudflare NS + Cloudflare IP + 首页空响应 0 bytes + 无进程，1 次命中），同 antpeak/hibchr/zorvian 特征，不归类

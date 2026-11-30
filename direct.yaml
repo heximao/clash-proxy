@@ -120,6 +120,9 @@ payload:
   - DOMAIN-SUFFIX,crl.pki.goog
   - DOMAIN-SUFFIX,dns.alidns.com
   - DOMAIN-SUFFIX,images-amazon.com
+  - DOMAIN-SUFFIX,media-amazon.com
+  - DOMAIN-SUFFIX,ssl-images-amazon.com
+  - DOMAIN-SUFFIX,siege-amazon.com
   - DOMAIN-SUFFIX,ip.la
   - DOMAIN-SUFFIX,lancdns.com
   - DOMAIN-SUFFIX,msg.umengcloud.com
@@ -411,6 +414,7 @@ payload:
   - DOMAIN-SUFFIX,model.uprime.cc.cd
   - DOMAIN-SUFFIX,agnes-ai.com
   - DOMAIN-SUFFIX,agnes-ai.space
+  - DOMAIN-SUFFIX,agnes-ai.cn
   - DOMAIN-SUFFIX,openrouter.ai
   - DOMAIN-SUFFIX,openrouter.com
   - DOMAIN-SUFFIX,freemodel.dev
@@ -445,3 +449,7 @@ payload:
 # inputsource.pro：开源 Mac 输入法自动切换工具 InputSource Pro（进程名同名，GitHub runjuu/InputSourcePro），
 # 本机直连探测 200 / 0.85s，可稳定直连
   - DOMAIN-SUFFIX,inputsource.pro
+
+# === 贝壳找房 / Beike（2026-11-30 漏网之鱼补录）===
+# sz.ke.com ×1（进程 2.1.332，oc-cn-domain 类别），贝壳找房深圳站，国内房地产平台
+  - DOMAIN-SUFFIX,ke.com
