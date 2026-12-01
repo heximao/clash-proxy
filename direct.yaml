@@ -235,6 +235,31 @@ payload:
   - DOMAIN-SUFFIX,verisign.com
   - DOMAIN-SUFFIX,crt.sh
 
+# === 域名查询 / RDAP（2026-12-01 漏网之鱼补录）===
+# 进程 whois / curl，均为注册局 / RIR 的 whois·RDAP 端点：
+# verisign-grs.com（.com/.net 注册局 whois，判据 2 兄弟域 verisign.com 已在 :235）、
+# ripe.net（RIPE NCC，stat.ripe.net / rdap.db.ripe.net，与 :307-309 的 apnic/arin/iana 同组同类）、
+# registry.co（.CO Registry 官网 + RDAP，首页 title 实证）、hkirc.hk（香港域名注册局 whois）、
+# whois.twnic.net.tw（TWNIC whois，主域归并 net.tw 属启发式偏差，按实际域落精确规则）、
+# uniregistry.net / rrpproxy.net（注册商 whois）、
+# whois.nic.* 各 TLD 注册局 whois（判据 1：库内已有 rdap.nic.download / .me / .fit / .ms 精确主机先例，
+# 故按精确 DOMAIN 补 whois 主机，不用 nic.io 等主域后缀避免误覆盖他人子域）
+  - DOMAIN-SUFFIX,verisign-grs.com
+  - DOMAIN-SUFFIX,ripe.net
+  - DOMAIN-SUFFIX,registry.co
+  - DOMAIN-SUFFIX,hkirc.hk
+  - DOMAIN,whois.twnic.net.tw
+  - DOMAIN-SUFFIX,uniregistry.net
+  - DOMAIN-SUFFIX,rrpproxy.net
+  - DOMAIN,whois.nic.io
+  - DOMAIN,whois.nic.xyz
+  - DOMAIN,whois.nic.me
+  - DOMAIN,whois.nic.name
+  - DOMAIN,whois.nic.online
+  - DOMAIN,whois.nic.site
+  - DOMAIN,whois.nic.us
+  - DOMAIN,whois.nic.work
+
 # === 路由器固件 / NAS 生态（2026-09-30 漏网之鱼补录）===
   - DOMAIN-SUFFIX,koolcenter.com
   - DOMAIN-SUFFIX,linkease.com
@@ -440,6 +465,9 @@ payload:
   - DOMAIN-SUFFIX,ipsw.me
 # 2026-11-28 漏网之鱼补录：PostgreSQL 官方站（www.postgresql.org ×12，进程 2.1.332），本机直连探测 200 / 1.67s
   - DOMAIN-SUFFIX,postgresql.org
+# 2026-12-01 漏网之鱼补录：F-Droid（开源 Android 应用仓库，f-droid.org ×6，进程 curl，海外开源资源站，
+# 与同组 videolan / ffmpeg / opentelemetry 同类）
+  - DOMAIN-SUFFIX,f-droid.org
 
 # === Airbnb 中国站（2026-11-25 漏网之鱼补录）===
 # airbnb.cn / f02aa.airbnb.cn 命中 oc-cn-domain（国内可达），.cn 域名归 direct

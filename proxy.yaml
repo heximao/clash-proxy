@@ -191,6 +191,9 @@ payload:
 
 # === Cloud Server ===
   - DOMAIN-SUFFIX,oracle.com
+# 2026-12-01 漏网之鱼补录：Oracle Cloud 控制台 / 注册 API（signup-api.oraclecloud.com ×4，进程 Mail，
+# 判据 2 同厂商兄弟域 oracle.com 已在同组）
+  - DOMAIN-SUFFIX,oraclecloud.com
 
 # === Cloud Hosting ===
 
@@ -1365,3 +1368,18 @@ payload:
   - DOMAIN-SUFFIX,ameba.jp
   - DOMAIN-SUFFIX,livedoor.com
   - DOMAIN-SUFFIX,mbga.jp
+
+# === 海外站点 / 服务（2026-12-01 漏网之鱼补录）===
+# 均需代理、无国内实证（首页 title 实证性质）：
+# substack.com 订阅式写作平台（substack.com / chinaunofficialarchives.substack.com）+
+# substackcdn.com 同厂商 CDN（NS awsdns）；
+# hostinger.com 立陶宛主机商（www.hostinger.com ×2，进程 whois）；
+# http.cat HTTP 状态码猫咪图站（NS Cloudflare）；
+# catchingnow.com 独立开发者作品站（icebox.catchingnow.com「Ice Box: freeze Android apps」，NS Cloudflare）；
+# edisoncrackers.com 印度 Sivakasi 烟花电商（RDAP Hostinger + NS dns-parking）
+  - DOMAIN-SUFFIX,substack.com
+  - DOMAIN-SUFFIX,substackcdn.com
+  - DOMAIN-SUFFIX,hostinger.com
+  - DOMAIN-SUFFIX,http.cat
+  - DOMAIN-SUFFIX,catchingnow.com
+  - DOMAIN-SUFFIX,edisoncrackers.com

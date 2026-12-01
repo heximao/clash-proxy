@@ -498,6 +498,9 @@
     "DOMAIN-SUFFIX,trs.cn": [
       "cn.yaml"
     ],
+    "DOMAIN-SUFFIX,tianditu.gov.cn": [
+      "cn.yaml"
+    ],
     "DOMAIN-SUFFIX,tsinghua.edu.cn": [
       "cn.yaml"
     ],
@@ -508,6 +511,9 @@
       "cn.yaml"
     ],
     "DOMAIN-SUFFIX,cdqlkj.cn": [
+      "cn.yaml"
+    ],
+    "DOMAIN-SUFFIX,cravatar.com": [
       "cn.yaml"
     ],
     "DOMAIN-SUFFIX,dcloud.net.cn": [
@@ -526,6 +532,9 @@
       "cn.yaml"
     ],
     "DOMAIN-SUFFIX,ntp.org.cn": [
+      "cn.yaml"
+    ],
+    "DOMAIN-SUFFIX,cnnic.cn": [
       "cn.yaml"
     ],
     "DOMAIN-SUFFIX,qualcomm.cn": [
@@ -567,6 +576,27 @@
     "DOMAIN-SUFFIX,rzzx.com.cn": [
       "cn.yaml"
     ],
+    "DOMAIN-SUFFIX,2bulu.com": [
+      "cn.yaml"
+    ],
+    "DOMAIN-SUFFIX,aibase.com": [
+      "cn.yaml"
+    ],
+    "DOMAIN-SUFFIX,aibase.cn": [
+      "cn.yaml"
+    ],
+    "DOMAIN-SUFFIX,coolapk.com": [
+      "cn.yaml"
+    ],
+    "DOMAIN-SUFFIX,chinaz.com": [
+      "cn.yaml"
+    ],
+    "DOMAIN-SUFFIX,chaitin.cn": [
+      "cn.yaml"
+    ],
+    "DOMAIN-SUFFIX,foxirj.com": [
+      "cn.yaml"
+    ],
     "DOMAIN-SUFFIX,sina.com.cn": [
       "cn.yaml"
     ],
@@ -589,6 +619,21 @@
       "cn.yaml"
     ],
     "DOMAIN-SUFFIX,bcebos.com": [
+      "cn.yaml"
+    ],
+    "DOMAIN-SUFFIX,baidu.hk": [
+      "cn.yaml"
+    ],
+    "DOMAIN-SUFFIX,baidupcs.com": [
+      "cn.yaml"
+    ],
+    "DOMAIN-SUFFIX,hao123.com": [
+      "cn.yaml"
+    ],
+    "DOMAIN-SUFFIX,apollo.auto": [
+      "cn.yaml"
+    ],
+    "DOMAIN-SUFFIX,yoojia.com": [
       "cn.yaml"
     ],
     "DOMAIN-SUFFIX,bilibili.com": [
@@ -730,6 +775,27 @@
       "cn.yaml"
     ],
     "DOMAIN-SUFFIX,applogcdn.com": [
+      "cn.yaml"
+    ],
+    "DOMAIN-SUFFIX,douyinpic.com": [
+      "cn.yaml"
+    ],
+    "DOMAIN-SUFFIX,douyinstatic.com": [
+      "cn.yaml"
+    ],
+    "DOMAIN-SUFFIX,douyinvod.com": [
+      "cn.yaml"
+    ],
+    "DOMAIN-SUFFIX,huoshanstatic.com": [
+      "cn.yaml"
+    ],
+    "DOMAIN-SUFFIX,pstatp.com": [
+      "cn.yaml"
+    ],
+    "DOMAIN-SUFFIX,iesdouyin.com": [
+      "cn.yaml"
+    ],
+    "DOMAIN-SUFFIX,byteeffecttos.com": [
       "cn.yaml"
     ],
     "DOMAIN-SUFFIX,modelscope.cn": [
@@ -1569,6 +1635,51 @@
     "DOMAIN-SUFFIX,crt.sh": [
       "direct.yaml"
     ],
+    "DOMAIN-SUFFIX,verisign-grs.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,ripe.net": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,registry.co": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,hkirc.hk": [
+      "direct.yaml"
+    ],
+    "DOMAIN,whois.twnic.net.tw": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,uniregistry.net": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,rrpproxy.net": [
+      "direct.yaml"
+    ],
+    "DOMAIN,whois.nic.io": [
+      "direct.yaml"
+    ],
+    "DOMAIN,whois.nic.xyz": [
+      "direct.yaml"
+    ],
+    "DOMAIN,whois.nic.me": [
+      "direct.yaml"
+    ],
+    "DOMAIN,whois.nic.name": [
+      "direct.yaml"
+    ],
+    "DOMAIN,whois.nic.online": [
+      "direct.yaml"
+    ],
+    "DOMAIN,whois.nic.site": [
+      "direct.yaml"
+    ],
+    "DOMAIN,whois.nic.us": [
+      "direct.yaml"
+    ],
+    "DOMAIN,whois.nic.work": [
+      "direct.yaml"
+    ],
     "DOMAIN-SUFFIX,koolcenter.com": [
       "direct.yaml"
     ],
@@ -1921,6 +2032,9 @@
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,postgresql.org": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,f-droid.org": [
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,airbnb.cn": [
@@ -3286,6 +3400,9 @@
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,oracle.com": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,oraclecloud.com": [
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,galaxycloud.app": [
@@ -6238,6 +6355,24 @@
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,mbga.jp": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,substack.com": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,substackcdn.com": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,hostinger.com": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,http.cat": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,catchingnow.com": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,edisoncrackers.com": [
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,redd.it": [

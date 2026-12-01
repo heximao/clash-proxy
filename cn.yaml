@@ -43,6 +43,8 @@ payload:
   - DOMAIN-SUFFIX,conac.cn
   - DOMAIN-SUFFIX,govwza.cn
   - DOMAIN-SUFFIX,trs.cn
+# 天地图（国家地理信息公共服务平台，2026-12-01 漏网之鱼补录；t0. / api. 子域命中 oc-cn-domain，NS hwclouds-dns）
+  - DOMAIN-SUFFIX,tianditu.gov.cn
 
 # === 国内教育网 ===
   - DOMAIN-SUFFIX,tsinghua.edu.cn
@@ -51,6 +53,9 @@ payload:
   - DOMAIN-SUFFIX,sinaimg.cn
   - DOMAIN-SUFFIX,cdn-go.cn
   - DOMAIN-SUFFIX,cdqlkj.cn
+# Cravatar 初认头像（WP 中国生态的 Gravatar 替代公共头像服务，2026-12-01 漏网之鱼补录；
+# cn.cravatar.com ×6，命中 oc-cn-domain，NS wpcy.net + Cloudflare）
+  - DOMAIN-SUFFIX,cravatar.com
 
 # === 开发者工具 / 网络查询 ===
   - DOMAIN-SUFFIX,dcloud.net.cn
@@ -59,6 +64,8 @@ payload:
   - DOMAIN-SUFFIX,dnspod.cn
   - DOMAIN-SUFFIX,ip.cn
   - DOMAIN-SUFFIX,ntp.org.cn
+# CNNIC（.cn 注册局 whois，2026-12-01 漏网之鱼补录；whois.cnnic.cn ×12，进程 whois，命中 oc-cn-domain）
+  - DOMAIN-SUFFIX,cnnic.cn
 
 # === 厂商官网 / 其他国内站点 ===
   - DOMAIN-SUFFIX,qualcomm.cn
@@ -74,6 +81,17 @@ payload:
   - DOMAIN-SUFFIX,deephire.cn
   - DOMAIN-SUFFIX,feelgood.cn
   - DOMAIN-SUFFIX,rzzx.com.cn
+# 2026-12-01 漏网之鱼补录（国内站点，NS 实证 DNSPod / HiChina / dnsip 等国内解析，均命中 oc-cn-domain）：
+# 2bulu.com 两步路户外（NS hichina）、aibase.com AIBase 导航（RDAP eName + NS dnspod）、aibase.cn 同品牌 .cn、
+# coolapk.com 酷安（NS dnsv3 DNSPod）、chinaz.com 站长之家（NS dnsip）、chaitin.cn 长亭科技（NS dnspod）、
+# foxirj.com 佛系软件（NS hichina）
+  - DOMAIN-SUFFIX,2bulu.com
+  - DOMAIN-SUFFIX,aibase.com
+  - DOMAIN-SUFFIX,aibase.cn
+  - DOMAIN-SUFFIX,coolapk.com
+  - DOMAIN-SUFFIX,chinaz.com
+  - DOMAIN-SUFFIX,chaitin.cn
+  - DOMAIN-SUFFIX,foxirj.com
 
 # === 新浪 / Sina（2026-11-28 漏网之鱼补录）===
 # money.finance.sina.com.cn（新浪财经行情接口，Python 进程 ×22，oc-cn-domain 命中即国内直连）
@@ -92,6 +110,14 @@ payload:
   - DOMAIN-SUFFIX,bdimg.com
 # 百度智能云 BOS 对象存储 CDN（2026-10-31 漏网之鱼补录，与 baidu.com 同系）
   - DOMAIN-SUFFIX,bcebos.com
+# 2026-12-01 漏网之鱼补录（DoH NS 实证 NS1-4.BAIDU.COM / RDAP ZDNS 注册商）：
+# baidu.hk（判据1 同标签 TLD 变体，baidu.com 已在 :88）、baidupcs.com（百度网盘）、
+# hao123.com（百度导航站）、apollo.auto（百度 Apollo 自动驾驶）、yoojia.com（有驾，百度汽车资讯）
+  - DOMAIN-SUFFIX,baidu.hk
+  - DOMAIN-SUFFIX,baidupcs.com
+  - DOMAIN-SUFFIX,hao123.com
+  - DOMAIN-SUFFIX,apollo.auto
+  - DOMAIN-SUFFIX,yoojia.com
 
 # === B 站主域 / 客户端 API ===
   - DOMAIN-SUFFIX,bilibili.com
@@ -156,6 +182,17 @@ payload:
   - DOMAIN-SUFFIX,bytegoofy.com
   - DOMAIN-SUFFIX,bytelb.net
   - DOMAIN-SUFFIX,applogcdn.com
+# === 抖音 / 头条 CDN 与网页版（2026-12-01 漏网之鱼补录）===
+# DoH NS 实证 vip3/vip4.alidns.com（字节系常规解析）；douyinpic.com 抖音图片、douyinstatic.com 抖音静态资源、
+# douyinvod.com 抖音点播、huoshanstatic.com 火山（抖音）静态资源、pstatp.com 今日头条静态资源、
+# iesdouyin.com 抖音 PC 网页版、byteeffecttos.com 剪映特效 TOS 对象存储
+  - DOMAIN-SUFFIX,douyinpic.com
+  - DOMAIN-SUFFIX,douyinstatic.com
+  - DOMAIN-SUFFIX,douyinvod.com
+  - DOMAIN-SUFFIX,huoshanstatic.com
+  - DOMAIN-SUFFIX,pstatp.com
+  - DOMAIN-SUFFIX,iesdouyin.com
+  - DOMAIN-SUFFIX,byteeffecttos.com
 
 # === ModelScope ===
   - DOMAIN-SUFFIX,modelscope.cn
