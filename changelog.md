@@ -1,5 +1,15 @@
 # 更新记录
 
+## 2026-12-02 规则合并：youtube.yaml 并入 google.yaml（手动）
+
+- 变更内容：`youtube.yaml` 全部 9 条规则（5 个分组）追加至 `google.yaml` 末尾，分组注释头由 2 空格缩进归一为 0 列；原 `youtube.yaml` 删除。合并后 `google.yaml` payload 96 + 9 = 105 条。
+- 合并方式：保留原分组注释头与规则顺序；合并前跨文件重复 0，合并后文件内重复 0。
+- 备注：`DOMAIN-SUFFIX,youtubei.googleapis.com` 已被同文件既有 `DOMAIN-SUFFIX,googleapis.com` 覆盖（遮蔽关系，`check_coverage` 同时列出两条），为保持原样未删除；`DOMAIN-SUFFIX,youtube` 为单标签规则，与 `google.yaml` 既有 `goog` / `google` 同形态，原样保留。
+- 同步更新：README「规则文件」表移除 `youtube.yaml` 行、`google.yaml` 说明补「含 YouTube」；skill 分类表「特定领域服务」示例移除 `youtube.yaml`。
+- 运行配置提示：`config.yaml` 副本仍保留 `youtube` rule-provider 与 `RULE-SET,youtube,Youtube`（含 Youtube 策略组）；CDN 上的 `youtube.yaml` 删除后该 provider 刷新会 404，实际运行配置需自行移除该 provider 与规则（或改为引用 `google.yaml`）。
+- 自检结果：`find_duplicates.py` 跨文件重复 0 / 文件内重复 0，退出码 0；`yaml.safe_load` 校验 `google.yaml`（payload 105）通过；`check_coverage` 复核 6 个域名（`youtube.com` / `googlevideo.com` / `ytimg.com` / `youtu.be` / `redirector.c.youtubeeducation.com` / `youtubei.googleapis.com`）全部 COVERED 于 `google.yaml`。
+- Git：main 提交（`google.yaml` + 删除 `youtube.yaml` + `README.md` + `.agents/skills/fill-domains-from-log/SKILL.md` + `changelog.md` + `duplicates.json` + `DUPLICATES.md`）→ push → 校验 `0  0`。
+
 ## 2026-12-02 规则合并：cn.yaml 整体并入 direct.yaml（手动）
 
 - 变更内容：`cn.yaml` 全部 198 条规则（47 个分组）原样追加至 `direct.yaml` 末尾，新增分隔注释「以下为原 cn.yaml 内容（2026-12-02 并入）：中国大陆可直连站点」；原 `cn.yaml` 删除。合并后 `direct.yaml` payload 317 + 198 = 515 条。

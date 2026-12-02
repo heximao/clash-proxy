@@ -28,7 +28,7 @@ clash-proxy 的域名来自真实的网络访问请求，按厂商与服务分�
 | **dns.yaml** | DNS 服务器 |
 | **firefox.yaml** | Firefox / Mozilla |
 | **github.yaml** | GitHub 及相关开发工具 |
-| **google.yaml** | Google 服务 |
+| **google.yaml** | Google 服务（含 YouTube） |
 | **hk.yaml** | 香港银行与港股券商（汇丰、ZA、WeLab、长桥、uSMART 等，建议使用代理） |
 | **lan.yaml** | 局域网 / 内网直连（`.lan`/`.local` 等私有后缀、路由器管理页、私网段），建议与 `direct.yaml` 一起引用 |
 | **meta.yaml** | Facebook、Instagram、WhatsApp、Threads、Meta Muse |
@@ -43,7 +43,6 @@ clash-proxy 的域名来自真实的网络访问请求，按厂商与服务分�
 | **us-payment.yaml** | 美国支付（PayPal、Wise 等） |
 | **wechat.yaml** | 微信（国内域名，可直连） |
 | **x.yaml** | Twitter / X |
-| **youtube.yaml** | YouTube |
 
 ## 使用建议
 

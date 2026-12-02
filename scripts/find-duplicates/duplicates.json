@@ -2397,6 +2397,33 @@
     "DOMAIN-SUFFIX,google-ohttp-relay-safebrowsing.fastly-edge.com": [
       "google.yaml"
     ],
+    "DOMAIN-SUFFIX,youtube": [
+      "google.yaml"
+    ],
+    "DOMAIN-SUFFIX,youtube.com": [
+      "google.yaml"
+    ],
+    "DOMAIN-SUFFIX,youtube-nocookie.com": [
+      "google.yaml"
+    ],
+    "DOMAIN-SUFFIX,youtu.be": [
+      "google.yaml"
+    ],
+    "DOMAIN-SUFFIX,yt.be": [
+      "google.yaml"
+    ],
+    "DOMAIN-SUFFIX,googlevideo.com": [
+      "google.yaml"
+    ],
+    "DOMAIN-SUFFIX,ytimg.com": [
+      "google.yaml"
+    ],
+    "DOMAIN-SUFFIX,youtubei.googleapis.com": [
+      "google.yaml"
+    ],
+    "DOMAIN-SUFFIX,redirector.c.youtubeeducation.com": [
+      "google.yaml"
+    ],
     "DOMAIN-SUFFIX,za.group": [
       "hk.yaml"
     ],
@@ -6956,33 +6983,6 @@
     ],
     "DOMAIN-SUFFIX,grok.com": [
       "x.yaml"
-    ],
-    "DOMAIN-SUFFIX,youtube": [
-      "youtube.yaml"
-    ],
-    "DOMAIN-SUFFIX,youtube.com": [
-      "youtube.yaml"
-    ],
-    "DOMAIN-SUFFIX,youtube-nocookie.com": [
-      "youtube.yaml"
-    ],
-    "DOMAIN-SUFFIX,youtu.be": [
-      "youtube.yaml"
-    ],
-    "DOMAIN-SUFFIX,yt.be": [
-      "youtube.yaml"
-    ],
-    "DOMAIN-SUFFIX,googlevideo.com": [
-      "youtube.yaml"
-    ],
-    "DOMAIN-SUFFIX,ytimg.com": [
-      "youtube.yaml"
-    ],
-    "DOMAIN-SUFFIX,youtubei.googleapis.com": [
-      "youtube.yaml"
-    ],
-    "DOMAIN-SUFFIX,redirector.c.youtubeeducation.com": [
-      "youtube.yaml"
     ]
   },
   "file_dups": {
@@ -7008,7 +7008,6 @@
     "us-broker.yaml": [],
     "us-payment.yaml": [],
     "wechat.yaml": [],
-    "x.yaml": [],
-    "youtube.yaml": []
+    "x.yaml": []
   }
 }

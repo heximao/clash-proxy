@@ -156,3 +156,25 @@ payload:
 
 # === Google with Fastly CDN ===
   - DOMAIN-SUFFIX,google-ohttp-relay-safebrowsing.fastly-edge.com
+
+# ============================================================
+# 以下为原 youtube.yaml 内容（2026-12-02 并入）：YouTube
+# ============================================================
+# === YouTube 核心域名 ===
+  - DOMAIN-SUFFIX,youtube
+  - DOMAIN-SUFFIX,youtube.com
+  - DOMAIN-SUFFIX,youtube-nocookie.com
+  - DOMAIN-SUFFIX,youtu.be
+  - DOMAIN-SUFFIX,yt.be
+
+# === YouTube 视频分发 ===
+  - DOMAIN-SUFFIX,googlevideo.com
+
+# === YouTube 静态资源 ===
+  - DOMAIN-SUFFIX,ytimg.com
+
+# === YouTube API ===
+  - DOMAIN-SUFFIX,youtubei.googleapis.com
+
+# === YouTube Education ===
+  - DOMAIN-SUFFIX,redirector.c.youtubeeducation.com
