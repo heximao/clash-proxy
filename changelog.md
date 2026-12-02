@@ -1,5 +1,13 @@
 # 更新记录
 
+## 2026-12-02 规则迁移：jsdelivr 从 direct.yaml 移入 proxy.yaml（手动）
+
+- 变更内容：`jsdelivr.net` / `jsdelivr.com` 两条 `DOMAIN-SUFFIX` 从 `direct.yaml`「Github 镜像站」组移除，迁入 `proxy.yaml`「云服务 / CDN / 证书」组（按字母序位于 `godaddy.com` 与 `leancloud.com` 之间）。
+- 原因：用户手动指定迁移至 `proxy.yaml`。
+- 影响：`cdn.jsdelivr.net` 及所有 `*.jsdelivr.net` / `*.jsdelivr.com` 子域由 DIRECT 改为走代理策略组。
+- 自检结果：`find_duplicates.py` 跨文件重复 0 / 文件内重复 0，退出码 0；`yaml.safe_load` 校验 `proxy.yaml`（payload 1135）/ `direct.yaml`（317）通过；`check_coverage` 复核 `cdn.jsdelivr.net` / `jsdelivr.net` / `jsdelivr.com` 全部 COVERED 于 `proxy.yaml:254-255`。
+- Git：main 提交（`proxy.yaml` + `direct.yaml` + `changelog.md` + `duplicates.json`）→ push → 校验 `0  0`。
+
 ## 2026-12-02 漏网之鱼归类：昨日 12-01 日志 9 主域补录（proxy 6 / direct 3）（自动化轮）
 
 - 数据来源：`log/clashx-meta-log/2026-12-01_09-12-00`（昨日日期前缀，`cp -R` 自 `~/.config/clash.meta/logs`，只读源不做 mv/rm；4 个文件：`clashx.log` / `clashx_core_01_09-12-14.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`）。同步准备：`git fetch` 见远程 `0290145..30d6583`（bot 的 `reject.yaml` 自动合并，+4040 行），`pull --rebase` 快进后双向 `0  0`。另：`log/clashx-meta-log/2026-11-30_09-28-58` 为上轮遗留未归档目录，本轮复核其提取结果（85 候选）全部已 COVERED 或属 `nic.*` 主域归并假阳性（精确主机 `whois.nic.*` 已覆盖），确认上轮已补录完毕，仅归档遗漏，本轮补归档。

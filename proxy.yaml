@@ -251,6 +251,8 @@ payload:
   - DOMAIN-SUFFIX,globalsign.com
   - DOMAIN-SUFFIX,gmocloud.com
   - DOMAIN-SUFFIX,godaddy.com
+  - DOMAIN-SUFFIX,jsdelivr.com
+  - DOMAIN-SUFFIX,jsdelivr.net
   - DOMAIN-SUFFIX,leancloud.com
   - DOMAIN-SUFFIX,linode.com
   - DOMAIN-SUFFIX,livefilestore.com

@@ -15,8 +15,6 @@ payload:
   - DOMAIN-SUFFIX,immersivetranslate.com
 
 # === Github 镜像站 ===
-  - DOMAIN-SUFFIX,jsdelivr.net
-  - DOMAIN-SUFFIX,jsdelivr.com
   - DOMAIN-SUFFIX,infuse.im
   - DOMAIN-SUFFIX,redhat.com
   - DOMAIN-SUFFIX,xz.pphimalayanrt.com

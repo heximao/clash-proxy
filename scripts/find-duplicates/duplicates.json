@@ -1110,12 +1110,6 @@
     "DOMAIN-SUFFIX,immersivetranslate.com": [
       "direct.yaml"
     ],
-    "DOMAIN-SUFFIX,jsdelivr.net": [
-      "direct.yaml"
-    ],
-    "DOMAIN-SUFFIX,jsdelivr.com": [
-      "direct.yaml"
-    ],
     "DOMAIN-SUFFIX,infuse.im": [
       "direct.yaml"
     ],
@@ -3535,6 +3529,12 @@
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,godaddy.com": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,jsdelivr.com": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,jsdelivr.net": [
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,leancloud.com": [
