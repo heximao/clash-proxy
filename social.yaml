@@ -58,3 +58,6 @@ payload:
 # finnhub.io：海外行情数据 API（node 24 次）；stooq.com：历史行情 CSV 下载（curl 2 次）
   - DOMAIN-SUFFIX,finnhub.io
   - DOMAIN-SUFFIX,stooq.com
+
+# === TradingView（原 fin-tech.yaml 并入，2026-12-02）===
+  - DOMAIN-SUFFIX,tradingview.com

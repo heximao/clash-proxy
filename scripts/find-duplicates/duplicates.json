@@ -2058,9 +2058,6 @@
     "IP-CIDR,1.1.1.1,no-resolve": [
       "dns.yaml"
     ],
-    "DOMAIN-SUFFIX,tradingview.com": [
-      "fin-tech.yaml"
-    ],
     "DOMAIN-SUFFIX,firefox.com": [
       "firefox.yaml"
     ],
@@ -6534,6 +6531,9 @@
     "DOMAIN-SUFFIX,stooq.com": [
       "social.yaml"
     ],
+    "DOMAIN-SUFFIX,tradingview.com": [
+      "social.yaml"
+    ],
     "DOMAIN-SUFFIX,huavod.com": [
       "streaming.yaml"
     ],
@@ -6994,7 +6994,6 @@
     "crypto.yaml": [],
     "direct.yaml": [],
     "dns.yaml": [],
-    "fin-tech.yaml": [],
     "firefox.yaml": [],
     "github.yaml": [],
     "google.yaml": [],

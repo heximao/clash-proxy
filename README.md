@@ -27,7 +27,6 @@ clash-proxy 的域名来自真实的网络访问请求，按厂商与服务分�
 | **crypto.yaml** | 加密货币交易所与钱包 |
 | **direct.yaml** | 可直连的域名（含国内 AI 平台与可直连 AI 服务） |
 | **dns.yaml** | DNS 服务器 |
-| **fin-tech.yaml** | 金融科技工具 |
 | **firefox.yaml** | Firefox / Mozilla |
 | **github.yaml** | GitHub 及相关开发工具 |
 | **google.yaml** | Google 服务 |
@@ -38,7 +37,7 @@ clash-proxy 的域名来自真实的网络访问请求，按厂商与服务分�
 | **openai.yaml** | OpenAI（ChatGPT、API 等） |
 | **proxy.yaml** | 需代理的杂项域名（含需代理的 AI 服务、Telegram、NVIDIA 等） |
 | **reject.yaml** | 广告/追踪/恶意软件拦截（推荐设置 reject） |
-| **social.yaml** | Reddit、Discord、Pinterest、LINE / Naver、财经媒体（道琼斯、SeekingAlpha 等） |
+| **social.yaml** | Reddit、Discord、Pinterest、LINE / Naver、财经媒体与行情（道琼斯、SeekingAlpha、TradingView 等） |
 | **streaming.yaml** | 流媒体（Netflix、Spotify、Pornhub、Disney+、Twitch 等） |
 | **us-bank.yaml** | 美国银行，建议优先直连 |
 | **us-broker.yaml** | 美股券商，建议优先直连 |

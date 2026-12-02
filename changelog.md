@@ -1,5 +1,14 @@
 # 更新记录
 
+## 2026-12-02 规则合并：fin-tech.yaml 并入 social.yaml（手动）
+
+- 变更内容：`fin-tech.yaml` 唯一规则 `DOMAIN-SUFFIX,tradingview.com` 迁入 `social.yaml` 末尾「TradingView（原 fin-tech.yaml 并入，2026-12-02）」组，原 `fin-tech.yaml` 删除。
+- 原因：用户手动指定并入 `social.yaml`（该文件已含道琼斯、财经媒体、交易学习、财经数据 API 等金融类分组）。
+- 同步更新：README「规则文件」表移除 `fin-tech.yaml` 行，`social.yaml` 说明补 TradingView；AGENTS.md 命名示例由 `fin-tech.yaml` 改为 `us-payment.yaml`。
+- 运行配置提示：`config.yaml`（未跟踪的运行配置副本）仍保留 `fin-tech` rule-provider 与 `RULE-SET,fin-tech,金融科技`；CDN 上的 `fin-tech.yaml` 删除后该 provider 刷新会 404（mihomo 会继续使用本地缓存并报错）。实际运行配置需自行移除该 provider 与规则，TradingView 已由 `social.yaml`（`RULE-SET,social,社媒`）覆盖。
+- 自检结果：`find_duplicates.py` 跨文件重复 0 / 文件内重复 0，退出码 0；`yaml.safe_load` 校验 `social.yaml`（payload 45）通过；`check_coverage` 复核 `tradingview.com` → `social.yaml:63` COVERED。
+- Git：main 提交（`social.yaml` + 删除 `fin-tech.yaml` + `README.md` + `AGENTS.md` + `changelog.md` + `duplicates.json`）→ push → 校验 `0  0`。
+
 ## 2026-12-02 规则迁移：jsdelivr 从 direct.yaml 移入 proxy.yaml（手动）
 
 - 变更内容：`jsdelivr.net` / `jsdelivr.com` 两条 `DOMAIN-SUFFIX` 从 `direct.yaml`「Github 镜像站」组移除，迁入 `proxy.yaml`「云服务 / CDN / 证书」组（按字母序位于 `godaddy.com` 与 `leancloud.com` 之间）。
