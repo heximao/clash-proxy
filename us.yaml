@@ -57,3 +57,44 @@ payload:
   - DOMAIN-SUFFIX,axosbank.com
   - DOMAIN-SUFFIX,varomoney.com
   - DOMAIN-SUFFIX,current.com
+
+# ============================================================
+# 以下为原 us-broker.yaml 内容（2026-12-02 并入）：美股券商
+# ============================================================
+
+# === 券商 ===
+
+  - DOMAIN-SUFFIX,firstrade.com
+  - DOMAIN-SUFFIX,firstrade.net
+# 盈透
+  - DOMAIN-SUFFIX,interactivebrokers.com.hk
+  - DOMAIN-SUFFIX,interactivebrokers.com.cn
+  - DOMAIN-SUFFIX,interactivebrokers.com
+  - DOMAIN-SUFFIX,ibkr.com
+  - DOMAIN-SUFFIX,ibkr.com.cn
+
+  - DOMAIN-SUFFIX,www.clientam.com
+
+# 嘉信理财
+  - DOMAIN-SUFFIX,schwab.com
+  - DOMAIN-SUFFIX,schwabcdn.com
+  - DOMAIN-SUFFIX,schwabmail.com
+  - DOMAIN-SUFFIX,schwabadvisorcenter.com
+  - DOMAIN-SUFFIX,toslc.thinkorswim.com
+  - DOMAIN-SUFFIX,launchdarkly.com
+
+  - DOMAIN-SUFFIX,fastbull.com
+
+# ============================================================
+# 以下为原 us-payment.yaml 内容（2026-12-02 并入）：美国支付
+# ============================================================
+
+# === PayPal ===
+  - DOMAIN-SUFFIX,paypal.com
+  - DOMAIN-SUFFIX,paypalobjects.com
+
+# === Wise ===
+  - DOMAIN-SUFFIX,wise.com
+
+# === Square / Block（2026-11-23 漏网之鱼补录）===
+  - DOMAIN-SUFFIX,squarecdn.com

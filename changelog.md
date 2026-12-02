@@ -1,5 +1,17 @@
 # 更新记录
 
+## 2026-12-02 规则合并：us-bank / us-broker / us-payment → us.yaml，删除 dns.yaml（手动）
+
+- 变更内容：
+  - `us-bank.yaml` 用 `git mv` 改名为 `us.yaml`（52 条规则，保留原「全国性大行 / 大型地区银行 / 知名线上银行」3 个分组）。
+  - `us-broker.yaml`（15 条）与 `us-payment.yaml`（4 条）原样追加至 `us.yaml` 末尾，各加来源分隔注释；两个源文件删除。合并后 `us.yaml` payload 52 + 15 + 4 = 71 条。
+  - `dns.yaml` 删除。说明：工作区中的 `dns.yaml` 已被清空（仅剩 `payload:`），HEAD 版本原有 3 条规则 `IP-CIDR,8.8.8.8,no-resolve` / `IP-CIDR,8.8.4.4,no-resolve` / `IP-CIDR,1.1.1.1,no-resolve`；这些地址已分别被 `google.yaml`（`8.8.8.8/32`、`8.8.4.4/32`）与 `proxy.yaml`（`1.1.1.1/32`）的既有规则覆盖，删除不造成覆盖缺口。工作区另有未提交的 `google.yaml` / `proxy.yaml` 改动（把上述裸 IP 规则加入两文件），不属于本次提交内容。
+- 合并方式：保留原分组注释头与规则顺序；合并前跨文件重复 0，合并后文件内重复 0。
+- 同步更新：README 规则表移除 `dns.yaml` / `us-bank.yaml` / `us-broker.yaml` / `us-payment.yaml` 四行，新增 `us.yaml` 一行；AGENTS.md 命名示例改用 `cn-global.yaml`，PayPal 存放位置改为 `us.yaml`。
+- 运行配置提示：`config.yaml` 副本仍保留 `us-broker` rule-provider 与 `RULE-SET,us-broker,美国券商`；CDN 上的 `us-broker.yaml` 删除后该 provider 刷新会 404，实际运行配置需改为引用 `us.yaml`（或移除该 provider 与规则）。
+- 自检结果：`find_duplicates.py` 跨文件重复 0 / 文件内重复 0，退出码 0（扫描 20 个文件）；`yaml.safe_load` 校验 `us.yaml`（payload 71）通过；`check_coverage` 复核 `chase.com` / `paypal.com` / `wise.com` / `firstrade.com` / `schwab.com` / `squarecdn.com` 全部 COVERED 于 `us.yaml`。
+- Git：main 提交（`us.yaml`（由 us-bank 改名）+ 删除 `us-broker.yaml` / `us-payment.yaml` / `dns.yaml` + `README.md` + `AGENTS.md` + `changelog.md` + `duplicates.json` + `DUPLICATES.md`）→ push → 校验 `0  0`。
+
 ## 2026-12-02 规则合并：youtube.yaml 并入 google.yaml（手动）
 
 - 变更内容：`youtube.yaml` 全部 9 条规则（5 个分组）追加至 `google.yaml` 末尾，分组注释头由 2 空格缩进归一为 0 列；原 `youtube.yaml` 删除。合并后 `google.yaml` payload 96 + 9 = 105 条。

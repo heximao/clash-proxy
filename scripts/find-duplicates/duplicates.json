@@ -2049,15 +2049,6 @@
     "DOMAIN-SUFFIX,xhscdn.com": [
       "direct.yaml"
     ],
-    "IP-CIDR,8.8.8.8,no-resolve": [
-      "dns.yaml"
-    ],
-    "IP-CIDR,8.8.4.4,no-resolve": [
-      "dns.yaml"
-    ],
-    "IP-CIDR,1.1.1.1,no-resolve": [
-      "dns.yaml"
-    ],
     "DOMAIN-SUFFIX,firefox.com": [
       "firefox.yaml"
     ],
@@ -2143,6 +2134,12 @@
       "google.yaml"
     ],
     "IP-CIDR,8.8.4.4/32,no-resolve": [
+      "google.yaml"
+    ],
+    "IP-CIDR,8.8.8.8,no-resolve": [
+      "google.yaml"
+    ],
+    "IP-CIDR,8.8.4.4,no-resolve": [
       "google.yaml"
     ],
     "IP-CIDR,64.233.187.188/32,no-resolve": [
@@ -3202,6 +3199,9 @@
       "proxy.yaml"
     ],
     "IP-CIDR,1.1.1.1/32,no-resolve": [
+      "proxy.yaml"
+    ],
+    "IP-CIDR,1.1.1.1,no-resolve": [
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,imtintl.com": [
@@ -6727,217 +6727,217 @@
       "streaming.yaml"
     ],
     "DOMAIN-SUFFIX,chase.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,jpmorgan.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,jpmorganchase.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,bankofamerica.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,bofa.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,wellsfargo.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,wf.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,citi.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,citibank.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,citibankonline.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,usbank.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,capitalone.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,capitalone360.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,tdbank.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,pnc.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,truist.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,53.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,regions.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,key.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,huntington.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,mtb.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,citizensbank.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,comerica.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,zionsbank.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,eastwestbank.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,santanderbank.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,popular.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,firsthorizon.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,synovus.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,websterbank.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,frostbank.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,arvest.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,umb.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,associatedbank.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,wintrust.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,cadencebank.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,southstatebank.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,trustmark.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,oldnational.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,westernalliancebank.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,ally.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,discover.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,discoverbank.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,chime.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,sofi.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,marcus.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,synchrony.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,synchronybank.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,breadfinancial.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,axosbank.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,varomoney.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,current.com": [
-      "us-bank.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,firstrade.com": [
-      "us-broker.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,firstrade.net": [
-      "us-broker.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,interactivebrokers.com.hk": [
-      "us-broker.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,interactivebrokers.com.cn": [
-      "us-broker.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,interactivebrokers.com": [
-      "us-broker.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,ibkr.com": [
-      "us-broker.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,ibkr.com.cn": [
-      "us-broker.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,www.clientam.com": [
-      "us-broker.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,schwab.com": [
-      "us-broker.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,schwabcdn.com": [
-      "us-broker.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,schwabmail.com": [
-      "us-broker.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,schwabadvisorcenter.com": [
-      "us-broker.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,toslc.thinkorswim.com": [
-      "us-broker.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,launchdarkly.com": [
-      "us-broker.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,fastbull.com": [
-      "us-broker.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,paypal.com": [
-      "us-payment.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,paypalobjects.com": [
-      "us-payment.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,wise.com": [
-      "us-payment.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,squarecdn.com": [
-      "us-payment.yaml"
+      "us.yaml"
     ],
     "DOMAIN-SUFFIX,weixin.com": [
       "wechat.yaml"
@@ -6992,7 +6992,6 @@
     "cn-global.yaml": [],
     "crypto.yaml": [],
     "direct.yaml": [],
-    "dns.yaml": [],
     "firefox.yaml": [],
     "github.yaml": [],
     "google.yaml": [],
@@ -7004,9 +7003,7 @@
     "proxy.yaml": [],
     "social.yaml": [],
     "streaming.yaml": [],
-    "us-bank.yaml": [],
-    "us-broker.yaml": [],
-    "us-payment.yaml": [],
+    "us.yaml": [],
     "wechat.yaml": [],
     "x.yaml": []
   }

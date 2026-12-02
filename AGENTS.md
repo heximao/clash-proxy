@@ -41,7 +41,7 @@ clash-proxy/
 
 #### 目录和文件命名规则
 
-- **文件命名**：新建或重命名文件，使用 `lowercase.yaml` 格式，多词用连字符（示例 `us-broker.yaml`、`us-payment.yaml`）。
+- **文件命名**：新建或重命名文件，使用 `lowercase.yaml` 格式，多词用连字符（示例 `cn-global.yaml`）。
 - **log/**：运行日志目录（流量日志和插件日志）。日志中 `match Match` 表示该域名未匹配任何规则，落入了"漏网之鱼"策略组；`match RuleSet(oc-cn-domain)` 表示命中了外部 OpenClash CN 域名规则集（通常走 DIRECT）。两类目标都说明未被本仓库 yaml 规则覆盖，需定期将这些域名归类到对应的规则文件中。归类漏网之鱼的域名时，查询域名归属用 **RDAP**（本机 `whois` 不可用，需走代理，见「常见坑」）。
 
 #### 文件分类规则
@@ -215,7 +215,7 @@ python3 scripts/normalize-yaml-comments/normalize_yaml_comments.py
 
 #### 仓库状态（已知事实与遗留问题）
 
-- PayPal 域名全在 `us-payment.yaml`，独立 `paypal.yaml` 已删（2026-10-11）。用户说「加到 X 文件」前必须先用 `scripts/check-coverage/check_coverage.py` 全库查重（规则级判断，勿用 grep 子串匹配）。
+- PayPal 域名全在 `us.yaml`（原 `us-payment.yaml`，2026-12-02 随 `us-bank` / `us-broker` / `us-payment` 合并入 `us.yaml`），独立 `paypal.yaml` 已删（2026-10-11）。用户说「加到 X 文件」前必须先用 `scripts/check-coverage/check_coverage.py` 全库查重（规则级判断，勿用 grep 子串匹配）。
 - 已修复的已知问题（2026-10-28 重组）：`proxy.yaml` 原 `# === USER-AGENT,WhatsApp* ===` 误写分组注释头已重组为「Google 开发者 / 实验站点」「海外站点 / 工具」等新组（原注释头保留在 `proxy.yaml:803` / `:823` 标注来源）；`direct.yaml` 原「腾讯云-香港」组已拆分为「游戏平台」「影视 / 动漫在线观看」「PT / 影视下载站」「小说 / 阅读」「国内站点 / 社区」等新组（原注释头保留在 `direct.yaml:45` 等标注来源）。
 - README 仍有用户挂起未确认的改动（两条 FAQ 未恢复、句式杂糅等），非用户明确要求不要擅自动。
 - `.gitignore` 以仓库根文件为准，本文不镜像清单。`log/`、`tmp/` 是本地数据；`config.yaml` 未跟踪也未 gitignore，`git status` 恒显示 `?? config.yaml`。macOS `.DS_Store` 由全局 `~/.gitignore_global` 忽略，项目级 `.gitignore` 未显式列出（2026-11-18 复核：21 个 `.DS_Store` 散落工作区，均未被 git 跟踪，不影响入库；如需项目级显式忽略可加一行 `.DS_Store`，与全局不冲突）。哪些文件入库以 `git ls-files` 实查为准。
