@@ -4,7 +4,7 @@
 用法（务必用带 pyyaml 的解释器）：
     /Users/saibopika/.workbuddy/binaries/python/envs/default/bin/python \
         verify_landing.py --domains applogcdn.com pixpix.com sitemana.com ... \
-        --yaml cn.yaml proxy.yaml
+        --yaml direct.yaml proxy.yaml
 
 判定口径：
     OK       恰好落在 1 个业务 yaml（落盘项应为此状态）
@@ -37,7 +37,7 @@ def load_payload(path):
 def scan_all(business_files, targets):
     landing = {t: [] for t in targets}
     for f in business_files:
-        if os.path.getsize(f) == 0:  # 本地空壳文件（如未落内容的 cn.yaml）不算库
+        if os.path.getsize(f) == 0:  # 本地空壳文件不算库
             continue
         payload, err = load_payload(f)
         if payload is None:

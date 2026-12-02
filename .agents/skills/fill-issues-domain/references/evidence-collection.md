@@ -56,7 +56,7 @@ $PY .agents/skills/fill-issues-domain/scripts/log-cooccurrence/log_cooccurrence.
 
 | 实测 | 结论 |
 |---|---|
-| `applogcdn.com` → `ns1.volc-dns.com. dnsadmin.bytedance.com.` | 字节（该轮据此定 `bytedance.yaml`；2026-11-28 起归 `cn.yaml`） |
+| `applogcdn.com` → `ns1.volc-dns.com. dnsadmin.bytedance.com.` | 字节（该轮据此定 `bytedance.yaml`；2026-11-28 起归 `cn.yaml`，2026-12-02 起随 `cn.yaml` 并入 `direct.yaml`） |
 | NS 为 `*-m.ns1pcdn.net` + NS1 | 多租户 CDN，无品牌指向 → 无锚点 |
 
 ### ASN 直接判厂商，注册商不是判据

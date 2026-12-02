@@ -47,7 +47,7 @@ $PY .agents/skills/fill-issues-domain/scripts/verify-landing/verify_landing.py \
 ## changelog、提交、推送（第 9 步）
 
 - changelog 条目结构：落盘（按文件分组，每项写证据）/ 转 skip（每项写依据）/ 校验（实查数字）/ 口径变更（若有）/ Git 说明。
-- **精确 `git add` 逐文件列出**，禁用 `git add -A` / `git add .`——工作区常有未跟踪本地文件（`config.yaml`、空的 `cn.yaml`、`.DS_Store`）。
+- **精确 `git add` 逐文件列出**，禁用 `git add -A` / `git add .`——工作区常有未跟踪本地文件（`config.yaml`、`.DS_Store` 等）。
 - 确认 `reject.yaml` 未被暂存：`git diff --cached --name-only | grep -x reject.yaml` 必须无输出（该文件由 bot 独占维护）。
 - 提交信息中文，先算准数字再写（推上去就改不了）。
 - commit 前再 fetch 校验一次 `0 0`；push 后再验 `0 0`。
@@ -60,7 +60,7 @@ $PY .agents/skills/fill-issues-domain/scripts/verify-landing/verify_landing.py \
 - **`reject.yaml` 的 grep 会骗人**：改用 Python 逐行扫（见 `evidence-collection.md` L1）。
 - **没有 `timeout` 命令、没有 `whois`**（macOS），查询靠 curl `--max-time`。
 - **代理状态来回翻转**：每轮现场 `nc -z 127.0.0.1 7893` 探测，不通就顺延而不是重试到卡死。
-- **`config.yaml` 是本地配置**（未跟踪也未 gitignore），不参与库内查重；空文件（`cn.yaml`）不参与扫描。
+- **`config.yaml` 是本地配置**（未跟踪也未 gitignore），不参与库内查重；空文件不参与扫描。
 - **AGENTS.md 是受保护文件**：cron / automation 会话（无交互用户）中 patch 工具直接 BLOCKED（"requires approval but no interactive user or gateway is present"，2026-10-18 实测）。automation 轮新裁决项只落 skip-list + changelog 即完整闭环；AGENTS.md「已裁决结论」清单与 `.agents/memory/MEMORY.md` 同构清单的同步延后至交互式会话。
 - **Hermes python3 走代理 SSL 证书校验失败**（CA bundle 缺失）：urllib/build_opener 报 `SSLCertVerificationError`。RDAP/DoH 类外部查询一律用 `curl -sL --max-time N`（curl 用系统钥匙串正常）。
 - **并发会话冲突**：同一工作区可能有用户交互会话在 automation 轮运行途中直接提交。症状：`verify_landing` 报 `DUP` 而自己确认只编辑过一处。排查法：`git diff HEAD -- <file>` + `git show HEAD:<file>` 三方状态定位——若 HEAD 版本已含该域（他人已提交），撤销本轮自己的追加、保留他人版本，并在 changelog 注明并发去重。提交前 fetch + 双向 `0 0` 的窗口检查把碰撞概率降到最低，但查重→编辑窗口内仍可能被插队。

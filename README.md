@@ -23,9 +23,8 @@ clash-proxy 的域名来自真实的网络访问请求，按厂商与服务分�
 | **apple.yaml** | Apple 服务（App Store、iCloud 等） |
 | **claude.yaml** | Claude / Anthropic |
 | **cn-global.yaml** | 海外 / 国际版服务（Steam 平台、腾讯海外 AI、ModelScope 国际版、字节海外 Trae/TikTok/Lark） |
-| **cn.yaml** | 中国大陆域名（运营商、政务、教育网、WPS、百度、B 站、字节跳动、阿里系、网易云音乐、腾讯、小红书等，可直连） |
 | **crypto.yaml** | 加密货币交易所与钱包 |
-| **direct.yaml** | 可直连的域名（含国内 AI 平台与可直连 AI 服务） |
+| **direct.yaml** | 可直连的域名（含中国大陆站点、国内 AI 平台与可直连 AI 服务） |
 | **dns.yaml** | DNS 服务器 |
 | **firefox.yaml** | Firefox / Mozilla |
 | **github.yaml** | GitHub 及相关开发工具 |

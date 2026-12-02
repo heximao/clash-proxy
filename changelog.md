@@ -1,5 +1,14 @@
 # 更新记录
 
+## 2026-12-02 规则合并：cn.yaml 整体并入 direct.yaml（手动）
+
+- 变更内容：`cn.yaml` 全部 198 条规则（47 个分组）原样追加至 `direct.yaml` 末尾，新增分隔注释「以下为原 cn.yaml 内容（2026-12-02 并入）：中国大陆可直连站点」；原 `cn.yaml` 删除。合并后 `direct.yaml` payload 317 + 198 = 515 条。
+- 合并方式：保留原分组注释头与规则顺序，未重排；合并前两文件跨文件重复 0，合并后文件内重复 0。
+- 同步更新：README「规则文件」表移除 `cn.yaml` 行、`direct.yaml` 说明补「中国大陆站点」；AGENTS.md「国内厂商规则并入 cn.yaml」补记后续整体并入 `direct.yaml`；skill 活文档中指向 `cn.yaml` 的表述同步更新（`fill-domains-from-log` 分类表改为 `direct.yaml`；`fill-issues-domain` 的 `verify-landing` 示例参数改为 `direct.yaml`、`closure-and-commit` 与 `evidence-collection` 的 `cn.yaml` 示例/注释同步调整）。
+- 运行配置提示：当前 `config.yaml` 副本未引用 `cn.yaml`（国内侧使用 `RULE-SET,oc-cn-domain`），无需改动。
+- 自检结果：`find_duplicates.py` 跨文件重复 0 / 文件内重复 0，退出码 0；`yaml.safe_load` 校验 `direct.yaml`（payload 515）通过；`check_coverage` 抽样 7 个域名（`baidu.com` / `qq.com` / `bilibili.com` / `modelscope.cn` / `10086.cn` / `tianditu.gov.cn` / `xhscdn.com`）全部 COVERED 于 `direct.yaml`；`verify_landing.py` 示例命令实测退出码 0。
+- Git：main 提交（`direct.yaml` + 删除 `cn.yaml` + `README.md` + `AGENTS.md` + `.agents/skills/` 5 个文件 + `changelog.md` + `duplicates.json` + `DUPLICATES.md`）→ push → 校验 `0  0`。
+
 ## 2026-12-02 规则合并：fin-tech.yaml 并入 social.yaml（手动）
 
 - 变更内容：`fin-tech.yaml` 唯一规则 `DOMAIN-SUFFIX,tradingview.com` 迁入 `social.yaml` 末尾「TradingView（原 fin-tech.yaml 并入，2026-12-02）」组，原 `fin-tech.yaml` 删除。

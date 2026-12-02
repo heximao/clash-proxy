@@ -46,7 +46,7 @@ clash-proxy/
 
 #### 文件分类规则
 
-- **大型互联网公司优先**：大型互联网公司使用独立规则文件，其次按照域名所属的服务区分（例如Apple、Google、Microsoft、AI 等）有各自专属文件。百度、B 站、字节跳动、阿里系、网易云音乐、腾讯、小红书等国内厂商规则已于 2026-11-28 并入 `cn.yaml`（海外 / 国际版仍归 `cn-global.yaml`）
+- **大型互联网公司优先**：大型互联网公司使用独立规则文件，其次按照域名所属的服务区分（例如Apple、Google、Microsoft、AI 等）有各自专属文件。百度、B 站、字节跳动、阿里系、网易云音乐、腾讯、小红书等国内厂商规则已于 2026-11-28 并入 `cn.yaml`，该文件已于 2026-12-02 整体并入 `direct.yaml`（海外 / 国际版仍归 `cn-global.yaml`）
 - **proxy.yaml**：兜底存放无法直连或者直连不稳定的杂项规则（需代理的 AI 服务已于 2026-11-28 并入，原 `proxy-ai.yaml` 删除）
 - **direct.yaml**：兜底存放可稳定直连的杂项规则。
 - **-global.yaml**：同厂商的海外 / 国际版服务，与国内主文件分开维护；`alibaba-global` / `bytedance-global` / `tencent-global` 三对已于 2026-11-22 合并入 `cn-global.yaml`

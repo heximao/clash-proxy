@@ -10,7 +10,7 @@ PY=/Users/saibopika/.workbuddy/binaries/python/envs/default/bin/python
 cd /Users/saibopika/clash-proxy
 $PY .agents/skills/fill-issues-domain/scripts/verify-landing/verify_landing.py \
     --domains applogcdn.com byte-test.com sitemana.com \
-    --yaml cn.yaml proxy.yaml
+    --yaml direct.yaml proxy.yaml
 ```
 
 `--expect` 默认 `auto`：域名在 `reject.yaml` 命中或 skip-list 为 `skip` 时按 skip 项校验，
@@ -34,4 +34,4 @@ $PY .agents/skills/fill-issues-domain/scripts/verify-landing/verify_landing.py \
 同时能识别 `DOMAIN-SUFFIX,ingesteer.services-prod.nsvcs.net` 这类**精确主机**规则对主域的部分覆盖，
 输出命中行号供人工判断。
 
-其他约定：空文件（如未落内容的本地 `cn.yaml`）自动跳过；`config.yaml` 为本地配置，不参与扫描。
+其他约定：空文件自动跳过；`config.yaml` 为本地配置，不参与扫描。
