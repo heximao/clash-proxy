@@ -11,10 +11,11 @@ payload:
   - DOMAIN-SUFFIX,linuxdo.org
   - DOMAIN-SUFFIX,gnu.org
   - DOMAIN-SUFFIX,kali.download
-# === 安全研究 / 恶意软件库（2026-10-16 漏网之鱼补录）===
+
+# === 安全研究 / 恶意软件库（2026-10-16 漏网之鱼补录） ===
   - DOMAIN-SUFFIX,team-cymru.com
 
-# === 漏网之鱼（2026-06-07 补录）===
+# === 漏网之鱼（2026-06-07 补录） ===
   - DOMAIN-SUFFIX,oaistatsig.com
   - DOMAIN-SUFFIX,pypi.org
   - DOMAIN-SUFFIX,snapcraft.io
@@ -22,7 +23,7 @@ payload:
   - DOMAIN-SUFFIX,stripecdn.com
   - DOMAIN-SUFFIX,vercel.app
 
-# === 漏网之鱼（2026-06-06 补录）===
+# === 漏网之鱼（2026-06-06 补录） ===
   - DOMAIN-SUFFIX,config.mapbox.com
   - DOMAIN-SUFFIX,dynatrace.com
   - DOMAIN,browser-intake-us5-datadoghq.com
@@ -33,7 +34,7 @@ payload:
   - DOMAIN-SUFFIX,hbbz.top
   - DOMAIN-SUFFIX,voipstunt.com
 
-# === 漏网之鱼（2026-06-05 补录）===
+# === 漏网之鱼（2026-06-05 补录） ===
   - DOMAIN-SUFFIX,onesignal.com
   - DOMAIN-SUFFIX,datadoghq.com
   - DOMAIN-SUFFIX,browser-intake-datadoghq.com
@@ -42,7 +43,7 @@ payload:
   - DOMAIN-SUFFIX,cnouyi.pizza
   - DOMAIN-SUFFIX,edu.kg
 
-# === 漏网之鱼（2026-06-02 补录）===
+# === 漏网之鱼（2026-06-02 补录） ===
   - DOMAIN-SUFFIX,go.cfapi.ccwu.cc
   - DOMAIN-SUFFIX,ttt.sh
   - DOMAIN-SUFFIX,argotunnel.com
@@ -85,7 +86,7 @@ payload:
   - DOMAIN-SUFFIX,ocsp.digicert.com
   - DOMAIN-SUFFIX,psu.edu
 
-# === ##### Adgruad ===
+# === AdGuard ===
   - DOMAIN-SUFFIX,adtidy.org
 
 # === docker ===
@@ -106,20 +107,20 @@ payload:
   - DOMAIN-SUFFIX,appstorrent.ru
   - DOMAIN-SUFFIX,macked.app
 
-# === ##### 密码管理器 ===
+# === 密码管理器 ===
   - DOMAIN-SUFFIX,bitwarden.com
   - DOMAIN-SUFFIX,bitwarden.net
   - DOMAIN-SUFFIX,1password.com
 
-# === # Kwrt ===
+# === Kwrt ===
   - DOMAIN-SUFFIX,openwrt.ai
   - DOMAIN-SUFFIX,prompts.chat
 
-# === # ubuntu ===
+# === Ubuntu ===
   - DOMAIN-SUFFIX,ubuntu.com
-  - IP-CIDR,185.125.190.57,no-resolve
+  - IP-CIDR,185.125.190.57/32,no-resolve
 
-# === # Nodejs ===
+# === Node.js ===
   - DOMAIN-SUFFIX,asusrouter.com
   - DOMAIN-SUFFIX,nodejs.org
   - DOMAIN-SUFFIX,nodesource.com
@@ -128,12 +129,10 @@ payload:
   - DOMAIN-SUFFIX,npmmirror.com
   - DOMAIN-SUFFIX,opencodecn.com
 
-# === # royal TSX ===
+# === Royal TSX ===
   - DOMAIN-SUFFIX,adspower.net
   - DOMAIN-SUFFIX,royalapps.com
   - DOMAIN-SUFFIX,royalapps.onfastspring.com
-
-# === 不能直连，也就是被墙的 ===
 
 # === 机器人验证 ===
   - DOMAIN-SUFFIX,hcaptcha.com
@@ -195,9 +194,7 @@ payload:
 # 判据 2 同厂商兄弟域 oracle.com 已在同组）
   - DOMAIN-SUFFIX,oraclecloud.com
 
-# === Cloud Hosting ===
-
-# === 免费版 ===
+# === Cloud Hosting / 免费版 ===
   - DOMAIN-SUFFIX,galaxycloud.app
   - DOMAIN-SUFFIX,huggingface.co
   - DOMAIN-SUFFIX,vercel-storage.com
@@ -216,8 +213,6 @@ payload:
   - DOMAIN-SUFFIX,knock.app
   - DOMAIN-SUFFIX,smartmailcloud.com
 
-# === 机场(订阅) ===
-
 # === 一元机场 ===
   - DOMAIN-SUFFIX,xn--1-q07a56pdss.org
   - DOMAIN-SUFFIX,xn--4gq62f.com
@@ -229,7 +224,7 @@ payload:
   - DOMAIN-SUFFIX,laower.wasmer.app
   - DOMAIN-SUFFIX,rapid-disk-29c72222.he-ximao.workers.dev
 
-# === 云服务 / CDN / 证书（原「Top blocked sites」组，2026-10-28 拆分）===
+# === 云服务 / CDN / 证书（原「Top blocked sites」组，2026-10-28 拆分） ===
   - DOMAIN-SUFFIX,akamaihd.net
   - DOMAIN-SUFFIX,amazonaws.com
   - DOMAIN-SUFFIX,amazonaws.com.cn
@@ -272,7 +267,7 @@ payload:
   - DOMAIN-SUFFIX,vultr.com
   - DOMAIN-SUFFIX,yastatic.net
 
-# === 工具 / 软件 / 开发（原「Top blocked sites」组，2026-10-28 拆分）===
+# === 工具 / 软件 / 开发（原「Top blocked sites」组，2026-10-28 拆分） ===
   - DOMAIN-SUFFIX,3u-tools.com
   - DOMAIN-SUFFIX,abpchina.org
   - DOMAIN-SUFFIX,adblockplus.org
@@ -434,7 +429,7 @@ payload:
   - DOMAIN-SUFFIX,workflow.is
   - DOMAIN-SUFFIX,workflowy.com
 
-# === 媒体 / 新闻 / 出版（原「Top blocked sites」组，2026-10-28 拆分）===
+# === 媒体 / 新闻 / 出版（原「Top blocked sites」组，2026-10-28 拆分） ===
   - DOMAIN-SUFFIX,9to5mac.com
   - DOMAIN-SUFFIX,anthonycalzadilla.com
   - DOMAIN-SUFFIX,aol.com
@@ -577,7 +572,7 @@ payload:
   - DOMAIN-SUFFIX,youmaker.com
   - DOMAIN-SUFFIX,zaobao.com.sg
 
-# === 电商 / 消费 / 生活服务（原「Top blocked sites」组，2026-10-28 拆分）===
+# === 电商 / 消费 / 生活服务（原「Top blocked sites」组，2026-10-28 拆分） ===
   - DOMAIN-SUFFIX,amazon.co
   - DOMAIN-SUFFIX,amazon.co.jp
   - DOMAIN-SUFFIX,amazon.com
@@ -593,7 +588,7 @@ payload:
   - DOMAIN-SUFFIX,vzw.com
   - DOMAIN-SUFFIX,yesasia.com
 
-# === 社交 / 通讯 / 邮箱（原「Top blocked sites」组，2026-10-28 拆分）===
+# === 社交 / 通讯 / 邮箱（原「Top blocked sites」组，2026-10-28 拆分） ===
   - DOMAIN-SUFFIX,4sqi.net
   - DOMAIN-SUFFIX,accountkit.com
   - DOMAIN-SUFFIX,badoo.com
@@ -634,7 +629,7 @@ payload:
   - DOMAIN-SUFFIX,vine.co
   - DOMAIN-SUFFIX,visibletweets.com
 
-# === 游戏 / 娱乐 / 音视频（原「Top blocked sites」组，2026-10-28 拆分）===
+# === 游戏 / 娱乐 / 音视频（原「Top blocked sites」组，2026-10-28 拆分） ===
   - DOMAIN-SUFFIX,armorgames.com
   - DOMAIN-SUFFIX,cygames.jp
   - DOMAIN-SUFFIX,dmm.co.jp
@@ -672,7 +667,7 @@ payload:
   - DOMAIN-SUFFIX,yidio.com
   - DOMAIN-SUFFIX,yourlisten.com
 
-# === 下载 / 网盘 / 成人（原「Top blocked sites」组，2026-10-28 拆分）===
+# === 下载 / 网盘 / 成人（原「Top blocked sites」组，2026-10-28 拆分） ===
   - DOMAIN-SUFFIX,4shared.com
   - DOMAIN-SUFFIX,apk-dl.com
   - DOMAIN-SUFFIX,apkpure.com
@@ -708,7 +703,7 @@ payload:
   - DOMAIN-SUFFIX,uhdwallpapers.org
   - DOMAIN-SUFFIX,uploaded.net
 
-# === 代理 / VPN / 隐私工具（原「Top blocked sites」组，2026-10-28 拆分）===
+# === 代理 / VPN / 隐私工具（原「Top blocked sites」组，2026-10-28 拆分） ===
   - DOMAIN-SUFFIX,4everproxy.com
   - DOMAIN-SUFFIX,freeopenproxy.com
   - DOMAIN-SUFFIX,getfoxyproxy.org
@@ -734,7 +729,7 @@ payload:
   - DOMAIN-SUFFIX,webwarper.net
   - DOMAIN-SUFFIX,zalmos.com
 
-# === 政府 / 教育 / 其他（原「Top blocked sites」组，2026-10-28 拆分）===
+# === 政府 / 教育 / 其他（原「Top blocked sites」组，2026-10-28 拆分） ===
   - DOMAIN-SUFFIX,2o7.net
   - DOMAIN-SUFFIX,allconnected.co
   - DOMAIN-SUFFIX,archives.gov
@@ -807,7 +802,7 @@ payload:
   - DOMAIN-SUFFIX,zacebook.com
   - DOMAIN-SUFFIX,zeutch.com
 
-# === Google 开发者 / 实验站点（原「USER-AGENT,WhatsApp*」段，2026-10-28 重组）===
+# === Google 开发者 / 实验站点（原「USER-AGENT,WhatsApp*」段，2026-10-28 重组） ===
   - DOMAIN-SUFFIX,1e100.net
   - DOMAIN-SUFFIX,abc.xyz
   - DOMAIN-SUFFIX,appspot.com
@@ -827,7 +822,7 @@ payload:
   - DOMAIN-SUFFIX,webmproject.org
   - DOMAIN-SUFFIX,webrtc.org
 
-# === 海外站点 / 工具（原「USER-AGENT,WhatsApp*」段，2026-10-28 重组）===
+# === 海外站点 / 工具（原「USER-AGENT,WhatsApp*」段，2026-10-28 重组） ===
   - DOMAIN-SUFFIX,akamai.net
   - DOMAIN-SUFFIX,bandwagonhost.com
   - DOMAIN-SUFFIX,blogblog.com
@@ -847,7 +842,7 @@ payload:
   - DOMAIN-SUFFIX,twitpic.com
   - DOMAIN-SUFFIX,unfiltered.news
 
-# === 关键词兜底（历史遗留）===
+# === 关键词兜底（历史遗留） ===
   - DOMAIN-KEYWORD,appledaily
   - DOMAIN-KEYWORD,beetalk
   - DOMAIN-KEYWORD,blogspot
@@ -914,7 +909,7 @@ payload:
 # === 漏网之鱼（2026-06-26 补录）CDN ===
   - DOMAIN-SUFFIX,mintcdn.com
 
-# === Riot Games（2026-09-29 漏网之鱼补录）===
+# === Riot Games（2026-09-29 漏网之鱼补录） ===
   - DOMAIN-SUFFIX,lolesports.com
 
 # === 漏网之鱼（2026-09-29 补录）证书验证 ===
@@ -1028,7 +1023,7 @@ payload:
   - DOMAIN-SUFFIX,convex.dev
   - DOMAIN-SUFFIX,mupdf.com
 
-# === Logitech（2026-10-22 漏网之鱼补录）===
+# === Logitech（2026-10-22 漏网之鱼补录） ===
   - DOMAIN-SUFFIX,logitech.io
   - DOMAIN-SUFFIX,logitech.com
   - DOMAIN-SUFFIX,logitechg.com
@@ -1049,7 +1044,7 @@ payload:
   - DOMAIN-SUFFIX,wistia.net
   - DOMAIN-SUFFIX,qualtrics.com
 
-# === 漏网之鱼（2026-10-28 补录）海外杂项（issues-domain 定案）===
+# === 漏网之鱼（2026-10-28 补录）海外杂项（issues-domain 定案） ===
   - DOMAIN-SUFFIX,123169.xyz
   - DOMAIN-SUFFIX,111666.best
   - DOMAIN-SUFFIX,999831.xyz
@@ -1222,6 +1217,7 @@ payload:
 
 # IP风控不严格的AI平台统一使用
   - DOMAIN-SUFFIX,ai.com
+
 # === OpenCode Zen ===
   - DOMAIN-SUFFIX,opencode.ai
   - DOMAIN-SUFFIX,mcp.context7.com
@@ -1238,12 +1234,9 @@ payload:
   - DOMAIN-SUFFIX,openclaw.ai
   - DOMAIN-SUFFIX,clawhub.ai
 
-
 # === Token供应商 ===
   - DOMAIN-SUFFIX,poe.com
   - DOMAIN-SUFFIX,poecdn.net
-
-
 
 # === Hugging Face ===
   - DOMAIN-SUFFIX,hf.space
@@ -1252,12 +1245,14 @@ payload:
 # === 爬虫服务 ===
   - DOMAIN-SUFFIX,firecrawl.dev
   - DOMAIN-SUFFIX,tavily.com
+
 # === Skill.sh ===
   - DOMAIN-SUFFIX,skill.sh
 
 # === io.net ===
   - DOMAIN-SUFFIX,io.net
   - DOMAIN-SUFFIX,ionet.betteruptime.com
+
 # === 漏网之鱼（2026-09-29 补录）AI 服务 ===
   - DOMAIN-SUFFIX,newapi.ai
   - DOMAIN-SUFFIX,parallel.ai
@@ -1293,14 +1288,14 @@ payload:
 # === 漏网之鱼（2026-11-23 补录）AI 服务 ===
   - DOMAIN-SUFFIX,nekuda.ai
 
-# === Cloud Server ===
+# === NVIDIA ===
   - DOMAIN-SUFFIX,nvidia.com
 
 # === NVIDIA News ===
   - DOMAIN-SUFFIX,go.nvidianews.com
   - DOMAIN-SUFFIX,info.nvidianews.com
 
-# === AI 推理平台（2026-11-28 风控预置白名单）===
+# === AI 推理平台（2026-11-28 风控预置白名单） ===
   - DOMAIN-SUFFIX,groq.com
   - DOMAIN-SUFFIX,cohere.com
   - DOMAIN-SUFFIX,together.ai
@@ -1310,7 +1305,7 @@ payload:
   - DOMAIN-SUFFIX,elevenlabs.io
   - DOMAIN-SUFFIX,deepmind.com
 
-# === Telegram（2026-11-30 由 telegram.yaml 并入）===
+# === Telegram（2026-11-30 由 telegram.yaml 并入） ===
   - IP-CIDR,5.28.195.2/32,no-resolve
   - IP-CIDR,91.105.192.0/23,no-resolve
   - IP-CIDR,91.108.0.0/16,no-resolve
@@ -1365,7 +1360,7 @@ payload:
   - DOMAIN-SUFFIX,telegram.org
   - DOMAIN-SUFFIX,telesco.pe
 
-# === 海外站点 / 日本互联网服务（2026-11-30 漏网之鱼补录）===
+# === 海外站点 / 日本互联网服务（2026-11-30 漏网之鱼补录） ===
 # ameba.jp：CyberAgent 旗下日本博客平台（stat100.ameba.jp ×1，firefox）；
 # livedoor.com：LY Corporation 旗下日本门户网站（blog.livedoor.com ×1）；
 # mbga.jp：DeNA 旗下 Mobage 日本手游平台（ava-a.sp.mbga.jp ×1）
@@ -1373,7 +1368,7 @@ payload:
   - DOMAIN-SUFFIX,livedoor.com
   - DOMAIN-SUFFIX,mbga.jp
 
-# === 海外站点 / 服务（2026-12-01 漏网之鱼补录）===
+# === 海外站点 / 服务（2026-12-01 漏网之鱼补录） ===
 # 均需代理、无国内实证（首页 title 实证性质）：
 # substack.com 订阅式写作平台（substack.com / chinaunofficialarchives.substack.com）+
 # substackcdn.com 同厂商 CDN（NS awsdns）；
@@ -1388,7 +1383,7 @@ payload:
   - DOMAIN-SUFFIX,catchingnow.com
   - DOMAIN-SUFFIX,edisoncrackers.com
 
-# === 海外站点 / 服务（2026-12-02 漏网之鱼补录）===
+# === 海外站点 / 服务（2026-12-02 漏网之鱼补录） ===
 # 均无国内实证（NS 为海外解析商）：
 # lexica.art AI 图像检索/生成站（image.lexica.art ×12 + lexica.art ×2，firefox；NameCheap + Cloudflare NS）；
 # intensedebate.com Automattic 旗下博客评论服务（www.intensedebate.com ×4，firefox；MarkMonitor + Automattic NS，首页 title 实证）；

@@ -1,16 +1,4 @@
 payload:
-  # Google 规则分组目录：
-  #   1. Google 核心域名
-  #   2. Google 核心 IP
-  #   3. Gmail 邮箱服务
-  #   4. 统计/广告/分析/API
-  # === 6. 其它 Google 相关域名 ===
-  # === withGoogle ===
-  - DOMAIN-SUFFIX,withgoogle.com
-
-  # === OSV (Open Source Vulnerabilities) API ===
-  - DOMAIN-SUFFIX,osv.dev
-  # === 7. Google with Fastly CDN ===
 
 # === Google 核心域名 ===
   - DOMAIN-SUFFIX,goog
@@ -25,58 +13,53 @@ payload:
 # === Google 核心 IP ===
   - IP-CIDR,8.8.8.8/32,no-resolve
   - IP-CIDR,8.8.4.4/32,no-resolve
-  - IP-CIDR,64.233.187.188/32,no-resolve
   - IP-CIDR,64.233.160.0/19,no-resolve
   - IP-CIDR,108.177.125.188/32,no-resolve
   - IP-CIDR,173.194.0.0/16,no-resolve
   - IP-CIDR,74.125.0.0/16,no-resolve
 
-# === Gemini CLI ===
+# === Gemini CLI / Google 图片 CDN ===
   - DOMAIN-SUFFIX,geminicli.com
   - DOMAIN-SUFFIX,ggpht.com
 
-# === 统计/广告/分析/API ===
+# === 统计 / 广告 / 分析 ===
   - DOMAIN-SUFFIX,2mdn.net
   - DOMAIN-SUFFIX,2mdn-cn.net
   - DOMAIN-SUFFIX,admob-cn.com
 
 # === Gmail 邮箱服务 ===
   - DOMAIN-SUFFIX,gmail.com
-    
 
-# === Google Cloud Run（2026-09-29 漏网之鱼补录；2026-10-22 扩域 a.run.app → run.app 全域，原 a.run.app 覆盖为其子集）===
+# === Google Cloud Run（2026-09-29 漏网之鱼补录；2026-10-22 扩域 a.run.app → run.app 全域，原 a.run.app 覆盖为其子集） ===
   - DOMAIN-SUFFIX,run.app
   - DOMAIN-SUFFIX,cloud.run
 
+# === Google 广告 / 分析（杂项） ===
   - DOMAIN-SUFFIX,app-analytics-services.com
-  
   - DOMAIN-SUFFIX,app-measurement.com
   - DOMAIN-SUFFIX,app-measurement-cn.com
-  
   - DOMAIN-SUFFIX,apps5.oingo.com
   - DOMAIN-SUFFIX,avail.googleflights.net
   - DOMAIN-SUFFIX,c.admob.com
-  
   - DOMAIN-SUFFIX,clickserve.cc-dt.com
   - DOMAIN-SUFFIX,clickserve.dartsearch.net
-  
   - DOMAIN-SUFFIX,cn.widevine.com
   - DOMAIN-SUFFIX,dartsearch-cn.net
-  
+
 # === DoubleClick 广告平台 ===
   - DOMAIN-SUFFIX,doubleclick.net
   - DOMAIN-SUFFIX,doubleclick-cn.net
-  
+
+# === Google 下载 / 崩溃分析 / 其他 ===
   - DOMAIN-SUFFIX,download.qatp1.net
   - DOMAIN-SUFFIX,firebase-settings.crashlytics.com
-
   - DOMAIN-SUFFIX,gonglchuangl.net
   - DOMAIN-SUFFIX,gongyichuangyi.net
-  
+
 # === Google Analytics 分析 ===
   - DOMAIN-SUFFIX,google-analytics.com
   - DOMAIN-SUFFIX,google-analytics-cn.com
-  
+
 # === Google 广告服务 ===
   - DOMAIN-SUFFIX,googleads.com
   - DOMAIN-SUFFIX,googleadapis.com
@@ -84,7 +67,7 @@ payload:
   - DOMAIN-SUFFIX,googleadservices.com
   - DOMAIN-SUFFIX,googleanalytics.com
   - DOMAIN-SUFFIX,googleapps-cn.com
-  
+
 # === Google API 服务 ===
   - DOMAIN-SUFFIX,googleapis.com
   - DOMAIN-SUFFIX,googleapis-cn.com
@@ -95,64 +78,57 @@ payload:
 # === Google 广告联盟 ===
   - DOMAIN-SUFFIX,googlesyndication.com
   - DOMAIN-SUFFIX,googlesyndication-cn.com
-  
   - DOMAIN-SUFFIX,googletagmanager.com
   - DOMAIN-SUFFIX,googletagmanager-cn.com
-  
   - DOMAIN-SUFFIX,googletagservices.com
   - DOMAIN-SUFFIX,googletagservices-cn.com
-  
   - DOMAIN-SUFFIX,googletraveladservices-cn.com
   - DOMAIN-SUFFIX,googletraveladservices.com
-  
-  - DOMAIN-SUFFIX,googleusercontent.com
-  
   - DOMAIN-SUFFIX,googlevads-cn.com
-  
+  - DOMAIN-SUFFIX,gtm.oasisfeng.com
+
+# === Google 静态资源 / CDN ===
+  - DOMAIN-SUFFIX,googleusercontent.com
   - DOMAIN-SUFFIX,gstatic.com
   - DOMAIN-SUFFIX,gstatic.cn
   - DOMAIN-SUFFIX,gstatic-cn.com
-  
-  - DOMAIN-SUFFIX,gtm.oasisfeng.com
-  
   - DOMAIN-SUFFIX,gvt1.com
   - DOMAIN-SUFFIX,gvt1-cn.com
-
   - DOMAIN-SUFFIX,gvt2.com
   - DOMAIN-SUFFIX,gvt2-cn.com
-  
+
+# === Google 服务端点（qatp1 / qpdp1 / qcpp1 等） ===
   - DOMAIN-SUFFIX,monitoring.qpdp1.net
-  
   - DOMAIN-SUFFIX,qagpublic.qatp1.net
-  
   - DOMAIN-SUFFIX,qgadmin.qcpp1.net
-  
   - DOMAIN-SUFFIX,qiao-cn.com
   - DOMAIN-SUFFIX,qpx.googleflights.net
-  
   - DOMAIN-SUFFIX,qualysapi.qatp1.net
   - DOMAIN-SUFFIX,qualysguard.qpdp1.net
-
   - DOMAIN-SUFFIX,scanservice1.qcpp1.net
 
+# === Google 验证码 / 崩溃分析 / 重定向 ===
   - DOMAIN-SUFFIX,recaptcha.net
   - DOMAIN-SUFFIX,recaptcha-cn.net
-  
   - DOMAIN-SUFFIX,redirector.bdn.dev
-
   - DOMAIN-SUFFIX,redirector.xn--ngstr-lra8j.com
-
   - DOMAIN-SUFFIX,service.urchin.com
   - DOMAIN-SUFFIX,settings.crashlytics.com
   - DOMAIN-SUFFIX,update.crashlytics.com
   - DOMAIN-SUFFIX,www.destinationurl.com
   - DOMAIN-SUFFIX,www.pxcc.com
   - DOMAIN-SUFFIX,xn--flw351e.com
+
+# === Chrome / Chromium ===
   - DOMAIN-SUFFIX,chrome.com
   - DOMAIN-SUFFIX,chromecast.com
   - DOMAIN-SUFFIX,chromercise.com
   - DOMAIN-SUFFIX,chromestatus.com
   - DOMAIN-SUFFIX,chromium.org
+
+# === 其他 Google 服务 ===
+  - DOMAIN-SUFFIX,withgoogle.com
+  - DOMAIN-SUFFIX,osv.dev
 
 # === Google with Fastly CDN ===
   - DOMAIN-SUFFIX,google-ohttp-relay-safebrowsing.fastly-edge.com
@@ -160,6 +136,7 @@ payload:
 # ============================================================
 # 以下为原 youtube.yaml 内容（2026-12-02 并入）：YouTube
 # ============================================================
+
 # === YouTube 核心域名 ===
   - DOMAIN-SUFFIX,youtube
   - DOMAIN-SUFFIX,youtube.com
@@ -172,9 +149,6 @@ payload:
 
 # === YouTube 静态资源 ===
   - DOMAIN-SUFFIX,ytimg.com
-
-# === YouTube API ===
-  - DOMAIN-SUFFIX,youtubei.googleapis.com
 
 # === YouTube Education ===
   - DOMAIN-SUFFIX,redirector.c.youtubeeducation.com

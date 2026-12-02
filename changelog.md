@@ -1,5 +1,21 @@
 # 更新记录
 
+## 2026-12-02 规则优化：google.yaml / proxy.yaml 去冗余与格式整理（手动）
+
+- 背景：`dns.yaml` 删除后，工作区里 `google.yaml` / `proxy.yaml` 留有未提交的裸 IP 规则（`8.8.8.8` / `8.8.4.4` / `1.1.1.1`，无 `/32`），与文件内既有 `/32` 规则重复；本次一并清理。
+- `google.yaml`（工作区 107 → 103；相对 HEAD 105 → 103）：
+  - 移除重复裸 IP `IP-CIDR,8.8.8.8` / `8.8.4.4`（同文件已有 `/32`）。
+  - 移除一条被同文件更宽 `/19` 网段覆盖的 `/32` 规则。
+  - 移除被 `googleapis.com` 覆盖的 `youtubei.googleapis.com`。
+  - 结构整理：删除顶部过时的分组目录与编号注释；`withgoogle.com` / `osv.dev` 归入「其他 Google 服务」；将广告/分析、下载/崩溃分析、静态资源、服务端点、验证码、Chrome 拆为独立分组；`Gemini CLI` 组更名「Gemini CLI / Google 图片 CDN」；统一分组标题格式、清理行尾空白与组内空行。
+- `proxy.yaml`（工作区 1136 → 1135；相对 HEAD 规则集无增删）：
+  - 移除重复裸 IP `IP-CIDR,1.1.1.1`（同文件已有 `/32`）；Ubuntu 组内另一条裸 IPv4 规范为 `/32`。
+  - 修正分组标题：`##### Adgruad` → `AdGuard`、`##### 密码管理器` → `密码管理器`、`# Kwrt` / `# ubuntu` / `# Nodejs` / `# royal TSX` 去除多余 `#` 并规范大小写。
+  - 删除空分组「不能直连，也就是被墙的」「机场(订阅)」；「Cloud Hosting」+「免费版」合并；第二个重名「Cloud Server」组（仅 `nvidia.com`）更名为「NVIDIA」。
+  - 统一分组标题格式（补 `===` 前空格）、整理组间空行。
+- 自检结果：`find_duplicates.py` 跨文件重复 0 / 文件内重复 0，退出码 0（扫描 20 个文件）；`yaml.safe_load` 校验 `google.yaml`（payload 103）/ `proxy.yaml`（payload 1135）通过；规则集对比 HEAD：`google.yaml` 仅少 1 条被 `/19` 覆盖的 `IP-CIDR` 与 1 条被 `googleapis.com` 覆盖的域名，`proxy.yaml` 规则集无增删；`check_coverage` 复核 9 个抽样域名/IP 全部 COVERED。
+- Git：main 提交（`google.yaml` + `proxy.yaml` + `changelog.md` + `duplicates.json` + `DUPLICATES.md`）→ push → 校验 `0  0`。
+
 ## 2026-12-02 规则合并：us-bank / us-broker / us-payment → us.yaml，删除 dns.yaml（手动）
 
 - 变更内容：
