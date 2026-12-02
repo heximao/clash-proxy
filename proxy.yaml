@@ -1030,6 +1030,8 @@ payload:
   - DOMAIN-SUFFIX,logitech.io
   - DOMAIN-SUFFIX,logitech.com
   - DOMAIN-SUFFIX,logitechg.com
+# logi.com：罗技品牌短域（marketplace.logi.com ×1，进程 LogiPluginService；NS ns-1/ns-2.logitech.com，判据 2 同厂商兄弟域）
+  - DOMAIN-SUFFIX,logi.com
 
 # === 漏网之鱼（2026-10-22 补录）海外杂项 ===
   - DOMAIN-SUFFIX,zoom.us
@@ -1383,3 +1385,14 @@ payload:
   - DOMAIN-SUFFIX,http.cat
   - DOMAIN-SUFFIX,catchingnow.com
   - DOMAIN-SUFFIX,edisoncrackers.com
+
+# === 海外站点 / 服务（2026-12-02 漏网之鱼补录）===
+# 均无国内实证（NS 为海外解析商）：
+# lexica.art AI 图像检索/生成站（image.lexica.art ×12 + lexica.art ×2，firefox；NameCheap + Cloudflare NS）；
+# intensedebate.com Automattic 旗下博客评论服务（www.intensedebate.com ×4，firefox；MarkMonitor + Automattic NS，首页 title 实证）；
+# mybrowseraddon.com / webbrowsertools.com / webextension.org 浏览器扩展目录站（firefox 各 ×2，均 PDR 注册 + Cloudflare NS，首页 title 实证）
+  - DOMAIN-SUFFIX,lexica.art
+  - DOMAIN-SUFFIX,intensedebate.com
+  - DOMAIN-SUFFIX,mybrowseraddon.com
+  - DOMAIN-SUFFIX,webbrowsertools.com
+  - DOMAIN-SUFFIX,webextension.org

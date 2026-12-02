@@ -1,5 +1,19 @@
 # 更新记录
 
+## 2026-12-02 漏网之鱼归类：昨日 12-01 日志 9 主域补录（proxy 6 / direct 3）（自动化轮）
+
+- 数据来源：`log/clashx-meta-log/2026-12-01_09-12-00`（昨日日期前缀，`cp -R` 自 `~/.config/clash.meta/logs`，只读源不做 mv/rm；4 个文件：`clashx.log` / `clashx_core_01_09-12-14.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`）。同步准备：`git fetch` 见远程 `0290145..30d6583`（bot 的 `reject.yaml` 自动合并，+4040 行），`pull --rebase` 快进后双向 `0  0`。另：`log/clashx-meta-log/2026-11-30_09-28-58` 为上轮遗留未归档目录，本轮复核其提取结果（85 候选）全部已 COVERED 或属 `nic.*` 主域归并假阳性（精确主机 `whois.nic.*` 已覆盖），确认上轮已补录完毕，仅归档遗漏，本轮补归档。
+- 提取量：候选域名 66 个（`match Match` 34 / `oc-cn-domain` 32），主域归并 45 个；公网裸 IP 0；skip-list 命中 1（`skeet.cc.cd` ×2，上轮已裁决无主端点）；manual 命中 0；伪域名 0、探针 0、私有 IP 0。
+- `check_coverage` 判定：covered 36 / uncovered 9（brand-anchor 1 = `catchingnow.cn`）。covered 整批跳过（`hf.space` → proxy.yaml:1245、`openrouter.ai` / `agnes-ai.com` / `agnes-ai.cn` / `sensenova.cn` / `inputsource.pro` / `rdap.org` / `verisign.com` / `registry.co` / `yhgfb-cn-static.com` / `f-droid.org` → direct.yaml、`qlogo.cn` / `qpic.cn` / `weixin.com` / `weixinbridge.com` / `servicewechat.com` → wechat.yaml、`usemagpie.ai` / `models.dev` / `opencode.ai` / `tavily.com` / `catchingnow.com` / `edisoncrackers.com` / `hostinger.com` / `http.cat` / `substack.com` → proxy.yaml、`cravatar.com` / `aibase.com` / `chinaz.com` / `2bulu.com` / `coolapk.com` / `chaitin.cn` / `foxirj.com` / `apollo.auto` / `yoojia.com` / `tianditu.gov.cn` → cn.yaml，均上轮 12-01 补录；本轮日志中大量 `curl(1)` 命中即上轮 RDAP/HTTP 查证流量回显）。
+- 补录明细（9 主域 = 9 条 `DOMAIN-SUFFIX`，2 文件）：
+  - **`proxy.yaml`「Logitech（2026-10-22 漏网之鱼补录）」组**：`logi.com`。命中 `marketplace.logi.com`(1)，进程 `LogiPluginService`；DoH NS `ns-1/ns-2.logitech.com` 实证罗技自有解析，判据 2 同厂商兄弟域（`logitech.com` / `logitech.io` / `logitechg.com` 已在同组）。
+  - **`proxy.yaml`「海外站点 / 服务（2026-12-02 漏网之鱼补录）」新组**（5 个，均无国内实证、NS 为海外解析）：`lexica.art`（`image.lexica.art`(12)+`lexica.art`(2)，firefox；RDAP NameCheap + Cloudflare NS，AI 图像检索/生成站）；`intensedebate.com`（`www.intensedebate.com`(4)，firefox；MarkMonitor + `ns1-3.automattic.com`，首页 title 实证为 Automattic 旗下博客评论服务）；`mybrowseraddon.com` / `webbrowsertools.com` / `webextension.org`（firefox 各 2 次，均 PDR 注册 + Cloudflare NS，首页 title 实证为浏览器扩展目录站）。
+  - **`direct.yaml`「国内平台 / CDN 杂项（2026-12-02 漏网之鱼补录）」新组**（3 个）：`99uri.com`（`99uri.com` ×12，`Google Chrome Helper (Aperitif)`；RDAP eName + `vip3/vip4.alidns.com`，A 记录 CNAME 至 `cdngslb.com` 腾讯云 CDN，`oc-cn-domain` 命中，国内平台杂项）；`yirujs.com`（`zz12.yirujs.com`(7)+`zz13.yirujs.com`(1)，firefox；RDAP 阿里云 HiChina + `dns7/dns8.hichina.com`，`oc-cn-domain` 命中，国内静态资源节点）；`catchingnow.cn`（`www.catchingnow.cn`(1)；判据 1 BRAND-ANCHOR 指向 `proxy.yaml` 的 `catchingnow.com`，但 DoH NS `f1g1ns*.dnspod.net` 国内解析且 `oc-cn-domain` 命中，按 AGENTS.md「`.cn` 域名全部归 `direct.yaml`」裁定与 `airbnb.cn` 先例落 `direct.yaml`）。
+- 未收录及原因：`skeet.cc.cd`（skip-list 已裁决无主端点/公共免费二级域不可整段收录，自动跳过）；covered 36 主域整批跳过；无新增广告/追踪类、无伪域名/探针族。
+- 待人工确认：无新增（`issues-domain.md` 维持 0 项，skip-list 无新增 `manual`/`skip`）。
+- 自检结果：`find_duplicates.py` 跨文件重复 0 / 文件内重复 0，退出码 0（`duplicates.json` 已更新）；`yaml.safe_load` 校验 `proxy.yaml`（payload 1133）/ `direct.yaml`（319）通过；补录后 `check_coverage` 复核 9 个主域全部 COVERED。
+- Git：main 提交（`proxy.yaml` + `direct.yaml` + `changelog.md` + `duplicates.json`）→ push → 校验 `0  0`。
+
 ## 2026-12-01 漏网之鱼归类：昨日 11-30 日志 36 主域 + 9 精确主机补录 + 1 无主端点裁决（自动化轮）
 
 - 数据来源：`log/clashx-meta-log/2026-11-30_09-28-58`（昨日日期前缀，`cp -R` 自 `~/.config/clash.meta/logs`，只读源不做 mv/rm；4 个文件：`clashx.log` / `clashx_core_30_09-29-33.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`）。同步准备：`git fetch` 见远程 `3465d68..b97fff6`（bot 的 reject.yaml 自动合并，+352 行），`pull --rebase` 快进后双向 `0  0`。

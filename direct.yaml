@@ -481,3 +481,12 @@ payload:
 # === 贝壳找房 / Beike（2026-11-30 漏网之鱼补录）===
 # sz.ke.com ×1（进程 2.1.332，oc-cn-domain 类别），贝壳找房深圳站，国内房地产平台
   - DOMAIN-SUFFIX,ke.com
+
+# === 国内平台 / CDN 杂项（2026-12-02 漏网之鱼补录）===
+# 99uri.com：eName 注册 + vip3/vip4.alidns.com，CNAME 至 cdngslb.com（腾讯云 CDN），Chrome 访问 ×12，oc-cn-domain 命中；
+# yirujs.com：阿里云 HiChina 注册 + dns7/dns8.hichina.com，zz12/zz13.yirujs.com 静态资源节点，firefox ×8，oc-cn-domain 命中；
+# catchingnow.cn：判据 1 BRAND-ANCHOR（catchingnow.com 在 proxy.yaml），但 NS f1g1ns*.dnspod.net 国内解析且 oc-cn-domain 命中，
+# 按 .cn 归 direct 先例（airbnb.cn）落 direct
+  - DOMAIN-SUFFIX,99uri.com
+  - DOMAIN-SUFFIX,yirujs.com
+  - DOMAIN-SUFFIX,catchingnow.cn

@@ -2046,6 +2046,15 @@
     "DOMAIN-SUFFIX,ke.com": [
       "direct.yaml"
     ],
+    "DOMAIN-SUFFIX,99uri.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,yirujs.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,catchingnow.cn": [
+      "direct.yaml"
+    ],
     "IP-CIDR,8.8.8.8,no-resolve": [
       "dns.yaml"
     ],
@@ -5613,6 +5622,9 @@
     "DOMAIN-SUFFIX,logitechg.com": [
       "proxy.yaml"
     ],
+    "DOMAIN-SUFFIX,logi.com": [
+      "proxy.yaml"
+    ],
     "DOMAIN-SUFFIX,zoom.us": [
       "proxy.yaml"
     ],
@@ -6373,6 +6385,21 @@
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,edisoncrackers.com": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,lexica.art": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,intensedebate.com": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,mybrowseraddon.com": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,webbrowsertools.com": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,webextension.org": [
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,redd.it": [
