@@ -1,5 +1,23 @@
 # 更新记录
 
+## 2026-12-03 规则迁移：全部 .cn 域名规则并入 direct.yaml（手动）
+
+- 背景：统一 `.cn` 域名归属——`.cn` 域名网络层面可直连，统一归 `direct.yaml`（DIRECT），不再分散在厂商 / 地区文件里走各自策略组。
+- 迁移范围：8 个源文件共 23 条 `.cn` 域名规则全部移除，按原分组名追加至 `direct.yaml` 末尾（各带「（.cn 域名迁入，2026-12-03）」来源注释）。`reject.yaml` 的 1269 条 `.cn` 规则不在范围（该文件由 GitHub Actions 每日从 Loyalsoldier 上游自动生成，禁止本地编辑）。
+- 迁移明细（源文件 → 分组 → 规则）：
+  - `apple.yaml`（96 条，−6）→ 「Apple China」：`apple.cn` / `apple.com.cn` / `icloud.com.cn` / `apple-icloud.cn` / `appleicloud.cn` / `icloud-apple.cn`。
+  - `google.yaml`（101 条，−2）→ 「Google 核心域名」：`google.cn`；「Google 静态资源 / CDN」：`gstatic.cn`。
+  - `hk.yaml`（36 条，−1）→ 「券商」：`longbridge.cn`（长桥 Longbridge 香港券商；该组其余 `longbridge.com` / `lbkrs.com` 等仍走香港策略组）。
+  - `lan.yaml`（36 条，−2）→ 「路由器 / 网关本地管理页」：`DOMAIN,tplogin.cn` / `DOMAIN,melogin.cn`（TP-Link / 水星路由器后台）。
+  - `microsoft.yaml`（72 条，−3）→ 「Microsoft China」：`outlook.cn` / `azure.cn` / `windowslive.cn`。
+  - `proxy.yaml`（1131 条，−4）→ 「AWS China」：`amazonaws.com.cn`；「Bloomberg」：`bloomberg.cn`；「其他」：`chalungu.cn` / `wheel-size.cn`。
+  - `us.yaml`（69 条，−2）→ 「Interactive Brokers」：`interactivebrokers.com.cn` / `ibkr.com.cn`。
+  - `wechat.yaml`（5 条，−3）→ 「QQ / 腾讯」：`qlogo.cn` / `qpic.cn`；「微信支付」：`wechatpay.cn`。
+- 结果：`direct.yaml` 515 → 538 条（+23）；源文件均无 `.cn` 规则残留（已用 `git ls-files` 全量复查确认）。
+- 功能影响提示（预期内，但值得知道）：上述域名从原策略组改为 DIRECT 直连，其中 `longbridge.cn`（原香港券商）、`amazonaws.com.cn`（AWS 中国宁夏区）、`azure.cn`（原微软）等原先走代理；若后续出现访问异常，需回查这几条的直连稳定性。
+- 自检结果：`find_duplicates.py` 跨文件重复 0 / 文件内重复 0，退出码 0（扫描 20 个文件）；`DUPLICATES.md` 本次无改动（0 条状态沿用上一轮提交 `71c0de4`，AGENTS.md 记载的基线 1 条 `settings.crashlytics.com` 重复已在那轮消除，`duplicates.json` 仅因规则集变化重生成）；`yaml.safe_load` 校验 9 个涉及文件（`direct.yaml` payload 538 / `apple.yaml` 96 / `google.yaml` 101 / `hk.yaml` 36 / `lan.yaml` 36 / `microsoft.yaml` 72 / `proxy.yaml` 1131 / `us.yaml` 69 / `wechat.yaml` 5）全部通过。
+- Git：main 提交（`direct.yaml` + 8 个源文件 + `changelog.md` + `duplicates.json`）→ push → 校验 `0 0`。
+
 ## 2026-12-02 规则优化：google.yaml / proxy.yaml 去冗余与格式整理（手动）
 
 - 背景：`dns.yaml` 删除后，工作区里 `google.yaml` / `proxy.yaml` 留有未提交的裸 IP 规则（`8.8.8.8` / `8.8.4.4` / `1.1.1.1`，无 `/32`），与文件内既有 `/32` 规则重复；本次一并清理。

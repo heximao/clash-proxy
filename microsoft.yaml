@@ -16,7 +16,6 @@ payload:
   - DOMAIN-SUFFIX,office.net
   - DOMAIN-SUFFIX,office365.com
   - DOMAIN-SUFFIX,outlook.com
-  - DOMAIN-SUFFIX,outlook.cn
   - DOMAIN-SUFFIX,passport.net
   - DOMAIN-SUFFIX,onedrive.com
   - DOMAIN-SUFFIX,1drv.com
@@ -37,7 +36,6 @@ payload:
 
 # === Azure / Cloud ===
   - DOMAIN-SUFFIX,azure.com
-  - DOMAIN-SUFFIX,azure.cn
   - DOMAIN-SUFFIX,azure.net
   - DOMAIN-SUFFIX,azureedge.net
   - DOMAIN-SUFFIX,azurefd.net
@@ -51,7 +49,6 @@ payload:
   - DOMAIN-SUFFIX,windows.net
   - DOMAIN-SUFFIX,windowsazure.com
   - DOMAIN-SUFFIX,windowsupdate.com
-  - DOMAIN-SUFFIX,windowslive.cn
   - DOMAIN-SUFFIX,msftncsi.com
   - DOMAIN-SUFFIX,trafficmanager.net
 

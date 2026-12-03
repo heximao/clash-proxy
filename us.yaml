@@ -68,10 +68,8 @@ payload:
   - DOMAIN-SUFFIX,firstrade.net
 # 盈透
   - DOMAIN-SUFFIX,interactivebrokers.com.hk
-  - DOMAIN-SUFFIX,interactivebrokers.com.cn
   - DOMAIN-SUFFIX,interactivebrokers.com
   - DOMAIN-SUFFIX,ibkr.com
-  - DOMAIN-SUFFIX,ibkr.com.cn
 
   - DOMAIN-SUFFIX,www.clientam.com
 

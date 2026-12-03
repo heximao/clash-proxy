@@ -779,3 +779,60 @@ payload:
   - DOMAIN-SUFFIX,zztfly.com
 # === 小红书 CDN（2026-10-21 漏网之鱼补录）===
   - DOMAIN-SUFFIX,xhscdn.com
+# === Apple China（.cn 域名迁入，2026-12-03）===
+  - DOMAIN-SUFFIX,apple.cn
+  - DOMAIN-SUFFIX,apple.com.cn
+  - DOMAIN-SUFFIX,icloud.com.cn
+  - DOMAIN-SUFFIX,apple-icloud.cn
+  - DOMAIN-SUFFIX,appleicloud.cn
+  - DOMAIN-SUFFIX,icloud-apple.cn
+
+# === Google China（.cn 域名迁入，2026-12-03）===
+  - DOMAIN-SUFFIX,google.cn
+
+# === 券商（长桥 / Longbridge）（.cn 域名迁入，2026-12-03）===
+  - DOMAIN-SUFFIX,longbridge.cn
+
+# === 路由器 / 网关本地管理页（.cn 域名迁入，2026-12-03）===
+  - DOMAIN,tplogin.cn
+
+# === Microsoft China（.cn 域名迁入，2026-12-03）===
+  - DOMAIN-SUFFIX,outlook.cn
+
+# === AWS China（.cn 域名迁入，2026-12-03）===
+  - DOMAIN-SUFFIX,amazonaws.com.cn
+
+# === 其他（.cn 域名迁入，2026-12-03）===
+  - DOMAIN-SUFFIX,wheel-size.cn
+
+# === Interactive Brokers（.cn 域名迁入，2026-12-03）===
+  - DOMAIN-SUFFIX,interactivebrokers.com.cn
+
+# === QQ / 腾讯（.cn 域名迁入，2026-12-03）===
+  - DOMAIN-SUFFIX,qlogo.cn
+  - DOMAIN-SUFFIX,qpic.cn
+
+# === Google 静态资源 / CDN（.cn 域名迁入，2026-12-03）===
+  - DOMAIN-SUFFIX,gstatic.cn
+
+# === 路由器 / 网关本地管理页（.cn 域名迁入，2026-12-03）===
+  - DOMAIN,melogin.cn
+
+# === Microsoft China（.cn 域名迁入，2026-12-03）===
+  - DOMAIN-SUFFIX,azure.cn
+
+# === Bloomberg（.cn 域名迁入，2026-12-03）===
+  - DOMAIN-SUFFIX,bloomberg.cn
+
+# === Interactive Brokers（.cn 域名迁入，2026-12-03）===
+  - DOMAIN-SUFFIX,ibkr.com.cn
+
+# === 微信支付（.cn 域名迁入，2026-12-03）===
+  - DOMAIN-SUFFIX,wechatpay.cn
+
+
+# === Microsoft China（.cn 域名迁入，2026-12-03）===
+  - DOMAIN-SUFFIX,windowslive.cn
+
+# === 车家号 / 其他（.cn 域名迁入，2026-12-03）===
+  - DOMAIN-SUFFIX,chalungu.cn

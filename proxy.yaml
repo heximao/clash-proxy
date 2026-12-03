@@ -227,7 +227,6 @@ payload:
 # === 云服务 / CDN / 证书（原「Top blocked sites」组，2026-10-28 拆分） ===
   - DOMAIN-SUFFIX,akamaihd.net
   - DOMAIN-SUFFIX,amazonaws.com
-  - DOMAIN-SUFFIX,amazonaws.com.cn
   - DOMAIN-SUFFIX,a2z.com
   - DOMAIN-SUFFIX,aspnetcdn.com
   - DOMAIN-SUFFIX,awsstatic.com
@@ -443,7 +442,6 @@ payload:
   - DOMAIN-SUFFIX,bloglovin.com
   - DOMAIN-SUFFIX,blogsmithmedia.com
   - DOMAIN-SUFFIX,blogspot.hk
-  - DOMAIN-SUFFIX,bloomberg.cn
   - DOMAIN-SUFFIX,bloomberg.com
   - DOMAIN-SUFFIX,botanwang.com
   - DOMAIN-SUFFIX,boxun.com
@@ -857,8 +855,6 @@ payload:
   - DOMAIN-SUFFIX,vikacg.com
 
 # === exception ===
-  - DOMAIN-SUFFIX,chalungu.cn
-  - DOMAIN-SUFFIX,wheel-size.cn
 
 # === Amazon ===
   - IP-CIDR,13.32.0.0/16,no-resolve
