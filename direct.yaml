@@ -114,6 +114,7 @@ payload:
 # === CDN / 证书 / DNS（原「腾讯云-香港」组，2026-10-28 拆分）===
   - DOMAIN-SUFFIX,akadns.net
   - DOMAIN-SUFFIX,akamaiedge.net
+  - DOMAIN-SUFFIX,alidns.com
   - DOMAIN-SUFFIX,cloudxns.net
   - DOMAIN-SUFFIX,crl.pki.goog
   - DOMAIN-SUFFIX,dns.alidns.com
@@ -417,7 +418,9 @@ payload:
 # sensecore.cn 沪ICP备2021035992号 / sensecoreapi.cn SOA 为 vip3.alidns.com + hostmaster.hichina.com /
 # sensenova.cn 上海商汤智能科技 / cherry-ai.com 上海千彗科技 NS camille.dnspod.net /
 # newapi.pro 浙ICP备2025190188号-2（原 proxy-ai.yaml，误分类迁移）
+# 2026-12-03 漏网之鱼补录：esheep.com 国内 AIGC 在线画图社区（DNSPod NS + 阿里 HiChina 注册 + 阿里/腾讯 CDN）
   - DOMAIN-SUFFIX,deepseek.com
+  - DOMAIN-SUFFIX,esheep.com
   - DOMAIN-SUFFIX,moonshot.cn
   - DOMAIN-SUFFIX,sensenova.cn
   - DOMAIN-SUFFIX,sensecore.cn

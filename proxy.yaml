@@ -15,6 +15,21 @@ payload:
 # === 安全研究 / 恶意软件库（2026-10-16 漏网之鱼补录） ===
   - DOMAIN-SUFFIX,team-cymru.com
 
+# === 漏网之鱼（2026-12-03 补录） ===
+# 海外服务，无可直连证据，按 AGENTS.md「海外杂项归 proxy.yaml」处理
+  - DOMAIN-SUFFIX,alchemer.com
+  - DOMAIN-SUFFIX,boltdns.net
+  - DOMAIN-SUFFIX,brightcove.com
+  - DOMAIN-SUFFIX,cnbc.com
+  - DOMAIN-SUFFIX,efty.com
+  - DOMAIN-SUFFIX,expo.dev
+  - DOMAIN-SUFFIX,finchat.io
+  - DOMAIN-SUFFIX,jquery.com
+  - DOMAIN-SUFFIX,liveperson.net
+  - DOMAIN-SUFFIX,lpsnmedia.net
+  - DOMAIN-SUFFIX,morningstar.com
+  - DOMAIN-SUFFIX,trefis.com
+
 # === 漏网之鱼（2026-06-07 补录） ===
   - DOMAIN-SUFFIX,oaistatsig.com
   - DOMAIN-SUFFIX,pypi.org

@@ -181,3 +181,10 @@ tronlit.com skip:无主端点（NameCheap 注册 + Cloudflare NS + Cloudflare IP
 # --- 2026-12-01 automation 轮新裁决（11-30 日志）---
 cc.cd skip:无主端点且不可按主域收录（skeet.cc.cd 仅 Cloudflare 1033 Argo tunnel 无 origin，.cd 无 RDAP 服务，进程 firefox 无产品指向；cc.cd 为公共免费二级域，整段收录会误覆盖 direct.yaml 的 model.uprime.cc.cd）。为免误伤同域其他站点，skip 项按精确子域 skeet.cc.cd 登记
 skeet.cc.cd skip:无主端点（Cloudflare 1033 Argo tunnel 无 origin，.cd 无 RDAP，firefox 无产品指向，8 次命中），同 antpeak/hibchr/zorvian 特征，不归类
+
+# --- 2026-12-03 automation 轮新裁决（12-02 两批日志）---
+msft.com skip:停放待售域名（RDAP NS=ns1.eftydns.com + 首页标题「MSFT.com might be for sale」，Efty 域名交易平台停放），**非微软主域**，不归类
+braze.com skip:广告/追踪类（Braze 营销 / 推送 SDK，sdk.iad-06.braze.com 1 次命中），整批不落盘
+evidon.com skip:广告/追踪类（Evidon / Crownpeak 广告同意与测量，c.evidon.com 1 次命中），整批不落盘
+we-stats.com skip:广告/追踪类（网站访问统计追踪，log-*.we-stats.com 1 次命中），整批不落盘
+centralnic.com skip:主域不补录（唯一命中 rdap.centralnic.com 已由 direct.yaml DOMAIN 精确规则覆盖，判据 8 精确主机≠主域；主域为注册局运营方站点，无服务端点需收录）

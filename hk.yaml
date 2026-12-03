@@ -1,7 +1,12 @@
 payload:
 
 # === ZA Group ===
+# 2026-12-03 漏网之鱼补录：三域 TLS 证书 O=ZhongAn Technologies International Group Limited（众安国际），
+# 与既有 za.group 同厂商；zainvest.group 为 ZA Bank 投资服务（bank-stock / bank-sbsmarket 接口返回繁體中文）
   - DOMAIN-SUFFIX,za.group
+  - DOMAIN-SUFFIX,zajourney.com
+  - DOMAIN-SUFFIX,zainvest.group
+  - DOMAIN-SUFFIX,zaticdn.com
 
 # === 汇立银行 ===
   - DOMAIN-SUFFIX,welab.bank
@@ -22,6 +27,11 @@ payload:
   - DOMAIN-SUFFIX,fubonbank.com.hk
   - DOMAIN-SUFFIX,publicbank.com.hk
   - DOMAIN-SUFFIX,shacombank.com.hk
+
+# === ET Net 經濟通（2026-12-03 漏网之鱼补录）===
+# etdsinfo.com 为 ET Net 的电子交易数据服务：TLS 证书 O=ET Net Limited（CN=*.etnet.com.hk），
+# 日志命中子域 bochk01 / bochk02（中银香港实例），多银行共用该域，整体走香港组
+  - DOMAIN-SUFFIX,etdsinfo.com
 
 # === 虚拟银行 / 电子支付 ===
   - DOMAIN-SUFFIX,livibank.com

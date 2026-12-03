@@ -753,6 +753,9 @@
     "DOMAIN-SUFFIX,akamaiedge.net": [
       "direct.yaml"
     ],
+    "DOMAIN-SUFFIX,alidns.com": [
+      "direct.yaml"
+    ],
     "DOMAIN-SUFFIX,cloudxns.net": [
       "direct.yaml"
     ],
@@ -1339,6 +1342,9 @@
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,deepseek.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,esheep.com": [
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,moonshot.cn": [
@@ -2433,6 +2439,15 @@
     "DOMAIN-SUFFIX,za.group": [
       "hk.yaml"
     ],
+    "DOMAIN-SUFFIX,zajourney.com": [
+      "hk.yaml"
+    ],
+    "DOMAIN-SUFFIX,zainvest.group": [
+      "hk.yaml"
+    ],
+    "DOMAIN-SUFFIX,zaticdn.com": [
+      "hk.yaml"
+    ],
     "DOMAIN-SUFFIX,welab.bank": [
       "hk.yaml"
     ],
@@ -2479,6 +2494,9 @@
       "hk.yaml"
     ],
     "DOMAIN-SUFFIX,shacombank.com.hk": [
+      "hk.yaml"
+    ],
+    "DOMAIN-SUFFIX,etdsinfo.com": [
       "hk.yaml"
     ],
     "DOMAIN-SUFFIX,livibank.com": [
@@ -3043,6 +3061,42 @@
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,team-cymru.com": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,alchemer.com": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,boltdns.net": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,brightcove.com": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,cnbc.com": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,efty.com": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,expo.dev": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,finchat.io": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,jquery.com": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,liveperson.net": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,lpsnmedia.net": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,morningstar.com": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,trefis.com": [
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,oaistatsig.com": [

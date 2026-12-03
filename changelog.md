@@ -1,5 +1,26 @@
 # 更新记录
 
+## 2026-12-03 漏网之鱼归类：昨日 12-02 两批日志 18 主域补录 + 5 项不归类裁决（自动化轮）
+
+- 数据来源：`log/clashx-meta-log/2026-12-02_08-58-08`（`clashx.log` / `clashx_core_02_08-58-18.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`）与 `log/clashx-meta-log/2026-12-02_22-53-03`（同名四文件，core 为 `clashx_core_02_22-53-09.log`），均为昨日日期前缀，`cp -R` 自 `~/.config/clash.meta/logs` 只读复制（未 mv/rm 源目录）。同步准备：`git fetch` 后与远程双向 `0  0`，工作区仅 `config.yaml` 未跟踪 + 一个历史遗留的 `automations/*/memory.md` 删除态（非本轮改动，未暂存）。
+- 提取量：两批分别候选 87 个（`match Match` 44 / `oc-cn-domain` 43）与 39 个（`match Match` 7 / `oc-cn-domain` 32），合计 126 个；主域归并后 68 个；公网裸 IP 7 个（`1.1.1.1` / `8.8.8.8` / `1.0.0.1` / `8.8.4.4` / `23.235.42.1`）；skip-list 命中 9（全部为 `appsflyersdk.com` / `perimeterx.net` / `hisball.com` 历史裁决项）；manual 命中 0；伪域名 8、探针 0、私有 IP 0。
+- `check_coverage` 判定：covered 44 / uncovered 23（brand-anchor 2：`alidns.com` → `dns.alidns.com`、`centralnic.com` → `rdap.centralnic.com`）。
+- 补录明细（18 条规则，3 文件）：
+  - **`direct.yaml`「CDN / 证书 / DNS」**：`alidns.com`。命中 `57290.alidns.com`(1)，`oc-cn-domain`。判据 1 BRAND-ANCHOR——同组已有 `dns.alidns.com`（`:119`），`57290.alidns.com` 不被该子域规则覆盖，故补父域 `DOMAIN-SUFFIX,alidns.com`（阿里云 DNS 解析，同服务同组）。
+  - **`direct.yaml`「国内 AI 平台」**：`esheep.com`。命中 `e17962d5cstx.esheep.com`(2)，`oc-cn-domain`。eSheep 为国内 AIGC 在线画图社区（多源检索一致）；DoH CNAME `esheep.com.w.alikunlun.com`（阿里 CDN）、子域 `eo.dnse2.com`（腾讯 EdgeOne）、RDAP 注册商阿里云 HiChina、NS `light/quiet.dnspod.net`——国内可直连 AI 服务，归 `direct.yaml`。
+  - **`hk.yaml`「ZA Group」**（+3）：`zainvest.group` / `zaticdn.com` / `zajourney.com`。命中 `bank-stock.zainvest.group`(2)+`bank-sbsmarket.zainvest.group`(1)、`cdn.zaticdn.com`(26)+`alicdn.zaticdn.com`(1)、`appmon-prd`(3)+`integrate-appgw`(2)+`skywalking`(2)+`webmon-prd`(2)。依据：三域 TLS 证书主体均为 `C=HK, O=ZhongAn Technologies International Group Limited`（众安国际），与同组既有 `DOMAIN-SUFFIX,za.group` 同厂商；`bank-stock` 接口返回繁體中文「資源不存在」，与 ZA Bank 投资服务一致。
+  - **`hk.yaml`「ET Net 經濟通」新组**（+1）：`etdsinfo.com`。命中 `bochk01.etdsinfo.com`(6)+`bochk02.etdsinfo.com`(3)。依据：`bochk01.gslb2.etdsinfo.com` TLS 证书 `O=ET Net Limited, CN=*.etnet.com.hk`（香港經濟通），子域为各银行实例（`bochk` 前缀＝中银香港，与同文件 `bochk.com` 呼应）；多银行共用的香港金融数据域，整体走香港组。
+  - **`proxy.yaml`「漏网之鱼（2026-12-03 补录）」新组**（+12）：`alchemer.com` / `boltdns.net` / `brightcove.com` / `cnbc.com` / `efty.com` / `expo.dev` / `finchat.io` / `jquery.com` / `liveperson.net` / `lpsnmedia.net` / `morningstar.com` / `trefis.com`。依据：全部无国内实证（RDAP 注册商 101domain / Amazon Registrar / Network Solutions，NS 为 AWS / Akamai / Network Solutions），按 AGENTS.md「海外杂项归 `proxy.yaml`」处理。其中 `boltdns.net`＋`brightcove.com` 为 Brightcove 主域与其 CDN 的成对关系（命中 `cf-images.us-east-1.prod.boltdns.net`），`lpsnmedia.net`＋`liveperson.net` 为 LivePerson 静态 CDN 与主域成对关系，两组各按判据 2 兄弟域同批收录。
+- 未收录及原因（5 项裁决，全部写入 skip-list `skip`）：
+  - **`msft.com`**（重要，避免误判）：命中 `msft.com`(3)+`www.msft.com`(7)，进程 `firefox`。**不是微软**——RDAP NS 为 `NS1/NS2.EFTYDNS.COM`，SOA 主域 `hostmaster.msft.com` 在 eftydns，HTTP 首页标题「MSFT.com might be for sale. Request the price today.」，即 Efty 域名交易平台的**停放待售域名**。按无服务端点不归类。
+  - `braze.com` / `evidon.com` / `we-stats.com`：广告 / 追踪类（Braze 营销推送 SDK、Evidon 广告同意与测量、网站统计追踪），按「广告/追踪类整批不落盘」只记录不落盘。
+  - `centralnic.com`：唯一命中为 `rdap.centralnic.com`(1)，进程 `curl`，该精确主机已由 `direct.yaml:342` 的 `DOMAIN,rdap.centralnic.com` 覆盖（判据 8 精确主机≠主域），主域为注册局运营方站点无服务端点，不补录父域。
+  - 裸 IP `23.235.42.1`（`23.235.42.1`，进程 `firefox`）：Fastly 共享边缘 IP，本库无 Fastly 的 `IP-CIDR` 分组锚点（判据 7 不满足），单 /32 无意义，不补录；其余 4 个公网 IP 均已被 `proxy.yaml:79-80` / `google.yaml:14-15` 覆盖。
+- 整批跳过：covered 44 主域（微信系 `qlogo.cn` / `qpic.cn` / `weixin.com` / `weixinbridge.com` / `servicewechat.com` / `qq.com` / `qq.com.cn`；B 站系 `bilibili.com` / `hdslb.com` / `bilivideo.com`；字节 `bdimg.com`；飞书 `feishu.cn`；AI 与工具 `hf.space` / `openrouter.ai` / `usemagpie.ai` / `models.dev` / `agnes-ai.com` / `agnes-ai.cn` / `sensenova.cn` / `opencode.ai` / `tavily.com`；`jsdelivr.net` / `trae.cn` / `mchost.guru` / `yirujs.com` / `99uri.com` / `geetest.com` / `ipip.net` / `digicert.cn` / `autonavi.com` / `githubusercontent.com` / `wise.com` / `inputsource.pro` / `intensedebate.com` / `lexica.art` / `mybrowseraddon.com` / `webbrowsertools.com` / `webextension.org` / `smjcdh.top`；RDAP / 注册局 `rdap.org` / `verisign.com` / `iana.org` / `publicinterestregistry.org`——其中 `oc-cn-domain` 命中的微信 / B 站 / 腾讯系主域多为既有 `DOMAIN-SUFFIX` 已覆盖，属规则集先于本地 yaml 匹配的预期现象）；skip-list 命中 9 项（`appsflyersdk.com` 7 子域 / `perimeterx.net` / `hisball.com`）历史已裁决，自动跳过。
+- 待人工确认：无新增（`issues-domain.md` 维持 0 项，skip-list `manual` 新增 0）。skip-list 新增 `skip` 5 行（`msft.com` / `braze.com` / `evidon.com` / `we-stats.com` / `centralnic.com`）。**AGENTS.md「已裁决结论」清单同步延后**（受保护文件，automation 轮不可写，待交互式会话第 0 节对齐）。
+- 自检结果：`find_duplicates.py` 跨文件重复 0 / 文件内重复 0，退出码 0（`DUPLICATES.md` / `duplicates.json` 已同步更新）；`yaml.safe_load` 校验 `direct.yaml`（payload 524）/ `hk.yaml`（40）/ `proxy.yaml`（1143）全部通过。
+- Git：main 提交（`direct.yaml` + `hk.yaml` + `proxy.yaml` + `skip-list.txt` + `changelog.md` + `DUPLICATES.md` + `duplicates.json`）→ push → 校验 `0  0`。
+
 ## 2026-12-03 规则回迁：5 个厂商 / 地区文件的 .cn 规则恢复原位（手动）
 
 - 背景：上一轮把全部 `.cn` 规则迁入 `direct.yaml`，后经评估，厂商自有规则（Apple / Google / 微软 / 微信）与 LAN 路由器后台仍应留在原文件、走各自策略组，不随 `.cn` 后缀一刀切改直连。本轮把 5 个文件的 16 条规则放回原位，`hk.yaml` / `proxy.yaml` / `us.yaml` 迁入的 7 条保留在 `direct.yaml`。
