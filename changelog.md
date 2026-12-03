@@ -1,5 +1,24 @@
 # 更新记录
 
+## 2026-12-03 规则回迁：5 个厂商 / 地区文件的 .cn 规则恢复原位（手动）
+
+- 背景：上一轮把全部 `.cn` 规则迁入 `direct.yaml`，后经评估，厂商自有规则（Apple / Google / 微软 / 微信）与 LAN 路由器后台仍应留在原文件、走各自策略组，不随 `.cn` 后缀一刀切改直连。本轮把 5 个文件的 16 条规则放回原位，`hk.yaml` / `proxy.yaml` / `us.yaml` 迁入的 7 条保留在 `direct.yaml`。
+- 回迁方式：上一轮提交 `fe60583` 对这 5 个文件只删了 `.cn` 行、无其他改动（已用 `git diff fe60583~1 fe60583` 逐文件核实），故直接 `git checkout fe60583~1 --` 恢复整文件，规则顺序与分组注释零改动，比重建插入更稳。
+- 回迁明细（16 条）：
+  - `apple.yaml` +6 → 「Apple China」：`apple.cn` / `apple.com.cn` / `icloud.com.cn` / `apple-icloud.cn` / `appleicloud.cn` / `icloud-apple.cn`。
+  - `google.yaml` +2 → 「Google 核心域名」：`google.cn`；「Google 静态资源 / CDN」：`gstatic.cn`。
+  - `lan.yaml` +2 → 「路由器 / 网关本地管理页」：`DOMAIN,tplogin.cn` / `DOMAIN,melogin.cn`。
+  - `microsoft.yaml` +3 → 「Microsoft 365」：`outlook.cn`；「Azure / Cloud」：`azure.cn`；「Windows / Update」：`windowslive.cn`。
+  - `wechat.yaml` +3 → 「图片 / JSBridge CDN」：`qlogo.cn` / `qpic.cn`；「微信支付」：`wechatpay.cn`。
+- `direct.yaml` 同步清理（538 → 522，−16）：删除对应迁入块，并把余下 7 条的 5 个重复分组标题合并为一个「其他」组，避免同名分组散落。保留项：
+  - 「券商（长桥 / Longbridge）」：`longbridge.cn`（原 `hk.yaml`）。
+  - 「AWS China」：`amazonaws.com.cn`；「Bloomberg」：`bloomberg.cn`；「其他」：`chalungu.cn` / `wheel-size.cn`（原 `proxy.yaml`）。
+  - 「Interactive Brokers」：`interactivebrokers.com.cn` / `ibkr.com.cn`（原 `us.yaml`）。
+- 最终 `.cn` 规则分布：`apple.yaml` 6 / `google.yaml` 2 / `lan.yaml` 2 / `microsoft.yaml` 3 / `wechat.yaml` 3 / `direct.yaml` 87（含原有 80 + 迁入 7）；`hk.yaml` / `proxy.yaml` / `us.yaml` 本次无改动。
+- 判定口径修正：`.cn` 后缀不是"可直连"的充分条件。厂商自有主域（苹果 / 谷歌 / 微软 / 腾讯微信）应跟随厂商归属与既有策略组；`hk` / `proxy` / `us` 那 7 条属无厂商锚点的独立服务，归 `direct.yaml` 保留。此前 AGENTS.md「`.cn` 域名全部归 `direct.yaml`」的口径过宽，实际执行以厂商归属优先。
+- 自检结果：`find_duplicates.py` 跨文件重复 0 / 文件内重复 0，退出码 0（扫描 20 个文件）；`yaml.safe_load` 校验 6 个改动文件（`direct.yaml` payload 522 / `apple.yaml` 102 / `google.yaml` 103 / `lan.yaml` 38 / `microsoft.yaml` 75 / `wechat.yaml` 8）全部通过。
+- Git：main 提交（5 个源文件 + `direct.yaml` + `changelog.md` + `duplicates.json`）→ push → 校验 `0 0`。
+
 ## 2026-12-03 规则迁移：全部 .cn 域名规则并入 direct.yaml（手动）
 
 - 背景：统一 `.cn` 域名归属——`.cn` 域名网络层面可直连，统一归 `direct.yaml`（DIRECT），不再分散在厂商 / 地区文件里走各自策略组。

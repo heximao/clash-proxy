@@ -21,6 +21,24 @@
     "DOMAIN-SUFFIX,apple-dns.net": [
       "apple.yaml"
     ],
+    "DOMAIN-SUFFIX,apple.cn": [
+      "apple.yaml"
+    ],
+    "DOMAIN-SUFFIX,apple.com.cn": [
+      "apple.yaml"
+    ],
+    "DOMAIN-SUFFIX,icloud.com.cn": [
+      "apple.yaml"
+    ],
+    "DOMAIN-SUFFIX,apple-icloud.cn": [
+      "apple.yaml"
+    ],
+    "DOMAIN-SUFFIX,appleicloud.cn": [
+      "apple.yaml"
+    ],
+    "DOMAIN-SUFFIX,icloud-apple.cn": [
+      "apple.yaml"
+    ],
     "DOMAIN-SUFFIX,me.com": [
       "apple.yaml"
     ],
@@ -2031,37 +2049,16 @@
     "DOMAIN-SUFFIX,xhscdn.com": [
       "direct.yaml"
     ],
-    "DOMAIN-SUFFIX,apple.cn": [
-      "direct.yaml"
-    ],
-    "DOMAIN-SUFFIX,apple.com.cn": [
-      "direct.yaml"
-    ],
-    "DOMAIN-SUFFIX,icloud.com.cn": [
-      "direct.yaml"
-    ],
-    "DOMAIN-SUFFIX,apple-icloud.cn": [
-      "direct.yaml"
-    ],
-    "DOMAIN-SUFFIX,appleicloud.cn": [
-      "direct.yaml"
-    ],
-    "DOMAIN-SUFFIX,icloud-apple.cn": [
-      "direct.yaml"
-    ],
-    "DOMAIN-SUFFIX,google.cn": [
-      "direct.yaml"
-    ],
     "DOMAIN-SUFFIX,longbridge.cn": [
       "direct.yaml"
     ],
-    "DOMAIN,tplogin.cn": [
-      "direct.yaml"
-    ],
-    "DOMAIN-SUFFIX,outlook.cn": [
-      "direct.yaml"
-    ],
     "DOMAIN-SUFFIX,amazonaws.com.cn": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,bloomberg.cn": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,chalungu.cn": [
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,wheel-size.cn": [
@@ -2070,34 +2067,7 @@
     "DOMAIN-SUFFIX,interactivebrokers.com.cn": [
       "direct.yaml"
     ],
-    "DOMAIN-SUFFIX,qlogo.cn": [
-      "direct.yaml"
-    ],
-    "DOMAIN-SUFFIX,qpic.cn": [
-      "direct.yaml"
-    ],
-    "DOMAIN-SUFFIX,gstatic.cn": [
-      "direct.yaml"
-    ],
-    "DOMAIN,melogin.cn": [
-      "direct.yaml"
-    ],
-    "DOMAIN-SUFFIX,azure.cn": [
-      "direct.yaml"
-    ],
-    "DOMAIN-SUFFIX,bloomberg.cn": [
-      "direct.yaml"
-    ],
     "DOMAIN-SUFFIX,ibkr.com.cn": [
-      "direct.yaml"
-    ],
-    "DOMAIN-SUFFIX,wechatpay.cn": [
-      "direct.yaml"
-    ],
-    "DOMAIN-SUFFIX,windowslive.cn": [
-      "direct.yaml"
-    ],
-    "DOMAIN-SUFFIX,chalungu.cn": [
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,firefox.com": [
@@ -2167,6 +2137,9 @@
       "google.yaml"
     ],
     "DOMAIN-SUFFIX,google.dev": [
+      "google.yaml"
+    ],
+    "DOMAIN-SUFFIX,google.cn": [
       "google.yaml"
     ],
     "DOMAIN-SUFFIX,google.ai": [
@@ -2335,6 +2308,9 @@
       "google.yaml"
     ],
     "DOMAIN-SUFFIX,gstatic.com": [
+      "google.yaml"
+    ],
+    "DOMAIN-SUFFIX,gstatic.cn": [
       "google.yaml"
     ],
     "DOMAIN-SUFFIX,gstatic-cn.com": [
@@ -2616,7 +2592,13 @@
     "DOMAIN,linksyssmartwifi.com": [
       "lan.yaml"
     ],
+    "DOMAIN,tplogin.cn": [
+      "lan.yaml"
+    ],
     "DOMAIN,miwifi.com": [
+      "lan.yaml"
+    ],
+    "DOMAIN,melogin.cn": [
       "lan.yaml"
     ],
     "DOMAIN,tendawifi.com": [
@@ -2820,6 +2802,9 @@
     "DOMAIN-SUFFIX,outlook.com": [
       "microsoft.yaml"
     ],
+    "DOMAIN-SUFFIX,outlook.cn": [
+      "microsoft.yaml"
+    ],
     "DOMAIN-SUFFIX,passport.net": [
       "microsoft.yaml"
     ],
@@ -2868,6 +2853,9 @@
     "DOMAIN-SUFFIX,azure.com": [
       "microsoft.yaml"
     ],
+    "DOMAIN-SUFFIX,azure.cn": [
+      "microsoft.yaml"
+    ],
     "DOMAIN-SUFFIX,azure.net": [
       "microsoft.yaml"
     ],
@@ -2899,6 +2887,9 @@
       "microsoft.yaml"
     ],
     "DOMAIN-SUFFIX,windowsupdate.com": [
+      "microsoft.yaml"
+    ],
+    "DOMAIN-SUFFIX,windowslive.cn": [
       "microsoft.yaml"
     ],
     "DOMAIN-SUFFIX,msftncsi.com": [
@@ -6945,7 +6936,16 @@
     "DOMAIN-SUFFIX,wximg.wxs.qq.com": [
       "wechat.yaml"
     ],
+    "DOMAIN-SUFFIX,qlogo.cn": [
+      "wechat.yaml"
+    ],
+    "DOMAIN-SUFFIX,qpic.cn": [
+      "wechat.yaml"
+    ],
     "DOMAIN-SUFFIX,weixinbridge.com": [
+      "wechat.yaml"
+    ],
+    "DOMAIN-SUFFIX,wechatpay.cn": [
       "wechat.yaml"
     ],
     "DOMAIN-SUFFIX,x.com": [

@@ -7,6 +7,7 @@ payload:
   - DOMAIN-SUFFIX,google.com.hk
   - DOMAIN-SUFFIX,google.co.jp
   - DOMAIN-SUFFIX,google.dev
+  - DOMAIN-SUFFIX,google.cn
   - DOMAIN-SUFFIX,google.ai
 
 # === Google 核心 IP ===
@@ -89,6 +90,7 @@ payload:
 # === Google 静态资源 / CDN ===
   - DOMAIN-SUFFIX,googleusercontent.com
   - DOMAIN-SUFFIX,gstatic.com
+  - DOMAIN-SUFFIX,gstatic.cn
   - DOMAIN-SUFFIX,gstatic-cn.com
   - DOMAIN-SUFFIX,gvt1.com
   - DOMAIN-SUFFIX,gvt1-cn.com

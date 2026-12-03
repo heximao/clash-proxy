@@ -7,6 +7,9 @@ payload:
 
 # === 图片 / JSBridge CDN（2026-09-30 漏网之鱼补录）===
   - DOMAIN-SUFFIX,wximg.wxs.qq.com
+  - DOMAIN-SUFFIX,qlogo.cn
+  - DOMAIN-SUFFIX,qpic.cn
   - DOMAIN-SUFFIX,weixinbridge.com
 
 # === 微信支付（2026-10-19 漏网之鱼补录）===
+  - DOMAIN-SUFFIX,wechatpay.cn
