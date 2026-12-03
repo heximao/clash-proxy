@@ -1,5 +1,17 @@
 # 更新记录
 
+## 2026-12-03 结构重构：cn-global.yaml 并入 proxy.yaml 并改名 ibkr.yaml，us.yaml 的盈透规则拆出（手动）
+
+- 背景：`cn-global.yaml`（海外 / 国际版服务：Steam、腾讯海外 AI、ModelScope 国际版、字节海外 Trae/TikTok/Lark/BytePlus）内容已较杂，按用户指令整体并入 `proxy.yaml`；原文件 `git mv` 改名 `ibkr.yaml`，专放盈透 Interactive Brokers；`us.yaml` 里的盈透规则（`interactivebrokers.com.hk` / `interactivebrokers.com` / `ibkr.com`）拆出归入 `ibkr.yaml`。
+- 迁移明细：
+  - `cn-global.yaml`（24 条 payload）→ `proxy.yaml`：整块追加至 `proxy.yaml` 顶部（`payload:` 之后、原「机场订阅」组之前），按 us.yaml 惯例带「以下为原 cn-global.yaml 内容（2026-12-03 并入）」来源注释，原有 Steam / 腾讯 / 阿里 / 字节四个分组标题与规则顺序零改动。`proxy.yaml` 1143 → 1167 条（+24）。
+  - `cn-global.yaml` → `git mv ibkr.yaml`：规则清空后 `ibkr.yaml` 仅剩 `payload:` 根键（`git mv` 沿用旧内容，改名后单独清空）。
+  - `us.yaml`（69 → 66 条，−3）：删除「券商」组下的盈透三条 `DOMAIN-SUFFIX,interactivebrokers.com.hk` / `interactivebrokers.com` / `ibkr.com`，原位留注释「盈透（2026-12-03 拆出至 ibkr.yaml）」。
+  - `ibkr.yaml` 新增「盈透 Interactive Brokers（2026-12-03 自 us.yaml 拆出）」组，3 条。
+- 同步文档：`README.md` 规则文件表删除 `cn-global.yaml` 行、新增 `ibkr.yaml` 行、`us.yaml` 行去掉「盈透」（改「Chase、嘉信、PayPal、Wise 等」）。`config.yaml`（运行配置副本）按 CDN URL 引用，不含本地文件名，无需改动。
+- 自检结果：`find_duplicates.py` 跨文件重复 0 / 文件内重复 0，退出码 0（`DUPLICATES.md` / `duplicates.json` 已重生成，基线无新增）；`yaml.safe_load` 校验 `proxy.yaml`（payload 1167）/ `us.yaml`（66）/ `ibkr.yaml`（3）全部通过。
+- Git：main 提交（`proxy.yaml` + `us.yaml` + `git mv` 的 `ibkr.yaml` + `README.md` + `changelog.md` + `duplicates.json`）→ push → 校验 `0 0`。
+
 ## 2026-12-03 漏网之鱼归类：昨日 12-02 两批日志 18 主域补录 + 5 项不归类裁决（自动化轮）
 
 - 数据来源：`log/clashx-meta-log/2026-12-02_08-58-08`（`clashx.log` / `clashx_core_02_08-58-18.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`）与 `log/clashx-meta-log/2026-12-02_22-53-03`（同名四文件，core 为 `clashx_core_02_22-53-09.log`），均为昨日日期前缀，`cp -R` 自 `~/.config/clash.meta/logs` 只读复制（未 mv/rm 源目录）。同步准备：`git fetch` 后与远程双向 `0  0`，工作区仅 `config.yaml` 未跟踪 + 一个历史遗留的 `automations/*/memory.md` 删除态（非本轮改动，未暂存）。

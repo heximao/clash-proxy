@@ -1,0 +1,6 @@
+payload:
+
+# === 盈透 Interactive Brokers（2026-12-03 自 us.yaml 拆出） ===
+  - DOMAIN-SUFFIX,interactivebrokers.com.hk
+  - DOMAIN-SUFFIX,interactivebrokers.com
+  - DOMAIN-SUFFIX,ibkr.com

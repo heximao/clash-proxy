@@ -22,13 +22,13 @@ clash-proxy 的域名来自真实的网络访问请求，按厂商与服务分�
 |------|------|
 | **apple.yaml** | Apple 服务（App Store、iCloud 等） |
 | **claude.yaml** | Claude / Anthropic |
-| **cn-global.yaml** | 海外 / 国际版服务（Steam 平台、腾讯海外 AI、ModelScope 国际版、字节海外 Trae/TikTok/Lark） |
 | **crypto.yaml** | 加密货币交易所与钱包 |
 | **direct.yaml** | 可直连的域名（含中国大陆站点、国内 AI 平台与可直连 AI 服务） |
 | **firefox.yaml** | Firefox / Mozilla |
 | **github.yaml** | GitHub 及相关开发工具 |
 | **google.yaml** | Google 服务（含 YouTube） |
 | **hk.yaml** | 香港银行与港股券商（汇丰、ZA、WeLab、长桥、uSMART 等，建议使用代理） |
+| **ibkr.yaml** | 盈透 Interactive Brokers（`interactivebrokers.com` / `ibkr.com`） |
 | **lan.yaml** | 局域网 / 内网直连（`.lan`/`.local` 等私有后缀、路由器管理页、私网段），建议与 `direct.yaml` 一起引用 |
 | **meta.yaml** | Facebook、Instagram、WhatsApp、Threads、Meta Muse |
 | **microsoft.yaml** | Microsoft 服务（Office、Azure 等） |
@@ -37,7 +37,7 @@ clash-proxy 的域名来自真实的网络访问请求，按厂商与服务分�
 | **reject.yaml** | 广告/追踪/恶意软件拦截（推荐设置 reject） |
 | **social.yaml** | Reddit、Discord、Pinterest、LINE / Naver、财经媒体与行情（道琼斯、SeekingAlpha、TradingView 等） |
 | **streaming.yaml** | 流媒体（Netflix、Spotify、Pornhub、Disney+、Twitch 等） |
-| **us.yaml** | 美国银行 / 券商 / 支付（Chase、盈透、嘉信、PayPal、Wise 等），建议优先直连 |
+| **us.yaml** | 美国银行 / 券商 / 支付（Chase、嘉信、PayPal、Wise 等），建议优先直连 |
 | **wechat.yaml** | 微信（国内域名，可直连） |
 | **x.yaml** | Twitter / X |
 
