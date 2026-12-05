@@ -486,6 +486,9 @@
     "DOMAIN-SUFFIX,xuedingtoken.com": [
       "direct.yaml"
     ],
+    "DOMAIN-SUFFIX,rsproxy.cn": [
+      "direct.yaml"
+    ],
     "DOMAIN-SUFFIX,0.openwrt.pool.ntp.org": [
       "direct.yaml"
     ],
@@ -927,6 +930,9 @@
     "DOMAIN-SUFFIX,cacerts.digicert.com": [
       "direct.yaml"
     ],
+    "DOMAIN-SUFFIX,cacerts.geotrust.com": [
+      "direct.yaml"
+    ],
     "DOMAIN-SUFFIX,vmc.digicert.com": [
       "direct.yaml"
     ],
@@ -1224,6 +1230,9 @@
     "DOMAIN,rdap.nic.me": [
       "direct.yaml"
     ],
+    "DOMAIN,rdap.nic.co": [
+      "direct.yaml"
+    ],
     "DOMAIN-SUFFIX,eastmoney.com": [
       "direct.yaml"
     ],
@@ -1371,6 +1380,15 @@
     "DOMAIN-SUFFIX,f-droid.org": [
       "direct.yaml"
     ],
+    "DOMAIN-SUFFIX,pake.run": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,navi-lang.org": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,libuv.org": [
+      "direct.yaml"
+    ],
     "DOMAIN-SUFFIX,airbnb.cn": [
       "direct.yaml"
     ],
@@ -1387,6 +1405,78 @@
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,catchingnow.cn": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,lianjia.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,fang.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,focus.cn": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,focus-img.cn": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,szhome.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,qfang.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,kujiale.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,yiche.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,58.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,bendibao.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,book118.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,doc88.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,co188.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,zhulong.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,cnki.com.cn": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,duifene.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,archcy.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,so.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,sogou.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,southcn.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,kaipuyun.cn": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,huilan.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,szgas.com.cn": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,hygj.cn": [
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,10086.cn": [
@@ -1746,6 +1836,9 @@
     "DOMAIN-SUFFIX,applogcdn.com": [
       "direct.yaml"
     ],
+    "DOMAIN-SUFFIX,byted-static.com": [
+      "direct.yaml"
+    ],
     "DOMAIN-SUFFIX,douyinpic.com": [
       "direct.yaml"
     ],
@@ -1765,6 +1858,12 @@
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,byteeffecttos.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,toutiaoimg.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,toutiaostatic.com": [
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,modelscope.cn": [
@@ -1899,6 +1998,12 @@
     "DOMAIN-SUFFIX,321fenx.com": [
       "direct.yaml"
     ],
+    "DOMAIN-SUFFIX,house.163.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,cache.netease.com": [
+      "direct.yaml"
+    ],
     "DOMAIN-SUFFIX,qq.com": [
       "direct.yaml"
     ],
@@ -1957,6 +2062,9 @@
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,gtimg.cn": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,idqqimg.com": [
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,copilot.tencent.com": [
@@ -3069,6 +3177,9 @@
     "DOMAIN-SUFFIX,kali.download": [
       "proxy.yaml"
     ],
+    "DOMAIN-SUFFIX,ldstatic.com": [
+      "proxy.yaml"
+    ],
     "DOMAIN-SUFFIX,team-cymru.com": [
       "proxy.yaml"
     ],
@@ -3369,6 +3480,12 @@
     "DOMAIN-SUFFIX,arkoselabs.com": [
       "proxy.yaml"
     ],
+    "DOMAIN-SUFFIX,datadome.co": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,captcha-delivery.com": [
+      "proxy.yaml"
+    ],
     "DOMAIN-SUFFIX,imgix.com": [
       "proxy.yaml"
     ],
@@ -3436,6 +3553,9 @@
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,wiki.metacubex.one": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,metacubex.one": [
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,ip2location.com": [
@@ -5007,6 +5127,9 @@
     "DOMAIN-SUFFIX,vpngate.net": [
       "proxy.yaml"
     ],
+    "DOMAIN-SUFFIX,veepn.com": [
+      "proxy.yaml"
+    ],
     "DOMAIN-SUFFIX,webfreer.com": [
       "proxy.yaml"
     ],
@@ -6138,6 +6261,12 @@
     "DOMAIN-SUFFIX,mcp.grep.app": [
       "proxy.yaml"
     ],
+    "DOMAIN-SUFFIX,exa.ai": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,grep.app": [
+      "proxy.yaml"
+    ],
     "DOMAIN-SUFFIX,models.dev": [
       "proxy.yaml"
     ],
@@ -6480,6 +6609,12 @@
     "DOMAIN-SUFFIX,webextension.org": [
       "proxy.yaml"
     ],
+    "DOMAIN-SUFFIX,salesforce.com": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,getlimy.ai": [
+      "proxy.yaml"
+    ],
     "DOMAIN-SUFFIX,redd.it": [
       "social.yaml"
     ],
@@ -6640,6 +6775,9 @@
       "streaming.yaml"
     ],
     "DOMAIN-SUFFIX,nflxext.com": [
+      "streaming.yaml"
+    ],
+    "DOMAIN-SUFFIX,nflxvideo.net": [
       "streaming.yaml"
     ],
     "DOMAIN-SUFFIX,pornhub.com": [

@@ -188,3 +188,6 @@ braze.com skip:广告/追踪类（Braze 营销 / 推送 SDK，sdk.iad-06.braze.c
 evidon.com skip:广告/追踪类（Evidon / Crownpeak 广告同意与测量，c.evidon.com 1 次命中），整批不落盘
 we-stats.com skip:广告/追踪类（网站访问统计追踪，log-*.we-stats.com 1 次命中），整批不落盘
 centralnic.com skip:主域不补录（唯一命中 rdap.centralnic.com 已由 direct.yaml DOMAIN 精确规则覆盖，判据 8 精确主机≠主域；主域为注册局运营方站点，无服务端点需收录）
+
+# --- 2026-12-05 automation 轮新裁决（12-03 遗留 + 12-04 日志）---
+aswpsdkeu.com skip:广告/追踪类（WPS 广告 SDK 欧盟端点，命名 as+wpsdk+eu；US 托管 + MarkMonitor 注册 + 首页 403，firefox 3 次 / curl 2 次命中），整批不落盘

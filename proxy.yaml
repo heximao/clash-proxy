@@ -68,6 +68,9 @@ payload:
   - DOMAIN-SUFFIX,linuxdo.org
   - DOMAIN-SUFFIX,gnu.org
   - DOMAIN-SUFFIX,kali.download
+# 2026-12-05 漏网之鱼补录（判据 2 同厂商兄弟域）：ldstatic.com 是 linux.do 的静态资源 CDN
+# （cdn.ldstatic.com ×7 / cdn3 / ping，firefox；LINUX DO 论坛外链实证）
+  - DOMAIN-SUFFIX,ldstatic.com
 
 # === 安全研究 / 恶意软件库（2026-10-16 漏网之鱼补录） ===
   - DOMAIN-SUFFIX,team-cymru.com
@@ -210,6 +213,10 @@ payload:
   - DOMAIN-SUFFIX,hcaptcha.com
 # Arkose Labs 反 bot 验证（2026-11-25 补录）：BRAND-ANCHOR openai-api.arkoselabs.com @ openai.yaml:15，airbnb-api.arkoselabs.com 命中
   - DOMAIN-SUFFIX,arkoselabs.com
+# 2026-12-05 漏网之鱼补录：DataDome 反 bot 风控（datadome.co 首页 403 title 实证；api-js.datadome.co ×4 +
+# geo.captcha-delivery.com ×1 验证码分发 CDN，RDAP Amazon Registrar + AWS NS），与同组 hcaptcha / arkoselabs 同类
+  - DOMAIN-SUFFIX,datadome.co
+  - DOMAIN-SUFFIX,captcha-delivery.com
 
 # === unsplash ===
   - DOMAIN-SUFFIX,imgix.com
@@ -237,6 +244,8 @@ payload:
   - DOMAIN-SUFFIX,ippure.com
   - DOMAIN-SUFFIX,skk.moe
   - DOMAIN-SUFFIX,wiki.metacubex.one
+# 2026-12-05 漏网之鱼补录（判据 1 BRAND-ANCHOR，同组 wiki.metacubex.one）：mihomo.metacubex.one ×1、metacubex.one ×1（MetaCubeX/mihomo 文档站）
+  - DOMAIN-SUFFIX,metacubex.one
 
 # === DNS泄漏测试 ===
   - DOMAIN-SUFFIX,ip2location.com
@@ -794,6 +803,8 @@ payload:
   - DOMAIN-SUFFIX,vpnaccount.org
   - DOMAIN-SUFFIX,vpnbook.com
   - DOMAIN-SUFFIX,vpngate.net
+# 2026-12-05 漏网之鱼补录：VeePN 商业 VPN（veepn.com ×3，RDAP NameCheap + Cloudflare NS）
+  - DOMAIN-SUFFIX,veepn.com
   - DOMAIN-SUFFIX,webfreer.com
   - DOMAIN-SUFFIX,weblagu.com
   - DOMAIN-SUFFIX,webwarper.net
@@ -1291,6 +1302,9 @@ payload:
   - DOMAIN-SUFFIX,mcp.context7.com
   - DOMAIN-SUFFIX,mcp.exa.ai
   - DOMAIN-SUFFIX,mcp.grep.app
+# 2026-12-05 漏网之鱼补录（判据 1 BRAND-ANCHOR，同组 mcp.exa.ai / mcp.grep.app）：exa.ai ×1（python3.14）、grep.app ×2
+  - DOMAIN-SUFFIX,exa.ai
+  - DOMAIN-SUFFIX,grep.app
 
 # === AI 模型的开放源数据库 ===
   - DOMAIN-SUFFIX,models.dev
@@ -1461,3 +1475,9 @@ payload:
   - DOMAIN-SUFFIX,mybrowseraddon.com
   - DOMAIN-SUFFIX,webbrowsertools.com
   - DOMAIN-SUFFIX,webextension.org
+
+# === 海外站点 / 服务（2026-12-05 漏网之鱼补录） ===
+# salesforce.com Salesforce CRM（login.salesforce.com ×1，本机直连超时 000 → 需代理）；
+# getlimy.ai Limy AI SDK（getlimy.ai ×3 + sdk.getlimy.ai ×2，RDAP GoDaddy + AWS NS，注册 2025-06，直连超时）
+  - DOMAIN-SUFFIX,salesforce.com
+  - DOMAIN-SUFFIX,getlimy.ai

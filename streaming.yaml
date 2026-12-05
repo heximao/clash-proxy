@@ -10,6 +10,8 @@ payload:
   - DOMAIN-SUFFIX,fast.com
   - DOMAIN-SUFFIX,netflix.com
   - DOMAIN-SUFFIX,nflxext.com
+  # 2026-12-05 漏网之鱼补录：Netflix Open Connect 视频 CDN（ipv4-c034~c205 hkg/sin/fra 各节点，1.oca.nflxvideo.net 共 19 次）
+  - DOMAIN-SUFFIX,nflxvideo.net
 
 # === pornhub / 成人内容（原 pornhub.yaml 并入）===
   # === pornhub ===
