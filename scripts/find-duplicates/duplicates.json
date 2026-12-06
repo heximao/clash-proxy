@@ -732,6 +732,9 @@
     "DOMAIN-SUFFIX,tbcdn.com": [
       "direct.yaml"
     ],
+    "DOMAIN-SUFFIX,tbcdn.cn": [
+      "direct.yaml"
+    ],
     "DOMAIN-SUFFIX,xip.io": [
       "direct.yaml"
     ],
@@ -1839,6 +1842,9 @@
     "DOMAIN-SUFFIX,byted-static.com": [
       "direct.yaml"
     ],
+    "DOMAIN-SUFFIX,bytegecko.com": [
+      "direct.yaml"
+    ],
     "DOMAIN-SUFFIX,douyinpic.com": [
       "direct.yaml"
     ],
@@ -1858,6 +1864,9 @@
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,byteeffecttos.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,douyinliving.com": [
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,toutiaoimg.com": [
@@ -1881,6 +1890,12 @@
     "DOMAIN-SUFFIX,alibaba-inc.com": [
       "direct.yaml"
     ],
+    "DOMAIN-SUFFIX,goofish.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,ele.me": [
+      "direct.yaml"
+    ],
     "DOMAIN-SUFFIX,alicdn.com": [
       "direct.yaml"
     ],
@@ -1894,6 +1909,9 @@
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,alibabachengdun.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,alibabausercontent.com": [
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,autonavi.com": [
@@ -2046,6 +2064,12 @@
     "DOMAIN-SUFFIX,tlivesdk.com": [
       "direct.yaml"
     ],
+    "DOMAIN-SUFFIX,tlivesource.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,tlivedns.com": [
+      "direct.yaml"
+    ],
     "DOMAIN-SUFFIX,codebuddy.cn": [
       "direct.yaml"
     ],
@@ -2110,6 +2134,10 @@
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,ibkr.com.cn": [
+      "direct.yaml",
+      "ibkr.yaml"
+    ],
+    "DOMAIN-SUFFIX,ndcpp.com": [
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,firefox.com": [
@@ -2227,6 +2255,9 @@
       "google.yaml"
     ],
     "DOMAIN-SUFFIX,cloud.run": [
+      "google.yaml"
+    ],
+    "DOMAIN-SUFFIX,cloudfunctions.net": [
       "google.yaml"
     ],
     "DOMAIN-SUFFIX,app-analytics-services.com": [
@@ -5199,6 +5230,9 @@
     "DOMAIN-SUFFIX,duolingo.com": [
       "proxy.yaml"
     ],
+    "DOMAIN-SUFFIX,duolingo.cn": [
+      "proxy.yaml"
+    ],
     "DOMAIN-SUFFIX,easybib.com": [
       "proxy.yaml"
     ],
@@ -6613,6 +6647,9 @@
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,getlimy.ai": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,customeriomail.com": [
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,redd.it": [

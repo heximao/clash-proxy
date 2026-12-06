@@ -33,6 +33,9 @@ payload:
 # === Google Cloud Run（2026-09-29 漏网之鱼补录；2026-10-22 扩域 a.run.app → run.app 全域，原 a.run.app 覆盖为其子集） ===
   - DOMAIN-SUFFIX,run.app
   - DOMAIN-SUFFIX,cloud.run
+# 2026-12-06 漏网之鱼补录：cloudfunctions.net（us-central1-propane-fusion-170222.cloudfunctions.net ×8，mm）——
+# GCP Cloud Functions 共享域，参照 2026-10-22 run.app 全域扩域先例整域归代理
+  - DOMAIN-SUFFIX,cloudfunctions.net
 
 # === Google 广告 / 分析（杂项） ===
   - DOMAIN-SUFFIX,app-analytics-services.com

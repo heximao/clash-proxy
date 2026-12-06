@@ -133,6 +133,8 @@ payload:
   - DOMAIN-SUFFIX,signalr.net
   - DOMAIN-SUFFIX,startssl.com
   - DOMAIN-SUFFIX,tbcdn.com
+# 2026-12-06 漏网之鱼补录：tbcdn.cn（orange.tbcdn.cn ×1，判据1 同标签 TLD 变体，与 tbcdn.com 同族）
+  - DOMAIN-SUFFIX,tbcdn.cn
   - DOMAIN-SUFFIX,xip.io
 
 # === 海外工具 / 电商 / 其他（原「腾讯云-香港」组，2026-10-28 拆分）===
@@ -731,6 +733,9 @@ payload:
   - DOMAIN-SUFFIX,applogcdn.com
 # 2026-12-05 漏网之鱼补录：unpkg.byted-static.com ×1（firefox，oc-cn-domain），字节静态资源（判据 4 byte* 命名族）
   - DOMAIN-SUFFIX,byted-static.com
+# 2026-12-06 漏网之鱼补录：bytegecko.com 字节 Gecko 动态化框架资源 CDN（lf-normal-gr-sourcecdn.bytegecko.com ×2，
+# firefox；判据 4 byte* 命名族，DoH NS vip3/vip4.alidns.com + RDAP Alibaba Cloud 注册）
+  - DOMAIN-SUFFIX,bytegecko.com
 # === 抖音 / 头条 CDN 与网页版（2026-12-01 漏网之鱼补录）===
 # DoH NS 实证 vip3/vip4.alidns.com（字节系常规解析）；douyinpic.com 抖音图片、douyinstatic.com 抖音静态资源、
 # douyinvod.com 抖音点播、huoshanstatic.com 火山（抖音）静态资源、pstatp.com 今日头条静态资源、
@@ -742,6 +747,8 @@ payload:
   - DOMAIN-SUFFIX,pstatp.com
   - DOMAIN-SUFFIX,iesdouyin.com
   - DOMAIN-SUFFIX,byteeffecttos.com
+# 2026-12-06 漏网之鱼补录：douyinliving.com 抖音直播拉流（pull-flv-f26.douyinliving.com ×4，firefox；判据 4 douyin* 命名族）
+  - DOMAIN-SUFFIX,douyinliving.com
 # 2026-12-05 漏网之鱼补录：toutiaoimg.com（p3-sign.toutiaoimg.com ×2 头条图片）、
 # toutiaostatic.com（lf-dw.toutiaostatic.com ×8 头条静态资源），判据 4 头条命名族
   - DOMAIN-SUFFIX,toutiaoimg.com
@@ -754,12 +761,18 @@ payload:
   - DOMAIN-SUFFIX,tmall.com
   - DOMAIN-SUFFIX,alibaba.com
   - DOMAIN-SUFFIX,alibaba-inc.com
+# 2026-12-06 漏网之鱼补录：goofish.com 闲鱼（acs.m./video./passport.goofish.com 共 21 次；RDAP Alibaba Cloud
+# (Beijing) 注册 + NS alibabadns，首页 title「闲鱼」）；ele.me 饿了么（tb.ele.me ×1；NS alibabadns）——阿里系国内服务
+  - DOMAIN-SUFFIX,goofish.com
+  - DOMAIN-SUFFIX,ele.me
 # === CDN / 云（2026-09-30 漏网之鱼补录）===
   - DOMAIN-SUFFIX,alicdn.com
   - DOMAIN-SUFFIX,aliyun.com
   - DOMAIN-SUFFIX,aliyuncs.com
   - DOMAIN-SUFFIX,aliapp.org
   - DOMAIN-SUFFIX,alibabachengdun.com
+# 2026-12-06 漏网之鱼补录：alibabausercontent.com 阿里用户内容配置 CDN（dinamicx./zconfig. ×4，DoH NS ns4-7.taobao.com）
+  - DOMAIN-SUFFIX,alibabausercontent.com
 # === 高德地图（2026-09-30 漏网之鱼补录）===
   - DOMAIN-SUFFIX,autonavi.com
   - DOMAIN-SUFFIX,amap.com
@@ -824,6 +837,10 @@ payload:
   - DOMAIN-SUFFIX,tencentcs.cn
   - DOMAIN-SUFFIX,cloudcachetci.com
   - DOMAIN-SUFFIX,tlivesdk.com
+# 2026-12-06 漏网之鱼补录：tlivesource.com（mlvbdc.live + webrtc-signal-scheduler 直播连麦，DoH SOA ns-tel1.qq.com）；
+# tlivedns.com（sdkconfig.tlivedns.com，DoH NS ns3/ns4.dnsv5.com 即腾讯 DNSPod 企业版）——同 tlive* 族腾讯云直播
+  - DOMAIN-SUFFIX,tlivesource.com
+  - DOMAIN-SUFFIX,tlivedns.com
 # === 腾讯主域 / CodeBuddy（2026-10-04 漏网之鱼补录）===
   - DOMAIN-SUFFIX,codebuddy.cn
   - DOMAIN-SUFFIX,ardot.tencent.com
@@ -868,3 +885,8 @@ payload:
   - DOMAIN-SUFFIX,interactivebrokers.com.cn
   - DOMAIN-SUFFIX,ibkr.com.cn
 
+# === 国内平台 / CDN 杂项（2026-12-06 漏网之鱼补录）===
+# ndcpp.com：vc-gate-edge.ndcpp.com ×4（firefox，oc-cn-domain）。RDAP eName 注册 + DoH NS vip3/vip4.alidns.com；
+# 子域全为 vc-brain / vc-gate / vc-mirror 语音视频网关族，anti-AD issue #1031 记录出现场景为「抖音播放的时候」；
+# 首页 502 无端点，属国内音视频网关 CDN，按国内杂项归直连。
+  - DOMAIN-SUFFIX,ndcpp.com

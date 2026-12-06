@@ -1,5 +1,31 @@
 # 更新记录
 
+## 2026-12-06 漏网之鱼归类：12-05 日志 12 条规则补录（自动化轮）
+
+- 数据来源：`log/clashx-meta-log/2026-12-05_05-37-42`（`clashx.log` / `clashx_core_05_05-37-56.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；源目录仅此一个 12-05 前缀文件夹，仓库侧此前为空）。同步准备：`git fetch` + `git pull --rebase` 后与远程双向 `0  0`，工作区仅 `config.yaml` 未跟踪。
+- 提取量：候选 70 个（`match Match` 12 / `oc-cn-domain` 58）；主域归并后 49 个；公网裸 IP 9 个（`1.1.1.1` / `8.8.8.8` / `8.8.4.4` / `1.0.0.1` 已被覆盖，另 5 个未覆盖见下）；skip-list 命中 14（`aswpsdkeu.com` ×1 + `this-url-does-not-exist-*.invalid` 探针 13）；manual 命中 0；伪域名 0、探针 0（探针已由 skip-list 消化）、私有 IP 0。
+- `check_coverage` 判定：covered 35 / uncovered 13（brand-anchor 3：`duolingo.cn` → `duolingo.com`、`alipay.com.cn` → `alipay.com`、`tbcdn.cn` → `tbcdn.com`）。
+- 补录明细（12 条规则，3 文件）：
+  - **`direct.yaml`（+9，payload 560 → 569）**：
+    - 「淘宝 / 天猫 / 阿里巴巴」追加 `goofish.com`（闲鱼：`acs.m.`(11) + `video.`(7) + `passport.`(3) 共 21 次；RDAP 注册商 Alibaba Cloud Computing (Beijing) + NS `ns1/ns2.alibabadns.com`，`www.goofish.com` 首页 title「闲鱼 - 闲不住？上闲鱼！」）；`ele.me`（饿了么：`tb.ele.me`(1)，DoH NS `ns1/ns2.alibabadns.com`）——判据 5 品牌归属 + RDAP/NS 实证，阿里系国内服务。
+    - 「CDN / 云」追加 `alibabausercontent.com`（`dinamicx.`(2) + `zconfig.`(2)，DoH NS `ns4-7.taobao.com`，阿里用户内容配置 CDN，与同组 `alicdn.com` / `alibabachengdun.com` 同厂）。
+    - 「CDN / 证书 / DNS」追加 `tbcdn.cn`（`orange.tbcdn.cn`(1)，判据 1 同标签 TLD 变体，与同组 `tbcdn.com` 同族）。
+    - 「字节系 CDN / 配置」追加 `bytegecko.com`（`lf-normal-gr-sourcecdn.bytegecko.com`(2)，firefox；判据 4 `byte*` 命名族 + DoH NS `vip3/vip4.alidns.com` + RDAP Alibaba Cloud 注册，字节 Gecko 动态化框架资源 CDN）。
+    - 「抖音 / 头条 CDN 与网页版」追加 `douyinliving.com`（`pull-flv-f26.douyinliving.com`(4)，firefox；判据 4 `douyin*` 命名族，抖音直播 FLV 拉流）。
+    - 「腾讯云」追加 `tlivesource.com`（`mlvbdc.live.`(2) + `webrtc-signal-scheduler.`(2)，DoH SOA `ns-tel1.qq.com. webmaster.qq.com.`）+ `tlivedns.com`（`sdkconfig.tlivedns.com`(2)，DoH NS `ns3/ns4.dnsv5.com` 即腾讯 DNSPod 企业版）——同 `tlive*` 族，与既有 `tlivesdk.com` 同组（判据 2/4）。
+    - 新组「国内平台 / CDN 杂项（2026-12-06 漏网之鱼补录）」`ndcpp.com`（`vc-gate-edge.ndcpp.com`(4)，firefox；RDAP 注册商 eName + NS `vip3/vip4.alidns.com`，子域全为 `vc-brain` / `vc-gate` / `vc-mirror` 音视频网关族，anti-AD issue #1031 记录出现场景为「抖音播放的时候」；首页 502 无端点）——国内音视频网关 CDN，按国内杂项归直连。
+  - **`proxy.yaml`（+2，payload 1176 → 1178）**：「政府 / 教育 / 其他」组内 `duolingo.com` 后追加 `duolingo.cn`（`ios-api-2.duolingo.cn`(34)，oc-cn-domain；判据 1 BRAND-ANCHOR 同标签 TLD 变体，DoH NS `vip3/vip4.alidns.com`；按 2026-12-03 口径「厂商归属优先于 .cn 一刀切」，跟随锚点 `duolingo.com` 同组走代理）。新组「海外站点 / 服务（2026-12-06 漏网之鱼补录）」`customeriomail.com`（`userimg-assets.customeriomail.com`(1)，进程 Mail；DoH NS 四段 `awsdns`，Customer.io 营销邮件图片资源域，无国内实证 → 海外杂项归代理）。
+  - **`google.yaml`（+1，payload 103 → 104）**：「Google Cloud Run」组追加 `cloudfunctions.net`（`us-central1-propane-fusion-170222.cloudfunctions.net`(8)，mm；GCP Cloud Functions 共享域，根路径 404；参照 2026-10-22 `a.run.app` → `run.app` 全域扩域先例整域归代理）。
+- 未收录及原因（5 个公网裸 IP，均按判据 7「同厂商 IP 分组已存在」判断，不补录）：
+  - `47.246.103.9`（47.235.x）：ARIN `NET-47-235-0-0-1` Alibaba Cloud LLC。库内阿里云 IP 组仅「Aliyun HK」（香港段），地域语义不符，单 `/32` 无意义 → 不补录。
+  - `47.246.103.10`（160.41.x）：ARIN BT Americas, Inc.，库内无 BT 的 `IP-CIDR` 分组锚点 → 不补录。
+  - `160.41.45.8`（32.x）：ARIN AT&T Enterprises, LLC，无对应 IP 分组 → 不补录。
+  - `32.111.217.41` / `64.151.239.40`（64.151.192.x）：ARIN In2net Network Inc.，无对应 IP 分组 → 不补录。
+- 整批跳过：covered 35 主域（阿里 / 房产系 `lianjia.com` / `fang.com` / `focus.cn` / `szhome.com` / `qfang.com` / `kujiale.com` / `yiche.com` / `58.com` / `bendibao.com`；文档 / 行业站 `book118.com` / `doc88.com` / `co188.com` / `zhulong.com` / `cnki.com.cn` / `archcy.com`；门户 / 搜索 / 公共服务 `so.com` / `sogou.com` / `southcn.com` / `kaipuyun.cn` / `huilan.com`；微信系 `qpic.cn` / `qlogo.cn` / `weixin.com` / `wechatpay.cn` / `servicewechat.com`；海外 `getlimy.ai` / `pake.run` / `salesforce.com` / `libuv.org` / `navi-lang.org` / `captcha-delivery.com` / `datadome.co` / `ldstatic.com` / `smjcdh.top` / `rsproxy.cn`——其中 `oc-cn-domain` 命中的微信 / 阿里 / 房产系多为既有 `DOMAIN-SUFFIX` 已覆盖，属规则集先于本地 yaml 匹配的预期现象）；skip-list 命中 14 项（`aswpsdkeu.com` 广告 SDK 欧盟端点 + `this-url-does-not-exist-*.invalid` RFC 2606 探针 13 个）自动跳过。
+- 待人工确认：无新增（`issues-domain.md` 维持 0 项，skip-list `manual` 新增 0，skip-list `skip` 新增 0）。
+- 自检结果：`find_duplicates.py` 扫描 20 文件，文件内重复 0；跨文件重复 1 条 `DOMAIN-SUFFIX,ibkr.com.cn`（`direct.yaml` + `ibkr.yaml`）——**非本轮引入**，系 2026-12-03 `.cn` 迁移与提交 `7262538` 在 `ibkr.yaml` 补录该规则的叠加结果，属既有历史重复（旧基线 `settings.crashlytics.com` 已在此前轮次消除），本轮不动、留待后续统一收敛；`yaml.safe_load` 校验 `direct.yaml`（payload 569）/ `proxy.yaml`（1178）/ `google.yaml`（104）全部通过。
+- Git：main 提交（`direct.yaml` + `proxy.yaml` + `google.yaml` + `changelog.md` + `DUPLICATES.md` + `duplicates.json`）→ push → 校验 `0  0`。
+
 ## 2026-12-05 漏网之鱼归类：12-03 遗留 + 12-04 两批日志 46 条规则补录 + 1 项不归类裁决（自动化轮）
 
 - 数据来源：`log/clashx-meta-log/2026-12-03_08-45-01`（`clashx.log` / `clashx_core_03_08-49-29.log` / `clashx_core_03_08-55-25.log` / `clashx_core_03_12-58-51.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，12-04 轮已 `cp -R` 但未完成处理，本轮续跑）与 `log/clashx-meta-log/2026-12-04_08-26-38`（`clashx.log` / `clashx_core_04_08-26-50.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，本轮 `cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录）。同步准备：`git fetch` 后与远程双向 `0  0`，工作区仅 `config.yaml` 未跟踪。

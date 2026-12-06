@@ -830,6 +830,9 @@ payload:
   - DOMAIN-SUFFIX,digisfera.com
   - DOMAIN-SUFFIX,doub.io
   - DOMAIN-SUFFIX,duolingo.com
+# 2026-12-06 漏网之鱼补录：duolingo.cn（ios-api-2.duolingo.cn ×34，oc-cn-domain）——判据 1 同标签 TLD 变体，
+# 跟随锚点 duolingo.com 同组（12-03 口径：厂商归属优先于 .cn 一刀切）；DoH NS vip3/vip4.alidns.com
+  - DOMAIN-SUFFIX,duolingo.cn
   - DOMAIN-SUFFIX,easybib.com
   - DOMAIN-SUFFIX,eurekavpt.com
   - DOMAIN-SUFFIX,flurry.com
@@ -1481,3 +1484,8 @@ payload:
 # getlimy.ai Limy AI SDK（getlimy.ai ×3 + sdk.getlimy.ai ×2，RDAP GoDaddy + AWS NS，注册 2025-06，直连超时）
   - DOMAIN-SUFFIX,salesforce.com
   - DOMAIN-SUFFIX,getlimy.ai
+
+# === 海外站点 / 服务（2026-12-06 漏网之鱼补录）===
+# customeriomail.com：Customer.io 营销邮件图片资源域（userimg-assets.customeriomail.com ×1，进程 Mail；
+# DoH NS awsdns 四段，无国内实证 → 按海外杂项归代理）
+  - DOMAIN-SUFFIX,customeriomail.com
