@@ -400,5 +400,18 @@ push 并确认 `0 0` 后做四件收尾（changelog 条目本体已在第 10 步
 - **`.workbuddy/skills` 与 `.workbuddy/memory` 是指向 `.agents/` 下真实目录的符号链接**，两个路径访问的是同一份文件。`Skill` 工具加载本 skill 会报 "Cannot find skill"（符号链接对加载器不生效），需要时直接 Read `.agents/skills/fill-domains-from-log/SKILL.md`。
 - **AGENTS.md 是受保护文件**：cron / automation 会话（无交互用户 / gateway 在场）中 patch 工具直接 BLOCKED，报 "requires approval but no interactive user or gateway is present"（2026-10-18 实测）。automation 轮新裁决项只落 skip-list + changelog 即闭环；AGENTS.md「已裁决结论」清单与 MEMORY.md 同构清单的同步延后至交互式会话（第 0 节对齐检查）。
 - **Hermes python3 走代理 SSL 证书校验失败（CA bundle 缺失，2026-10-21 实测）**：urllib/build_opener 报 `SSLCertVerificationError`。RDAP/DoH 类外部查询一律用 `curl -sL --max-time N`（走 `https_proxy` 环境变量，curl 用系统钥匙串正常）；批量时 curl 循环落盘 `/tmp/*.json` 再写 python 解析脚本执行（heredoc 内联 python 仍被拦）。crt.sh 走代理常 502、wayback API 高频 429——两者不可作为归属判定的主证据。
+- **`git fetch` 报 `LibreSSL SSL_connect: SSL_ERROR_SYSCALL in connection to github.com:443`（2026-12-07 实测）**：根因是 Clash 的 `Github` 策略组所选节点连不上 GitHub，**不是代理整体故障**，不要据此判定「代理不可用，整轮顺延」。判据：同一时刻 `rdap.org` / `cloudflare-dns.com` / `cdn.jsdelivr.net` 走同一 7893 代理均 200，而 `github.com` / `api.github.com` / `codeload.github.com` / `raw.githubusercontent.com` 全 000——节点级路由问题。诊断与解法（中文节点名需 URL 编码）：
+  ```bash
+  curl -s http://127.0.0.1:9090/proxies/Github          # 记下当前选中节点（收尾要切回）
+  curl -s -G "http://127.0.0.1:9090/proxies/Github/delay" \
+    --data-urlencode "timeout=8000" --data-urlencode "url=https://github.com"
+  # 逐个候选组测速定位可用节点（本轮 🇺🇸美国自动 881ms / 日本_自动回退 516ms / PROXY 961ms 可用，香港自动 Timeout）
+  curl -s -G "http://127.0.0.1:9090/proxies/$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" '日本_自动回退')/delay" \
+    --data-urlencode "timeout=8000" --data-urlencode "url=https://github.com"
+  # 临时切组（Clash API，秒级生效、不改配置文件；204 即成功）
+  curl -s -X PUT -H 'Content-Type: application/json' \
+    -d '{"name":"日本_自动回退"}' http://127.0.0.1:9090/proxies/Github
+  ```
+  切组后 `git fetch` 立即恢复。**这是改用户运行态，本轮所有 git 操作完成后必须切回原节点**，并在汇报中说明「X 节点连不上 GitHub，本轮临时切 Y，已切回」。
 - **并发会话冲突（2026-10-21 实测）**：同一工作区可能有用户交互会话在 automation 轮运行途中直接提交（本轮交互轮 `e2a6302` 补录 sora.com 与本轮独立裁决撞车）。症状：find_duplicates 报出某文件 intra-file 重复，而自己确认只编辑过一处。排查法：`git diff HEAD -- <file>` + `git show HEAD:<file>` 三方状态定位——若 HEAD 版本已含该域（他人已提交），撤销本轮自己的追加、保留他人版本，并在 changelog 注明并发去重；DUPLICATES.md 重跑结果可能与他人提交的基线版本雷同，属正常。提交前 fetch + 双向 `0 0` 的窗口检查把碰撞概率降到最低，但查重→编辑窗口内仍可能被插队，发现症状先查 git 三方状态再动手。
 
