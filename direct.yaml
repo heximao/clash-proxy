@@ -373,6 +373,7 @@ payload:
 # === 拼多多（2026-10-22 漏网之鱼补录）===
   - DOMAIN-SUFFIX,pinduoduo.com
   - DOMAIN-SUFFIX,pddpic.com
+  - DOMAIN-SUFFIX,pinduoduo.net
 
 # === 揽岳智能 Lexmount（AI 云浏览器，2026-10-22 漏网之鱼补录）===
   - DOMAIN-SUFFIX,lexmount.com

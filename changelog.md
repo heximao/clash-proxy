@@ -1,5 +1,18 @@
 # 更新记录
 
+## 2026-12-07 漏网之鱼归类：12-06 日志 1 条规则补录（pinduoduo.net，自动化轮）
+
+- 数据来源：`log/clashx-meta-log/2026-12-06_05-44-08`（`clashx.log` / `clashx_core_06_05-44-22.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；源目录仅此一个 12-06 前缀文件夹，仓库 `log/clashx-meta-log/` 侧此前为空）。`diff -rq` 确认仓库副本与源目录 4 个文件一致、无缺漏。同步准备：`git fetch` 时发现远程新增 bot 提交 `279dc09`（reject.yaml 自动合并），`git pull --rebase` 快进后与远程双向 `0  0`，工作区仅 `config.yaml` 未跟踪。
+- 提取量：候选 7 个（`match Match` 1 / `oc-cn-domain` 6）；主域归并后 6 个；公网裸 IP 0；skip-list 命中 0；manual 命中 0；伪域名 0、探针 0、私有 IP 0。
+- `check_coverage` 判定：covered 5 / uncovered 1（brand-anchor 1：`pinduoduo.net` → `pinduoduo.com`）。
+- 补录明细（1 条规则，1 文件）：
+  - **`direct.yaml`（+1，payload 569 → 570）**：「拼多多」既有组（2026-10-22 建立，含 `pinduoduo.com` / `pddpic.com`）追加 `pinduoduo.net`——依据 AGENTS.md **判据 1 同标签 TLD 变体**（`check_coverage` 自动输出 `BRAND-ANCHOR: pinduoduo.com @ direct.yaml:374`，标签 `pinduoduo` 逐字符相同）；旁证日志实证 `m.pinduoduo.net`(1) 为 oc-cn-domain 命中走 DIRECT，与同批 23:41 拼多多 App 会话中 26 条 `*.pinduoduo.com` 命中同厂商同场景；参照 2026-10-22 该组 `pddpic.com` 按同厂商成组补录先例（判据 2）。归属国内直连与 2026-10-22 用户裁定「拼多多系高度归属国内 → direct.yaml」一致。
+- 未收录及原因：无。其余 5 主域全部 COVERED 整批跳过（`duolingo.cn` @ `proxy.yaml:835`、`goofish.com` @ `direct.yaml:766`、`qpic.cn` @ `wechat.yaml:11`、`weixin.com` @ `wechat.yaml:4`、`cloudfunctions.net` @ `google.yaml:38`）。
+- 整批跳过：covered 5 主域（微信系 `qpic.cn` / `weixin.com`——`oc-cn-domain` 命中为规则集先于本地 yaml 匹配的预期现象；`duolingo.cn` / `goofish.com` / `cloudfunctions.net` 均已于 2026-12-06 轮补录）。skip-list 命中 0。
+- 待人工确认：无新增（`issues-domain.md` 维持 0 项，skip-list `manual` / `skip` 新增均 0，本轮无新裁决项，AGENTS.md 清单无需同步）。
+- 自检结果：`find_duplicates.py` 扫描 20 文件，文件内重复 0；跨文件重复 1 条 `DOMAIN-SUFFIX,ibkr.com.cn`（`direct.yaml` + `ibkr.yaml`）——**非本轮引入**，系 2026-12-03 `.cn` 迁移与提交 `7262538` 叠加的既有历史重复，本轮不动；`yaml.safe_load` 校验 `direct.yaml`（payload 570）通过。
+- Git：main 提交（`direct.yaml` + `changelog.md` + `duplicates.json`；`DUPLICATES.md` 内容与上轮一致未变更、无需入库）→ push → 校验 `0  0`。
+
 ## 2026-12-06 漏网之鱼归类：12-05 日志 12 条规则补录（自动化轮）
 
 - 数据来源：`log/clashx-meta-log/2026-12-05_05-37-42`（`clashx.log` / `clashx_core_05_05-37-56.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；源目录仅此一个 12-05 前缀文件夹，仓库侧此前为空）。同步准备：`git fetch` + `git pull --rebase` 后与远程双向 `0  0`，工作区仅 `config.yaml` 未跟踪。
