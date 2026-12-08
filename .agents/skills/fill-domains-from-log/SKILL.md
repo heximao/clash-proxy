@@ -172,7 +172,7 @@ automation 每天跑，多数轮可能过滤后**一个候选都没有**（全�
    - 输出 `COVERED`（含命中文件与规则）的主域**整批跳过**——规则集先于本地 yaml 匹配，不代表规则缺失。
    - 输出 `DOMAIN,精确主机` 命中的注意判据 8：精确主机规则 ≠ 主域覆盖，回看命中行规则类型再定。
    - 输出 `DOMAIN-KEYWORD` 命中的是弱证据，不算覆盖。
-   - 输出 `BRAND-ANCHOR` 的即判据 1 命中（库内同标签其他 TLD），直接可定为该锚点文件。
+   - 输出 `BRAND-ANCHOR` 的即判据 1 命中（库内同标签其他 TLD），直接可定为该锚点文件。**但公共后缀（PSL）误报必须剔除**：`workers.dev` / `github.io` / `pages.dev` / `vercel.app` / `netlify.app` 这类后缀下，库内只要有一条 `DOMAIN-SUFFIX,<子域>.workers.dev` 精确规则，脚本就会把 `workers.dev` 判为 BRAND-ANCHOR——**绝不能加 `DOMAIN-SUFFIX,workers.dev`**（会覆盖全网 Cloudflare Workers）。处理方式：按具体子域收录；同一 owner 的多个子域可收 `DOMAIN-SUFFIX,<owner>.workers.dev`（如 `he-ximao.workers.dev`）。
    - 输出 `UNCOVERED` 的进入粗判。
    **禁止查询、核对 `reject.yaml`**（脚本已自动排除）。
 2. **读历史 changelog**：重点读最近若干条目，看未覆盖主域是否已被往期记录判定过。reject 上游已收录等历史跳过项已由 skip-list 机器化，changelog 主要查「往期裁决过但未进 skip-list」的漏网记录。
