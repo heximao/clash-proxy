@@ -437,6 +437,9 @@ payload:
   - DOMAIN-SUFFIX,sensecoreapi.cn
   - DOMAIN-SUFFIX,cherry-ai.com
   - DOMAIN-SUFFIX,newapi.pro
+# 2026-12-08 漏网之鱼补录：aihot.news（5 次，firefox；DoH NS booth/sweater.dnspod.net，
+# 直连 200 title「AI 新闻资讯：今日 AI 热点与大模型动态精选 · AIHOT」）
+  - DOMAIN-SUFFIX,aihot.news
 
 # === 智谱 AI / Z.ai（原 direct-ai.yaml 并入，2026-11-22）===
 # 归属证据：bigmodel.cn 北京智谱华章科技股份有限公司 / z.ai 智谱国际品牌，NS vip7.alidns.com
@@ -550,6 +553,9 @@ payload:
   - DOMAIN-SUFFIX,huilan.com
   - DOMAIN-SUFFIX,szgas.com.cn
   - DOMAIN-SUFFIX,hygj.cn
+# 2026-12-08 漏网之鱼补录：guozhivip.com 果汁导航（主域 272 次，firefox；DoH NS dns9/10.hichina.com，
+# CNAME hyu7896680001.my3w.com 阿里云万网虚拟主机；HTTP 直连 200 title「果汁导航 - 上网从这里开始！」）
+  - DOMAIN-SUFFIX,guozhivip.com
 
 # ============================================================
 # 以下为原 cn.yaml 内容（2026-12-02 并入）：中国大陆可直连站点
@@ -606,6 +612,9 @@ payload:
 # Cravatar 初认头像（WP 中国生态的 Gravatar 替代公共头像服务，2026-12-01 漏网之鱼补录；
 # cn.cravatar.com ×6，命中 oc-cn-domain，NS wpcy.net + Cloudflare）
   - DOMAIN-SUFFIX,cravatar.com
+# 2026-12-08 漏网之鱼补录：cmbimg.cn 招商银行图片 CDN（mbmodulecdn.cmbimg.cn ×1，
+# DoH NS ns1-4.cmbchina.cn 即招行自有 DNS，子域直连 200；CDN 域不新建厂商文件）
+  - DOMAIN-SUFFIX,cmbimg.cn
 
 # === 开发者工具 / 网络查询 ===
   - DOMAIN-SUFFIX,dcloud.net.cn
@@ -646,6 +655,12 @@ payload:
 # === 新浪 / Sina（2026-11-28 漏网之鱼补录）===
 # money.finance.sina.com.cn（新浪财经行情接口，Python 进程 ×22，oc-cn-domain 命中即国内直连）
   - DOMAIN-SUFFIX,sina.com.cn
+# 2026-12-08 漏网之鱼补录（判据 2 同厂商兄弟域，DoH NS 均为 ns*.sina.com.cn / sina.com）：
+# sinajs.cn 新浪 JS CDN（js.t.sinajs.cn ×2）；weibo.com 微博主站（passport./s./主域 共 10 次，
+# 直连 200「Sina Visitor System」）；weibo.cn 微博移动端（v2.qr.weibo.cn ×4）
+  - DOMAIN-SUFFIX,sinajs.cn
+  - DOMAIN-SUFFIX,weibo.com
+  - DOMAIN-SUFFIX,weibo.cn
 
 # === 爱思助手 / StartCom 证书端点（2026-11-01 漏网之鱼补录）===
   - DOMAIN-SUFFIX,i4.cn
@@ -783,6 +798,9 @@ payload:
   - DOMAIN-SUFFIX,alipayobjects.com
   - DOMAIN-SUFFIX,zoloz.com
   - DOMAIN-SUFFIX,zoloz.net
+# 2026-12-08 漏网之鱼补录（判据 1 BRAND-ANCHOR alipay.com；DoH NS ns1-4.alipay.com，
+# u.alipay.cn 直连 200 title「支付宝」——支付宝短链跳转域）
+  - DOMAIN-SUFFIX,alipay.cn
 
 # === 友盟+ / Umeng（2026-10-24 漏网之鱼补录）===
   - DOMAIN-SUFFIX,umeng.com
@@ -820,6 +838,9 @@ payload:
 # xf.house.163.com ×4 + sz.house.163.com ×1 网易房产频道；img3/img4.cache.netease.com 各 ×2 网易图片缓存
   - DOMAIN-SUFFIX,house.163.com
   - DOMAIN-SUFFIX,cache.netease.com
+# 2026-12-08 漏网之鱼补录（判据 2 同厂商兄弟域：同组已有 127.net，DoH NS ns1-8.nease.net / 166.com）：
+# 126.net 网易静态资源 / 易盾域（cstaticdun.126.net ×2 为网易易盾验证码静态资源）
+  - DOMAIN-SUFFIX,126.net
 
 # === QQ / 腾讯通用（2026-09-30 漏网之鱼补录）===
   - DOMAIN-SUFFIX,qq.com
@@ -891,3 +912,22 @@ payload:
 # 子域全为 vc-brain / vc-gate / vc-mirror 语音视频网关族，anti-AD issue #1031 记录出现场景为「抖音播放的时候」；
 # 首页 502 无端点，属国内音视频网关 CDN，按国内杂项归直连。
   - DOMAIN-SUFFIX,ndcpp.com
+
+# === 国内新闻 / 财经媒体（2026-12-08 漏网之鱼补录）===
+# 均 oc-cn-domain 命中 + firefox 进程，DoH NS 为国内解析商，首页直连 200 title 实证：
+# cls.cn 财联社（wwwjs/image/x-quote/cdnjs/www/img 共 66 次，NS vip3/vip4.alidns.com）；
+# xinmin.cn 新民网（paper/img0/img1/tongji 共 30 次，NS ns3/ns4.dnsv4.com）；
+# news.cn 新华网（www/imgs/api.home/player.v/qrapi/webd/wza 共 26 次，NS ns1.news.cn + cdns.cn）；
+# xinhuanet.com 新华网同厂商兄弟域（lib.xinhuanet.com ×10，NS cdns.cn，判据 2）；
+# ifeng.com 凤凰网（err.ifengcloud/feng 共 11 次，NS ns3/ns4.dnsv5.com）；
+# ifengimg.com 凤凰网图片 CDN（x0/x2/y0/d 共 11 次，同 NS 同厂商，判据 2）；
+# tmtpost.com 钛媒体（www.tmtpost.com ×2，NS vip3/vip4.alidns.com）；
+# shanghaidaily.com 上海日报 City News Service（www ×6，NS dns3/dns4.hichina.com，HTTP 直连 200）
+  - DOMAIN-SUFFIX,cls.cn
+  - DOMAIN-SUFFIX,xinmin.cn
+  - DOMAIN-SUFFIX,news.cn
+  - DOMAIN-SUFFIX,xinhuanet.com
+  - DOMAIN-SUFFIX,ifeng.com
+  - DOMAIN-SUFFIX,ifengimg.com
+  - DOMAIN-SUFFIX,tmtpost.com
+  - DOMAIN-SUFFIX,shanghaidaily.com

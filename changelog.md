@@ -1,5 +1,29 @@
 # 更新记录
 
+## 2026-12-08 漏网之鱼归类：12-07 日志 19 条规则补录（自动化轮）
+
+- 数据来源：`log/clashx-meta-log/2026-12-07_09-09-24`（`clashx.log` / `clashx_core_07_09-09-37.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；源目录仅此一个 12-07 前缀文件夹，仓库 `log/clashx-meta-log/` 侧此前为空）。`diff -rq` 确认仓库副本与源目录 4 文件完全一致。同步准备：`git fetch` 发现远程新增 bot 提交 `98c855b`（reject.yaml 自动合并 +714 行），`git pull --rebase` 快进后与远程双向 `0  0`，工作区仅 `config.yaml` 未跟踪。
+- 提取量：候选 62 个（`match Match` 8 / `oc-cn-domain` 54）；主域归并后 29 个；公网裸 IP 4 个（`1.1.1.1` @ proxy.yaml:161 / `1.0.0.1` @ proxy.yaml:160 / `8.8.8.8` @ google.yaml:14 / `8.8.4.4` @ google.yaml:15，全部 COVERED）；skip-list 命中 0；manual 命中 0；伪域名 0、探针 0、私有 IP 0。
+- `check_coverage` 判定：covered 11 / uncovered 18（brand-anchor 2：`alipay.cn` → `alipay.com` @ direct.yaml:782；`workers.dev` → `rapid-disk-29c72222.he-ximao.workers.dev` @ proxy.yaml:306，后者为**误报**——`workers.dev` 是 Cloudflare 公共后缀（PSL），不可加主域规则，锚点实为同 owner 精确子域，按子域分别处理）。
+- 补录明细（19 条规则，2 文件）：
+  - **`direct.yaml`（+16，payload 570 → 586）**：
+    - 「新浪 / Sina」既有组追加 `sinajs.cn`（`js.t.sinajs.cn` ×2）/ `weibo.com`（`passport.`+`s.`+主域 共 10 次，直连 200「Sina Visitor System」）/ `weibo.cn`（`v2.qr.weibo.cn` ×4）——依据 **判据 2 同厂商兄弟域**，DoH NS 全为 `ns*.sina.com.cn` / `ns*.sina.com`，同组已有 `sina.com.cn` / `sinaimg.cn`；微博归新浪系与 2026-11-28 该组建立口径一致（历史 changelog 已记「新浪系全库未覆盖，宜归新浪系」）。
+    - 「支付宝 / 蚂蚁集团」既有组追加 `alipay.cn`（`u.alipay.cn` ×1，直连 200 title「支付宝」）——**判据 1 BRAND-ANCHOR**（`check_coverage` 自动输出 `alipay.com` @ direct.yaml:782），DoH NS `ns1-4.alipay.com` 强证据。
+    - 「网易门户 / CDN」既有组追加 `126.net`（`cstaticdun.126.net` ×2，网易易盾验证码静态资源）——**判据 2**，同组已有 `127.net`，DoH NS `ns1-8.nease.net` / `166.com`。
+    - 「国内 CDN / 图片」既有组追加 `cmbimg.cn`（`mbmodulecdn.cmbimg.cn` ×1，子域直连 200）——DoH NS `ns1-4.cmbchina.cn` 即招行自有 DNS，属招商银行图片 CDN；CDN 域按杂项归直连，不新建厂商文件。
+    - 「国内 AI 平台」既有组追加 `aihot.news`（主域 ×5）——DoH NS `booth/sweater.dnspod.net`，直连 200 title「AI 新闻资讯：今日 AI 热点与大模型动态精选 · AIHOT」，国内 AI 资讯站。
+    - 「国内门户 / 搜索 / 公共服务」既有组追加 `guozhivip.com`（主域 ×272，本轮最高频）——DoH NS `dns9/10.hichina.com`，CNAME `hyu7896680001.my3w.com`（阿里云万网虚拟主机），HTTP 直连 200 title「果汁导航 - 上网从这里开始！」。
+    - 新组「国内新闻 / 财经媒体（2026-12-08 漏网之鱼补录）」8 条：`cls.cn`（财联社，6 子域共 66 次，NS vip3/vip4.alidns.com，200）/ `xinmin.cn`（新民网，4 子域 30 次，NS ns3/ns4.dnsv4.com，200）/ `news.cn`（新华网，7 子域 26 次，NS ns1.news.cn + cdns.cn，200）/ `xinhuanet.com`（`lib.` ×10，NS cdns.cn，判据 2 新华网同厂商兄弟域，200）/ `ifeng.com`（凤凰网，`err.ifengcloud.`+`feng.` 11 次，NS ns3/ns4.dnsv5.com，200）/ `ifengimg.com`（凤凰网图片 CDN，4 子域 11 次，同 NS 同厂商判据 2）/ `tmtpost.com`（钛媒体，`www.` ×2，NS alidns，200）/ `shanghaidaily.com`（上海日报 City News Service，`www.` ×6，NS dns3/4.hichina.com，HTTP 直连 200）。
+  - **`proxy.yaml`（+3，payload 1178 → 1181）**：
+    - 「CF」既有组追加 `cloudflarepreviews.com`（`UUID.preview`+`rawhttp` 共 4 次）与 `developers.workers.dev`（`tail.developers.workers.dev` ×4）——**判据 2 同厂商兄弟域**，CF 组已有 `cloudflare.com` / `.dev` / `.net` / `cloudflaremirrors.com`；DoH NS `jobs/meera.ns.cloudflare.com`；22:42 那批与 `e00e2ad9.quick-edit-workers.devprod.cloudflare.dev`（已 COVERED @ proxy.yaml:151 `cloudflare.dev`）/ `he-ximao.workers.dev` 同批出现，实证为 Cloudflare 控制台 Workers/Pages 编辑器与 Tail 日志调试流量。
+    - 「自建」既有组：原精确规则 `DOMAIN-SUFFIX,rapid-disk-29c72222.he-ximao.workers.dev` **扩为 `DOMAIN-SUFFIX,he-ximao.workers.dev`**——依据 **判据 2 同 owner 兄弟域**（`he-ximao` 即用户 heximao 的 workers.dev account），覆盖本轮新增的 `0483a108dd3a4731838a354acf4192c5.he-ximao.workers.dev` ×2（CF 1042 未路由）；同组另有 `laower.wasmer.app`。规则数净 0（1 换 1）。
+    - 新组「海外站点 / 服务（2026-12-08 漏网之鱼补录）」`universal-nav-registry-production.cfapi.workers.dev`（主域 ×8，firefox，11:15 / 22:36 / 22:42 三批）——根路径 404 `{"error":"not found"}`，workers.dev 上的具体 Worker（`cfapi` account），无品牌指向、无国内实证；按 2026-10-28 用户裁定「无国内实证、无海外公司归属 → proxy.yaml」兜底，因 `workers.dev` 为公共后缀只收精确子域。
+- 未收录及原因：无。公网裸 IP 4 个全部 COVERED（`1.1.1.1` / `1.0.0.1` / `8.8.8.8` / `8.8.4.4`），无需补录。
+- 整批跳过：covered 11 主域（`qlogo.cn` / `qpic.cn` / `weixin.com` / `wechatpay.cn` / `weixinbridge.com` / `wechat.com` / `servicewechat.com`——微信系 `oc-cn-domain` 命中属规则集先于本地 yaml 匹配的预期现象；`goofish.com` / `smjcdh.top` / `ndcpp.com` / `southcn.com` 均于此前轮次补录）。skip-list 命中 0、manual 命中 0。
+- 待人工确认：无新增（`issues-domain.md` 维持 0 项，skip-list `manual` / `skip` 新增均 0，本轮无新裁决项，AGENTS.md 清单无需同步）。
+- 自检结果：`find_duplicates.py` 扫描 20 文件，文件内重复 0；跨文件重复 1 条 `DOMAIN-SUFFIX,ibkr.com.cn`（`direct.yaml` + `ibkr.yaml`）——**非本轮引入**，系 2026-12-03 `.cn` 迁移与提交 `7262538` 叠加的既有历史重复，本轮不动；`yaml.safe_load` 校验 `direct.yaml`（payload 586）/ `proxy.yaml`（payload 1181）均通过；`check_coverage` 复跑确认本轮 18 个 UNCOVERED 主域与 4 个 workers.dev 子域全部转为 COVERED（仅 `workers.dev` 主域本身仍 UNCOVERED，符合不扩公共后缀的预期）。
+- Git：main 提交（`direct.yaml` + `proxy.yaml` + `changelog.md` + `duplicates.json`）→ push → 校验 `0  0`。
+
 ## 2026-12-07 漏网之鱼归类：12-06 日志 1 条规则补录（pinduoduo.net，自动化轮）
 
 - 数据来源：`log/clashx-meta-log/2026-12-06_05-44-08`（`clashx.log` / `clashx_core_06_05-44-22.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；源目录仅此一个 12-06 前缀文件夹，仓库 `log/clashx-meta-log/` 侧此前为空）。`diff -rq` 确认仓库副本与源目录 4 个文件一致、无缺漏。同步准备：`git fetch` 时发现远程新增 bot 提交 `279dc09`（reject.yaml 自动合并），`git pull --rebase` 快进后与远程双向 `0  0`，工作区仅 `config.yaml` 未跟踪。

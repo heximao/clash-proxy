@@ -1308,6 +1308,9 @@
     "DOMAIN-SUFFIX,newapi.pro": [
       "direct.yaml"
     ],
+    "DOMAIN-SUFFIX,aihot.news": [
+      "direct.yaml"
+    ],
     "DOMAIN-SUFFIX,bigmodel.cn": [
       "direct.yaml"
     ],
@@ -1485,6 +1488,9 @@
     "DOMAIN-SUFFIX,hygj.cn": [
       "direct.yaml"
     ],
+    "DOMAIN-SUFFIX,guozhivip.com": [
+      "direct.yaml"
+    ],
     "DOMAIN-SUFFIX,10086.cn": [
       "direct.yaml"
     ],
@@ -1581,6 +1587,9 @@
     "DOMAIN-SUFFIX,cravatar.com": [
       "direct.yaml"
     ],
+    "DOMAIN-SUFFIX,cmbimg.cn": [
+      "direct.yaml"
+    ],
     "DOMAIN-SUFFIX,dcloud.net.cn": [
       "direct.yaml"
     ],
@@ -1663,6 +1672,15 @@
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,sina.com.cn": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,sinajs.cn": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,weibo.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,weibo.cn": [
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,i4.cn": [
@@ -1935,6 +1953,9 @@
     "DOMAIN-SUFFIX,zoloz.net": [
       "direct.yaml"
     ],
+    "DOMAIN-SUFFIX,alipay.cn": [
+      "direct.yaml"
+    ],
     "DOMAIN-SUFFIX,umeng.com": [
       "direct.yaml"
     ],
@@ -2023,6 +2044,9 @@
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,cache.netease.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,126.net": [
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,qq.com": [
@@ -2141,6 +2165,30 @@
       "ibkr.yaml"
     ],
     "DOMAIN-SUFFIX,ndcpp.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,cls.cn": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,xinmin.cn": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,news.cn": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,xinhuanet.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,ifeng.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,ifengimg.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,tmtpost.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,shanghaidaily.com": [
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,firefox.com": [
@@ -3409,6 +3457,12 @@
     "DOMAIN-SUFFIX,cloudflaremirrors.com": [
       "proxy.yaml"
     ],
+    "DOMAIN-SUFFIX,cloudflarepreviews.com": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,developers.workers.dev": [
+      "proxy.yaml"
+    ],
     "IP-CIDR,1.0.0.1/32,no-resolve": [
       "proxy.yaml"
     ],
@@ -3709,7 +3763,7 @@
     "DOMAIN-SUFFIX,laower.wasmer.app": [
       "proxy.yaml"
     ],
-    "DOMAIN-SUFFIX,rapid-disk-29c72222.he-ximao.workers.dev": [
+    "DOMAIN-SUFFIX,he-ximao.workers.dev": [
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,akamaihd.net": [
@@ -6653,6 +6707,9 @@
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,customeriomail.com": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,universal-nav-registry-production.cfapi.workers.dev": [
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,redd.it": [

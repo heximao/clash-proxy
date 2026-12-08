@@ -151,6 +151,12 @@ payload:
   - DOMAIN-SUFFIX,cloudflare.dev
   - DOMAIN-SUFFIX,cloudflare.net
   - DOMAIN-SUFFIX,cloudflaremirrors.com
+# 2026-12-08 漏网之鱼补录（判据 2 同厂商兄弟域，DoH NS jobs/meera.ns.cloudflare.com）：
+# cloudflarepreviews.com Cloudflare Pages 预览域（UUID.preview/rawhttp 共 4 次）；
+# developers.workers.dev Cloudflare 官方 workers.dev account 的 Tail Workers 调试端点
+# （tail.developers.workers.dev ×4，22:42 与 quick-edit-workers.devprod.cloudflare.dev / cloudflarepreviews.com 同批）
+  - DOMAIN-SUFFIX,cloudflarepreviews.com
+  - DOMAIN-SUFFIX,developers.workers.dev
   - IP-CIDR,1.0.0.1/32,no-resolve
   - IP-CIDR,1.1.1.1/32,no-resolve
 
@@ -303,7 +309,10 @@ payload:
 
 # === 自建 ===
   - DOMAIN-SUFFIX,laower.wasmer.app
-  - DOMAIN-SUFFIX,rapid-disk-29c72222.he-ximao.workers.dev
+# 2026-12-08 漏网之鱼补录（判据 2 同 owner 兄弟域）：原精确规则
+# rapid-disk-29c72222.he-ximao.workers.dev 扩为 he-ximao.workers.dev 后缀，
+# 覆盖同 owner 的自建 Worker（本轮新增 0483a108dd3a4731838a354acf4192c5.he-ximao.workers.dev ×2）
+  - DOMAIN-SUFFIX,he-ximao.workers.dev
 
 # === 云服务 / CDN / 证书（原「Top blocked sites」组，2026-10-28 拆分） ===
   - DOMAIN-SUFFIX,akamaihd.net
@@ -1489,3 +1498,10 @@ payload:
 # customeriomail.com：Customer.io 营销邮件图片资源域（userimg-assets.customeriomail.com ×1，进程 Mail；
 # DoH NS awsdns 四段，无国内实证 → 按海外杂项归代理）
   - DOMAIN-SUFFIX,customeriomail.com
+
+# === 海外站点 / 服务（2026-12-08 漏网之鱼补录）===
+# universal-nav-registry-production.cfapi.workers.dev ×8（firefox，11:15 / 22:36 / 22:42 三批）：
+# workers.dev 上的具体 Worker（cfapi account），根路径 404 {"error":"not found"}，无品牌指向、
+# 无国内实证；workers.dev 为 Cloudflare 公共后缀（PSL）不可加主域规则，按精确子域收录，
+# 依 2026-10-28 用户裁定「无国内实证、无海外公司归属 → proxy.yaml」兜底
+  - DOMAIN-SUFFIX,universal-nav-registry-production.cfapi.workers.dev
