@@ -1173,6 +1173,18 @@
     "DOMAIN-SUFFIX,cloudflare-cn.com": [
       "direct.yaml"
     ],
+    "DOMAIN-SUFFIX,360buyimg.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,jdpay.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,300hu.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,jddebug.com": [
+      "direct.yaml"
+    ],
     "DOMAIN-SUFFIX,oceanengine.com": [
       "direct.yaml"
     ],
@@ -1588,6 +1600,9 @@
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,cmbimg.cn": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,zimgs.cn": [
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,dcloud.net.cn": [
@@ -2189,6 +2204,12 @@
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,shanghaidaily.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,shine.cn": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,citynewsservice.cn": [
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,firefox.com": [
@@ -3473,6 +3494,9 @@
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,ocsp.digicert.com": [
+      "proxy.yaml"
+    ],
+    "DOMAIN,ocsp2.digicert.com": [
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,psu.edu": [
@@ -6710,6 +6734,9 @@
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,universal-nav-registry-production.cfapi.workers.dev": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,price-target.com": [
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,redd.it": [

@@ -354,6 +354,18 @@ payload:
   - DOMAIN-SUFFIX,mi.com
   - DOMAIN-SUFFIX,cloudflare-cn.com
 
+# === 京东（2026-12-09 漏网之鱼补录）===
+# 均 oc-cn-domain 命中、京东 App 19:56-19:58 同会话，NS 实证京东自有 DNS：
+# 360buyimg.com 京东图片 / 商品 CDN（storage/m/m8/m15/apk/cdnpay/nakedeye 共 32 次，NS ns1-5.jdcache.com）；
+# jdpay.com 京东支付（aks.jdpay.com 风控 SDK ×1，NS ns1-4.jdcache.com）；
+# 300hu.com 京东视频点播（vod.300hu.com ×1，NS ns1-5.jd.com）；
+# jddebug.com 京东内部调试域（4 个 32 位 hex 子域共 5 次，主域 NXDOMAIN、RDAP 注册商 Xin Net +
+#   NS ns1/ns2.jddebug.com，注册 2017，与同批京东流量同会话，判据 5 品牌已落盘）
+  - DOMAIN-SUFFIX,360buyimg.com
+  - DOMAIN-SUFFIX,jdpay.com
+  - DOMAIN-SUFFIX,300hu.com
+  - DOMAIN-SUFFIX,jddebug.com
+
 # === 国内平台 / CDN 杂项（2026-10-22 漏网之鱼补录）===
   - DOMAIN-SUFFIX,oceanengine.com
   - DOMAIN-SUFFIX,yhgfb-cn-static.com
@@ -615,6 +627,9 @@ payload:
 # 2026-12-08 漏网之鱼补录：cmbimg.cn 招商银行图片 CDN（mbmodulecdn.cmbimg.cn ×1，
 # DoH NS ns1-4.cmbchina.cn 即招行自有 DNS，子域直连 200；CDN 域不新建厂商文件）
   - DOMAIN-SUFFIX,cmbimg.cn
+# 2026-12-09 漏网之鱼补录：zimgs.cn 自建图床（zimg 图片服务，s2.zimgs.cn ×1，NS ns3-5.aliyun.com，
+# 根路径 404 无端点；.cn 按用户裁定归直连）
+  - DOMAIN-SUFFIX,zimgs.cn
 
 # === 开发者工具 / 网络查询 ===
   - DOMAIN-SUFFIX,dcloud.net.cn
@@ -923,6 +938,8 @@ payload:
 # ifengimg.com 凤凰网图片 CDN（x0/x2/y0/d 共 11 次，同 NS 同厂商，判据 2）；
 # tmtpost.com 钛媒体（www.tmtpost.com ×2，NS vip3/vip4.alidns.com）；
 # shanghaidaily.com 上海日报 City News Service（www ×6，NS dns3/dns4.hichina.com，HTTP 直连 200）
+# 2026-12-09 补录同社平台站：shine.cn（www.shine.cn ×2）/ citynewsservice.cn（www ×1），
+# NS 均 dns31/dns32.hichina.com，直连 200 title「City News Service: Shanghai's OFFICIAL Beacon of Urban Life, News」
   - DOMAIN-SUFFIX,cls.cn
   - DOMAIN-SUFFIX,xinmin.cn
   - DOMAIN-SUFFIX,news.cn
@@ -931,3 +948,5 @@ payload:
   - DOMAIN-SUFFIX,ifengimg.com
   - DOMAIN-SUFFIX,tmtpost.com
   - DOMAIN-SUFFIX,shanghaidaily.com
+  - DOMAIN-SUFFIX,shine.cn
+  - DOMAIN-SUFFIX,citynewsservice.cn

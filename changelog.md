@@ -1,5 +1,24 @@
 # 更新记录
 
+## 2026-12-09 漏网之鱼归类：12-08 日志 9 条规则补录（京东系 4 条 + 上海日报平台站 2 条，自动化轮）
+
+- 数据来源：`log/clashx-meta-log/2026-12-08_08-18-12`（`clashx.log` / `clashx_core_08_08-18-28.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；源目录仅此一个 12-08 前缀文件夹，仓库 `log/clashx-meta-log/` 侧此前为空）。`diff -rq` 确认仓库副本与源目录 4 文件完全一致。同步准备：`git fetch` 发现远程 bot 提交 `a777922`（reject.yaml 自动合并 +2039 行）；首次 `git pull --rebase` 因 GitHub 节点不可用失败（`LibreSSL SSL_connect: SSL_ERROR_SYSCALL`，同刻 `google.com` / `cdn.jsdelivr.net` 走 7893 均 200，判定为 `Github` 策略组所选节点「日本_自动回退」超时），按第 15 节切至「🇺🇸美国自动」（delay 547ms）后快进成功，双向 `0  0`，工作区仅 `config.yaml` 未跟踪。
+- 提取量：候选 62 个（`match Match` 13 / `oc-cn-domain` 49）；主域归并后 33 个；公网裸 IP 0；skip-list 命中 1（`adhuanxiao.com` 广告 SDK，整批不落盘）；manual 命中 0；伪域名 0、探针 0、私有 IP 0。
+- `check_coverage` 判定：covered 21 / uncovered 11（brand-anchor 7：`digicert.com`、`workers.dev` 及若干已覆盖项附带锚点）。`workers.dev` 为 Cloudflare 公共后缀（PSL）误报，3 个命中子域（`*.he-ximao.workers.dev` / `tail.developers.workers.dev` / `universal-nav-registry-production.cfapi.workers.dev`）均已有精确规则，整批跳过、不加主域规则。
+- 补录明细（9 条规则，2 文件）：
+  - **`direct.yaml`（+7，payload 586 → 593）**：
+    - 新组「京东（2026-12-09 漏网之鱼补录）」4 条：`360buyimg.com`（`storage.` 21 / `m.` 3 / `m8.` 3 / `storage23.` 3 / `cdnpay.` / `apk.` / `m15.` / `nakedeye.` / `storage11.` 共 32 次，DoH NS `ns1-5.jdcache.com` 即京东自有 DNS）；`jdpay.com`（`aks.jdpay.com` 京东支付风控 SDK ×1，同 `jdcache.com` NS）；`300hu.com`（`vod.300hu.com` ×1，DoH NS `ns1-5.jd.com` 强证据）；`jddebug.com`（4 个 32 位 hex 子域共 5 次，主域 NXDOMAIN、RDAP 注册商 Xin Net + 自建 NS `ns1/ns2.jddebug.com`、注册 2017，与同批京东流量 19:56-19:58 同会话）。依据 **判据 5 品牌字面在域内 + 该厂商已落盘**（`jd.com` @ direct.yaml:353），且 4 域同批京东 App 会话互证；按 2026-10-28 用户裁定国内厂商杂项归 `direct.yaml`。
+    - 「国内新闻 / 财经媒体」既有组追加 `shine.cn`（`www.shine.cn` ×2）与 `citynewsservice.cn`（`www.` ×1）——同社同站点（HTTP 直连 200 title「City News Service: Shanghai's OFFICIAL Beacon of Urban Life, News」），DoH NS 均 `dns31/dns32.hichina.com`，与同组 `shanghaidaily.com`（上海日报）同厂牌（**判据 2 同厂商兄弟域**）；`.cn` 按用户裁定归直连。
+    - 「国内 CDN / 图片」既有组追加 `zimgs.cn`（`s2.zimgs.cn` ×1，NS `ns3-5.aliyun.com`，根路径 404，zimg 自建图床；`.cn` 归直连）。
+  - **`proxy.yaml`（+2，payload 1181 → 1183）**：
+    - 「宾夕法尼亚州立大学」组（OCSP 证书组）追加 `DOMAIN,ocsp2.digicert.com`（trustd ×3，CNAME `ocsp.edge.digicert.com` → `cdp1.digicert.com.akamaized.net`）——**判据 3「品牌 + 固定后缀」成对先例**，同组已有 `ocsp.digicert.com`，精确主机收录（判据 8）。
+    - 新组「海外站点 / 服务（2026-12-09 漏网之鱼补录）」`price-target.com`（×2，进程 `Google Chrome for Testing Helper (Aperitif)`）：RDAP 注册商 GoDaddy + Cloudflare NS（`coco/john.ns.cloudflare.com`），首页 403「Just a moment...」CF 挑战，无品牌指向、无国内实证 → 依 2026-10-28 用户裁定「无国内实证、无海外公司归属 → proxy.yaml」兜底。
+- 未收录及原因：无。公网裸 IP 0。
+- 整批跳过：covered 21 主域（微信系 `qlogo.cn` / `qpic.cn` / `wechatpay.cn` / `weixin.com` / `weixinbridge.com` / `servicewechat.com` / `wechat.com`——`oc-cn-domain` 命中为规则集先于本地 yaml 匹配的预期现象；`aihot.news` / `guozhivip.com` / `ndcpp.com` / `news.cn` / `tmtpost.com` / `alipay.cn` / `cloudflarepreviews.com` / `cls.cn` / `ifeng.com` / `shanghaidaily.com` / `weibo.com` / `xinhuanet.com` / `cmbimg.cn` / `xinmin.cn` 均已于此前轮次补录）；`digicert.com` 主域本身不收录（已有 `ocsp.` / `cacerts.` / `vmc.` 精确规则，判据 8）；`workers.dev` PSL 误报整批跳过。
+- 待人工确认：无新增（`issues-domain.md` 维持 0 项，skip-list `manual` 新增 0）。skip-list `skip` 新增 1 项：`roiplusad.com`（`adx.roiplusad.com` ADX 广告交易平台，19:55-19:56 共 9 次，广告/追踪类整批不落盘）。
+- 自检结果：`find_duplicates.py` 扫描 20 文件，文件内重复 0；跨文件重复 1 条 `DOMAIN-SUFFIX,ibkr.com.cn`（`direct.yaml` + `ibkr.yaml`）——**非本轮引入**，系 2026-12-03 `.cn` 迁移遗留；`yaml.safe_load` 校验 `direct.yaml`（payload 593）/ `proxy.yaml`（payload 1183）均通过；`check_coverage` 复跑确认本轮 9 个新补录目标全部 COVERED（`roiplusad.com` 仍 UNCOVERED，符合广告类不落盘预期）。
+- Git：main 提交（`direct.yaml` + `proxy.yaml` + `skip-list.txt` + `duplicates.json` + `changelog.md`）→ push → 校验 `0  0`。收尾将 `Github` 策略组切回原节点「日本_自动回退」。
+
 ## 2026-12-08 漏网之鱼归类：12-07 日志 19 条规则补录（自动化轮）
 
 - 数据来源：`log/clashx-meta-log/2026-12-07_09-09-24`（`clashx.log` / `clashx_core_07_09-09-37.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；源目录仅此一个 12-07 前缀文件夹，仓库 `log/clashx-meta-log/` 侧此前为空）。`diff -rq` 确认仓库副本与源目录 4 文件完全一致。同步准备：`git fetch` 发现远程新增 bot 提交 `98c855b`（reject.yaml 自动合并 +714 行），`git pull --rebase` 快进后与远程双向 `0  0`，工作区仅 `config.yaml` 未跟踪。

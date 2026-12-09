@@ -165,6 +165,9 @@ payload:
 
 # === 宾夕法尼亚州立大学 ===
   - DOMAIN-SUFFIX,ocsp.digicert.com
+# 2026-12-09 漏网之鱼补录：ocsp2.digicert.com（trustd ×3，CNAME ocsp.edge.digicert.com →
+# cdp1.digicert.com.akamaized.net；判据 3 与同组 ocsp.digicert.com 成对，精确主机收录）
+  - DOMAIN,ocsp2.digicert.com
   - DOMAIN-SUFFIX,psu.edu
 
 # === AdGuard ===
@@ -1505,3 +1508,9 @@ payload:
 # 无国内实证；workers.dev 为 Cloudflare 公共后缀（PSL）不可加主域规则，按精确子域收录，
 # 依 2026-10-28 用户裁定「无国内实证、无海外公司归属 → proxy.yaml」兜底
   - DOMAIN-SUFFIX,universal-nav-registry-production.cfapi.workers.dev
+
+# === 海外站点 / 服务（2026-12-09 漏网之鱼补录）===
+# price-target.com ×2（Google Chrome for Testing Helper (Aperitif)，21:06）：RDAP 注册商 GoDaddy +
+# Cloudflare NS（coco/john.ns.cloudflare.com），首页 403「Just a moment...」CF 挑战，无品牌指向、
+# 无国内实证；依 2026-10-28 用户裁定「无国内实证、无海外公司归属 → proxy.yaml」兜底
+  - DOMAIN-SUFFIX,price-target.com

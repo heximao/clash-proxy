@@ -191,3 +191,6 @@ centralnic.com skip:主域不补录（唯一命中 rdap.centralnic.com 已由 di
 
 # --- 2026-12-05 automation 轮新裁决（12-03 遗留 + 12-04 日志）---
 aswpsdkeu.com skip:广告/追踪类（WPS 广告 SDK 欧盟端点，命名 as+wpsdk+eu；US 托管 + MarkMonitor 注册 + 首页 403，firefox 3 次 / curl 2 次命中），整批不落盘
+
+# --- 2026-12-09 automation 轮新裁决（12-08 日志）---
+roiplusad.com skip:广告/追踪类（adx.roiplusad.com ADX 广告交易平台，19:55-19:56 共 9 次命中，oc-cn-domain），整批不落盘
