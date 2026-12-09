@@ -950,3 +950,10 @@ payload:
   - DOMAIN-SUFFIX,shanghaidaily.com
   - DOMAIN-SUFFIX,shine.cn
   - DOMAIN-SUFFIX,citynewsservice.cn
+
+# === 贵人鸟 / GRN（2026-12-09 漏网之鱼补录）===
+# grn.cn 贵人鸟官网（www.grn.cn ×12，oc-cn-domain，DoH NS ns1/ns2.cnolnic.com，首页 200 title「贵人鸟」）；
+# grnvip.cn 贵人鸟销售/订货系统（sale.grnvip.cn/suger/ ×4，同会话 16:46-16:48，DoH NS ns3/ns4.myhostadmin.net，
+# 判据 2 同厂商兄弟域；.cn 按用户裁定归直连）
+  - DOMAIN-SUFFIX,grn.cn
+  - DOMAIN-SUFFIX,grnvip.cn

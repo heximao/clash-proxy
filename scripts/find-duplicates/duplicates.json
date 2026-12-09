@@ -2212,6 +2212,12 @@
     "DOMAIN-SUFFIX,citynewsservice.cn": [
       "direct.yaml"
     ],
+    "DOMAIN-SUFFIX,grn.cn": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,grnvip.cn": [
+      "direct.yaml"
+    ],
     "DOMAIN-SUFFIX,firefox.com": [
       "firefox.yaml"
     ],
@@ -5254,6 +5260,9 @@
     "DOMAIN-SUFFIX,zalmos.com": [
       "proxy.yaml"
     ],
+    "DOMAIN-SUFFIX,clash.md": [
+      "proxy.yaml"
+    ],
     "DOMAIN-SUFFIX,2o7.net": [
       "proxy.yaml"
     ],
@@ -6737,6 +6746,15 @@
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,price-target.com": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,herdr.dev": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,t3.codes": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,axiom.co": [
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,redd.it": [

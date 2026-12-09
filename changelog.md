@@ -1,5 +1,25 @@
 # 更新记录
 
+## 2026-12-09 漏网之鱼归类：12-09 日志 6 条规则补录（用户指定处理当天最新日志）
+
+- 数据来源：`log/clashx-meta-log/2026-12-09_08-18-16`（`clashx.log` / `clashx_core_09_08-18-38.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；源目录 12-09 前缀仅此一个文件夹，仓库侧此前为空）。`diff -rq` 确认副本与源目录一致。**本轮为用户显式指定处理当天最新日志**（非常规「只处理昨天」节奏），日志仍在实时写入，快照截至复制时刻 18:25；18:25 之后的流量不在本轮范围内。同步准备：`git fetch` 后与远程双向 `0  0`，工作区仅 `config.yaml` 未跟踪；skip-list 无 `manual` 项，`issues-domain.md` 0 项，三处一致。
+- 提取量：候选 19 个（`match Match` 8 / `oc-cn-domain` 11）；主域归并后 15 个；公网裸 IP 0；skip-list 命中 0；manual 命中 0；伪域名 0、探针 0、私有 IP 0。
+- `check_coverage` 判定：covered 9 / uncovered 6（brand-anchor 0）。
+- 补录明细（6 条规则，2 文件）：
+  - **`proxy.yaml`（+4，payload 1183 → 1187）**：
+    - 「代理 / VPN / 隐私工具」既有组追加 `clash.md`（firefox ×16，16:00-16:15）——首页 200 title「Clash for Apple Platforms」，正文实证为 ProjectClash 的 mihomo 内核 Apple 平台客户端官网（`github.com/ProjectClash/Clash`），属代理工具官网。
+    - 新组「AI 编程工具 / Agent 工作台（2026-12-09 漏网之鱼补录）」3 条：
+      - `herdr.dev`（54 次：主域 52 为 curl / 2 为 firefox，另有 `assets.` ×4 / `releases.` ×2）——本机 `~/.local/bin/herdr` v0.9.5 实证为 Herdr 终端工作区管理器（官网 title「Herdr: no two look alike」，二进制内 `https://herdr.dev/latest.json` / `preview.json`），判据 2 同厂商兄弟域；
+      - `t3.codes`（主域 ×2 firefox + `clerk.t3.codes` ×6）——进程 `T3 Code (Nightly)` / `T3 Code (Nightly) Helper`，官网 title「T3 Code | The open-source control plane for coding agents」；`ingest.t3.codes` 已由 reject 上游规则拦截（日志 `match RuleSet(reject) using REJECT`），reject 为 rules 首条，本组规则不影响其 REJECT 结果；
+      - `axiom.co`（`us-east-1.aws.edge.axiom.co` ×4）——进程 `T3 Code (Nightly)`，官网 title「Axiom - The modern machine data platform」，为 T3 Code 遥测边缘。
+  - **`direct.yaml`（+2，payload 593 → 595）**：
+    - 新组「贵人鸟 / GRN（2026-12-09 漏网之鱼补录）」：`grn.cn`（`www.grn.cn` ×12，oc-cn-domain，DoH NS `ns1/ns2.cnolnic.com`，首页 200 title「贵人鸟」）与 `grnvip.cn`（`sale.grnvip.cn/suger/` ×4，同会话 16:46-16:48，DoH NS `ns3/ns4.myhostadmin.net`，SUGER 订货/账套系统登录页）——判据 2 同厂商兄弟域（`grn` + 贵人鸟 VIP）；`.cn` 按用户裁定归 `direct.yaml`。
+- 未收录及原因：无。公网裸 IP 0。
+- 整批跳过：covered 9 主域——微信系 `qlogo.cn` / `qpic.cn` / `weixinbridge.com` / `servicewechat.com`（`wechat.yaml`，`oc-cn-domain` 命中为规则集先于本地 yaml 匹配的预期现象）；`citynewsservice.cn` / `300hu.com` / `shine.cn` / `zimgs.cn`（`direct.yaml`，均 2026-12-09 自动化轮补录）；`price-target.com`（`proxy.yaml`，同日自动化轮补录）。
+- 待人工确认：无新增（`issues-domain.md` 维持 0 项，skip-list `manual` / `skip` 新增均 0，本轮无新裁决项，AGENTS.md 清单无需同步）。
+- 自检结果：`find_duplicates.py` 扫描 20 文件，文件内重复 0；跨文件重复 1 条 `DOMAIN-SUFFIX,ibkr.com.cn`（`direct.yaml` + `ibkr.yaml`）——非本轮引入，系 2026-12-03 `.cn` 迁移遗留；`yaml.safe_load` 校验 `proxy.yaml`（payload 1187）/ `direct.yaml`（payload 595）均通过；`check_coverage` 复跑确认本轮 6 个补录目标全部 COVERED。
+- Git：main 提交（`proxy.yaml` + `direct.yaml` + `changelog.md` + `duplicates.json`）→ push → 校验 `0  0`。
+
 ## 2026-12-09 漏网之鱼归类：12-08 日志 9 条规则补录（京东系 4 条 + 上海日报平台站 2 条，自动化轮）
 
 - 数据来源：`log/clashx-meta-log/2026-12-08_08-18-12`（`clashx.log` / `clashx_core_08_08-18-28.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；源目录仅此一个 12-08 前缀文件夹，仓库 `log/clashx-meta-log/` 侧此前为空）。`diff -rq` 确认仓库副本与源目录 4 文件完全一致。同步准备：`git fetch` 发现远程 bot 提交 `a777922`（reject.yaml 自动合并 +2039 行）；首次 `git pull --rebase` 因 GitHub 节点不可用失败（`LibreSSL SSL_connect: SSL_ERROR_SYSCALL`，同刻 `google.com` / `cdn.jsdelivr.net` 走 7893 均 200，判定为 `Github` 策略组所选节点「日本_自动回退」超时），按第 15 节切至「🇺🇸美国自动」（delay 547ms）后快进成功，双向 `0  0`，工作区仅 `config.yaml` 未跟踪。

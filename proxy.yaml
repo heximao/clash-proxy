@@ -821,6 +821,9 @@ payload:
   - DOMAIN-SUFFIX,weblagu.com
   - DOMAIN-SUFFIX,webwarper.net
   - DOMAIN-SUFFIX,zalmos.com
+# 2026-12-09 漏网之鱼补录：clash.md（ProjectClash「Clash for Apple Platforms」官网，mihomo 内核客户端，
+# firefox ×16，首页 200 title 实证；代理工具官网归本组）
+  - DOMAIN-SUFFIX,clash.md
 
 # === 政府 / 教育 / 其他（原「Top blocked sites」组，2026-10-28 拆分） ===
   - DOMAIN-SUFFIX,2o7.net
@@ -1514,3 +1517,14 @@ payload:
 # Cloudflare NS（coco/john.ns.cloudflare.com），首页 403「Just a moment...」CF 挑战，无品牌指向、
 # 无国内实证；依 2026-10-28 用户裁定「无国内实证、无海外公司归属 → proxy.yaml」兜底
   - DOMAIN-SUFFIX,price-target.com
+
+# === AI 编程工具 / Agent 工作台（2026-12-09 漏网之鱼补录）===
+# 均 2026-12-09 日志 `match Match` 命中、需代理：
+# herdr.dev Herdr 终端工作区管理器（本机 ~/.local/bin/herdr v0.9.5，官网 title「Herdr: no two look alike」，
+#   assets./releases. 子域同批，判据 2 同厂商兄弟域）；
+# t3.codes T3 Code 开源编程 Agent 控制台（T3 Code (Nightly) 进程，官网 title 实证；clerk.t3.codes 为 Clerk 登录；
+#   ingest.t3.codes 已由 reject 上游规则拦截，reject 为 rules 首条，本组规则不影响其 REJECT 结果）；
+# axiom.co Axiom 机器数据平台（us-east-1.aws.edge.axiom.co 为 T3 Code 遥测边缘，官网 title 实证）
+  - DOMAIN-SUFFIX,herdr.dev
+  - DOMAIN-SUFFIX,t3.codes
+  - DOMAIN-SUFFIX,axiom.co
