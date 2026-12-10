@@ -1524,7 +1524,11 @@ payload:
 #   assets./releases. 子域同批，判据 2 同厂商兄弟域）；
 # t3.codes T3 Code 开源编程 Agent 控制台（T3 Code (Nightly) 进程，官网 title 实证；clerk.t3.codes 为 Clerk 登录；
 #   ingest.t3.codes 已由 reject 上游规则拦截，reject 为 rules 首条，本组规则不影响其 REJECT 结果）；
-# axiom.co Axiom 机器数据平台（us-east-1.aws.edge.axiom.co 为 T3 Code 遥测边缘，官网 title 实证）
+# axiom.co Axiom 机器数据平台（us-east-1.aws.edge.axiom.co 为 T3 Code 遥测边缘，官网 title 实证）；
+# agentclientprotocol.com Agent Client Protocol 官方站 / CDN（cdn. 子域 ×14，进程 `T3 Code (Nightly)` /
+#   `T3 Code (Nightly) Helper`，18:50 同会话；官网 title「Introduction - Agent Client Protocol」，
+#   Cloudflare NS beau/vera，判据 2 同组同类（T3 Code 即 ACP 客户端），2026-12-10 轮补录）
   - DOMAIN-SUFFIX,herdr.dev
   - DOMAIN-SUFFIX,t3.codes
   - DOMAIN-SUFFIX,axiom.co
+  - DOMAIN-SUFFIX,agentclientprotocol.com

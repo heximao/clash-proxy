@@ -1,5 +1,18 @@
 # 更新记录
 
+## 2026-12-10 漏网之鱼归类：12-09 日志增量 1 条规则补录（自动化轮）
+
+- 数据来源：`log/clashx-meta-log/2026-12-09_08-18-16`（`clashx.log` / `clashx_core_09_08-18-38.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录）。该文件夹 2026-12-09 已按用户指定做过一次**当天快照**处理（快照截止 18:25，副本已归档至 `log/archive/2026-12-09_08-18-16`）；本轮源目录文件已追加至 23:59，`diff -rq` 对比归档快照确认 `clashx.log` / `clashx_core_09_08-18-38.log` / `clashx_mihomo.log` 三个文件均有增长，故按 AGENTS.md「changelog 有记录 ≠ 已处理完」纪律处理增量。同步准备：首次 `git fetch` 报 `LibreSSL SSL_connect: SSL_ERROR_SYSCALL`，同刻 `curl https://github.com` 走 7893 返回 200（节点「日本_自动回退」正常），重试即成功，未切组；`git pull --rebase` 快进 bot 提交 `ae32fb4`（reject.yaml +397 行）后双向 `0  0`，工作区仅 `config.yaml` 未跟踪；skip-list 无 `manual` 项，`issues-domain.md` 0 项，三处一致。
+- 提取量（全量口径）：候选 23 个（`match Match` 10 / `oc-cn-domain` 13）；主域归并后 18 个；公网裸 IP 0；skip-list 命中 0；manual 命中 0；伪域名 0、探针 0、私有 IP 0。**与 12-09 快照的差集**：新增 4 条域名行——`cdn.agentclientprotocol.com`（14 次）、`mmhead.c2c.wechat.com`（4 次）、`shortcloud.weixin.com`（2 次）、`axiom.co`（精确主机 1 次）；后三者主域已覆盖，实际待判仅 1 个。
+- `check_coverage` 判定（18 主域）：covered 17 / uncovered 1（brand-anchor 0）；增量项中 `wechat.com` @ `wechat.yaml:5`、`weixin.com` @ `wechat.yaml:4` 已覆盖。
+- 补录明细（1 条规则，1 文件）：
+  - **`proxy.yaml`（+1，payload 1187 → 1188）**：「AI 编程工具 / Agent 工作台（2026-12-09 漏网之鱼补录）」既有组追加 `DOMAIN-SUFFIX,agentclientprotocol.com`——`cdn.agentclientprotocol.com` ×14，进程 `T3 Code (Nightly)` / `T3 Code (Nightly) Helper`，18:50 同会话，与本组既有 `t3.codes` / `axiom.co` 同批；DoH NS `beau/vera.ns.cloudflare.com`，首页 200 title「Introduction - Agent Client Protocol」，即 ACP（Agent Client Protocol）官方站/CDN，T3 Code 为其客户端。依据 **判据 2 同文件既有成组约定**（同组 `t3.codes` 即 T3 Code）+ 进程名实证，海外需代理归 `proxy.yaml`。
+- 未收录及原因：无。公网裸 IP 0。
+- 整批跳过：covered 17 主域——微信系 `qlogo.cn` / `qpic.cn` / `weixinbridge.com` / `wechat.com` / `weixin.com` / `servicewechat.com`（`wechat.yaml`，`oc-cn-domain` 命中为规则集先于本地 yaml 匹配的预期现象）；`herdr.dev` / `clash.md` / `t3.codes` / `axiom.co` / `price-target.com`（`proxy.yaml`，2026-12-09 两轮补录）；`grn.cn` / `grnvip.cn` / `citynewsservice.cn` / `300hu.com` / `shine.cn` / `zimgs.cn`（`direct.yaml`，此前轮次补录）。
+- 待人工确认：无新增（`issues-domain.md` 维持 0 项，skip-list `manual` / `skip` 新增均 0，本轮无新裁决项，AGENTS.md 清单无需同步）。
+- 自检结果：`find_duplicates.py` 扫描 20 文件，文件内重复 0；跨文件重复 1 条 `DOMAIN-SUFFIX,ibkr.com.cn`（`direct.yaml` + `ibkr.yaml`）——非本轮引入，系 2026-12-03 `.cn` 迁移遗留基线；`yaml.safe_load` 校验 `proxy.yaml`（payload 1188）通过；`check_coverage` 复跑确认 `agentclientprotocol.com` 已 COVERED。
+- Git：main 提交（`proxy.yaml` + `duplicates.json` + `changelog.md`）→ push → 校验 `0  0`。
+
 ## 2026-12-09 漏网之鱼归类：12-09 日志 6 条规则补录（用户指定处理当天最新日志）
 
 - 数据来源：`log/clashx-meta-log/2026-12-09_08-18-16`（`clashx.log` / `clashx_core_09_08-18-38.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；源目录 12-09 前缀仅此一个文件夹，仓库侧此前为空）。`diff -rq` 确认副本与源目录一致。**本轮为用户显式指定处理当天最新日志**（非常规「只处理昨天」节奏），日志仍在实时写入，快照截至复制时刻 18:25；18:25 之后的流量不在本轮范围内。同步准备：`git fetch` 后与远程双向 `0  0`，工作区仅 `config.yaml` 未跟踪；skip-list 无 `manual` 项，`issues-domain.md` 0 项，三处一致。

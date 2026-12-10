@@ -6757,6 +6757,9 @@
     "DOMAIN-SUFFIX,axiom.co": [
       "proxy.yaml"
     ],
+    "DOMAIN-SUFFIX,agentclientprotocol.com": [
+      "proxy.yaml"
+    ],
     "DOMAIN-SUFFIX,redd.it": [
       "social.yaml"
     ],
