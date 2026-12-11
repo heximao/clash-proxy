@@ -294,6 +294,9 @@
     "IP-CIDR,17.188.183.79/32,no-resolve": [
       "apple.yaml"
     ],
+    "IP-CIDR,17.188.171.33/32,no-resolve": [
+      "apple.yaml"
+    ],
     "IP-CIDR,17.56.9.32/32,no-resolve": [
       "apple.yaml"
     ],
@@ -4379,6 +4382,9 @@
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,xda-developers.com": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,xdaforums.com": [
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,xn--ngstr-lra8j.com": [

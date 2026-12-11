@@ -1,5 +1,19 @@
 # 更新记录
 
+## 2026-12-11 漏网之鱼归类：12-10 日志 2 条规则补录（自动化轮）
+
+- 数据来源：`log/clashx-meta-log/2026-12-10_10-23-28`（`clashx.log` / `clashx_core_10_10-23-39.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；源目录 12-10 前缀仅此一个文件夹，仓库 `log/clashx-meta-log/` 侧此前为空）。`diff -rq` 确认仓库副本与源目录 4 文件完全一致。同步准备：`git fetch` 发现 bot 提交 `5e0b271`（reject.yaml 自动合并 +388 行），`git pull --rebase` 快进后双向 `0  0`，工作区仅 `config.yaml` 未跟踪；代理 7893 `nc -z` 通；skip-list 无 `manual` 项，`issues-domain.md` 0 项，三处一致。
+- 提取量：候选 11 个（`match Match` 2 / `oc-cn-domain` 9）；主域归并后 8 个；公网裸 IP 1；skip-list 命中 0；manual 命中 0；伪域名 0、探针 0、私有 IP 0。
+- `check_coverage` 判定（8 主域 + 1 IP）：covered 7 / uncovered 2（brand-anchor 0）。
+- 补录明细（2 条规则，2 文件）：
+  - **`proxy.yaml`（+1，payload 1188 → 1189）**：「工具 / 软件 / 开发」既有组 `DOMAIN-SUFFIX,xda-developers.com` 之后追加 `DOMAIN-SUFFIX,xdaforums.com`——`xdaforums.com` ×1（firefox，10:25:53，`漏网之鱼[🇺🇸美国洛杉矶2S2]`）。依据 **判据 2 同厂商兄弟域 + 文件内既有成组约定**：`xdaforums.com` 是 XDA Developers 官方论坛域，与同组已有 `xda-developers.com` 属同一厂商成对域；海外站点需代理归 `proxy.yaml`。
+  - **`apple.yaml`（+1，payload 102 → 103）**：「Apple IP 段」既有组追加 `IP-CIDR,17.188.171.33/32,no-resolve`——`17.188.171.33` ×2（无进程，23:14 及同会话 `--> :443 match Match`）。依据 **判据 7 裸 IP 判据 = 同厂商 IP 分组已存在**：RDAP ARIN 查询返回 `NET-17-0-0-0-1` / `APPLE-WWNET`（entities `APPLEC-1-Z`、`APPLE141-ARIN`），确认属 17/8 苹果自有网段（该网段起点 `17.0.0.0` 即库内既有句柄），`apple.yaml` 已有「Apple IP 段」组，零歧义补录；`check_coverage` 复跑显示该句柄对应真实地址 `17.188.171.33`，此前 UNCOVERED。
+- 未收录及原因：无。无主端点 0、广告/追踪 0。
+- 整批跳过：covered 7 主域——微信系 `qlogo.cn`（`wx.qlogo.cn` ×76）/ `qpic.cn`（`mmbiz` ×42、`mpvideo` ×2、`mmecoa` ×1）/ `weixinbridge.com`（`cube.` ×20）/ `weixin.com`（`shortcloud.` ×4）/ `servicewechat.com`（×2）均见 `wechat.yaml`，`oc-cn-domain` 命中为规则集先于本地 yaml 匹配的预期现象；`duifene.com`（`fs.duifene.com` ×6，firefox）见 `direct.yaml:553`；`agentclientprotocol.com` 见 `proxy.yaml:1534`（12-10 自动化轮补录）。
+- 待人工确认：无新增（`issues-domain.md` 维持 0 项，skip-list `manual` / `skip` 新增均 0，本轮无新裁决项，AGENTS.md 清单无需同步）。
+- 自检结果：`find_duplicates.py` 扫描 20 文件，文件内重复 0；跨文件重复 1 条 `DOMAIN-SUFFIX,ibkr.com.cn`（`direct.yaml` + `ibkr.yaml`）——非本轮引入，系 2026-12-03 `.cn` 迁移遗留基线；`yaml.safe_load` 校验 `apple.yaml`（payload 103）/ `proxy.yaml`（payload 1189）均通过；`check_coverage` 复跑确认 `xdaforums.com` 与 `17.188.171.33` 均 COVERED。
+- Git：main 提交（`apple.yaml` + `proxy.yaml` + `scripts/find-duplicates/DUPLICATES.md` + `scripts/find-duplicates/duplicates.json` + `changelog.md` + `.agents/memory/2026-12-11.md`）→ push → 校验 `0  0`。
+
 ## 2026-12-10 漏网之鱼归类：12-09 日志增量 1 条规则补录（自动化轮）
 
 - 数据来源：`log/clashx-meta-log/2026-12-09_08-18-16`（`clashx.log` / `clashx_core_09_08-18-38.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录）。该文件夹 2026-12-09 已按用户指定做过一次**当天快照**处理（快照截止 18:25，副本已归档至 `log/archive/2026-12-09_08-18-16`）；本轮源目录文件已追加至 23:59，`diff -rq` 对比归档快照确认 `clashx.log` / `clashx_core_09_08-18-38.log` / `clashx_mihomo.log` 三个文件均有增长，故按 AGENTS.md「changelog 有记录 ≠ 已处理完」纪律处理增量。同步准备：首次 `git fetch` 报 `LibreSSL SSL_connect: SSL_ERROR_SYSCALL`，同刻 `curl https://github.com` 走 7893 返回 200（节点「日本_自动回退」正常），重试即成功，未切组；`git pull --rebase` 快进 bot 提交 `ae32fb4`（reject.yaml +397 行）后双向 `0  0`，工作区仅 `config.yaml` 未跟踪；skip-list 无 `manual` 项，`issues-domain.md` 0 项，三处一致。
