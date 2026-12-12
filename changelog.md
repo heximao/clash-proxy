@@ -11,7 +11,7 @@
 - 整批跳过：covered 4 主域，全部为微信系 `oc-cn-domain` 命中——`qlogo.cn`（`wx.qlogo.cn` ×78）/ `qpic.cn`（`mmbiz.qpic.cn` ×34、`mmecoa.qpic.cn` ×1）/ `weixinbridge.com`（`cube.weixinbridge.com` ×20）/ `servicewechat.com`（×1），分别见 `wechat.yaml:10` / `:11` / `:12` / `:6`；进程 `WeChat` / `WeChatAppEx Helper`，规则集先于本地 yaml 匹配属预期现象。
 - 待人工确认：无新增（`issues-domain.md` 维持 0 项，skip-list `manual` / `skip` 新增均 0，本轮无新裁决项，AGENTS.md 清单无需同步）。
 - 自检结果：`find_duplicates.py` 扫描 20 文件，文件内重复 0；跨文件重复 1 条 `DOMAIN-SUFFIX,ibkr.com.cn`（`direct.yaml:923` + `ibkr.yaml:7`）——**非本轮引入**，`git log -S` 定位系 `fe60583`「全部 .cn 域名规则并入 direct.yaml」批量迁移误伤（`ibkr.yaml` 2026-12-03 拆出时已含该条），与 12-11 轮记录同源；因运行配置副本 `config.yaml` 已过期（无 `RULE-SET,ibkr` 引用），无法本地确认 `ibkr.yaml` 是否在运行配置中被引用，删除任一侧都可能改变实际匹配，故按 skill 第 9 节「历史重复不在本次处理范围」保留，留待交互式会话核对运行配置后定案；`yaml.safe_load` 校验 `proxy.yaml`（payload 1190）通过；`check_coverage` 复跑确认 `tampermonkey.net` 已 COVERED。
-- Git：main 提交（`proxy.yaml` + `scripts/find-duplicates/DUPLICATES.md` + `scripts/find-duplicates/duplicates.json` + `changelog.md` + `.agents/memory/2026-12-12.md`）→ push → 校验 `0  0`。
+- Git：main 提交 `7a185a1`（4 文件：`proxy.yaml` + `scripts/find-duplicates/duplicates.json` + `changelog.md` + `.agents/memory/2026-12-12.md`；`DUPLICATES.md` 内容未变故未入库）→ push（`f29e91a..7a185a1`）→ 校验 `0  0`。
 
 ## 2026-12-11 漏网之鱼归类：12-10 日志 2 条规则补录（自动化轮）
 
