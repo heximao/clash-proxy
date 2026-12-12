@@ -1,5 +1,18 @@
 # 更新记录
 
+## 2026-12-12 漏网之鱼归类：12-11 日志 1 条规则补录（自动化轮）
+
+- 数据来源：`log/clashx-meta-log/2026-12-11_09-29-08`（`clashx.log` / `clashx_core_11_09-29-23.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；源目录 12-11 前缀仅此一个文件夹，仓库 `log/clashx-meta-log/` 侧此前为空，cp 前确认无同名目标无套娃）。`diff -rq` 确认仓库副本与源目录 4 文件完全一致。同步准备：`git fetch` 发现 bot 提交 `f29e91a`（reject.yaml 自动合并 +379 行），`git pull --rebase` 快进后双向 `0  0`，工作区仅 `config.yaml` 未跟踪（未跟踪不影响）；skip-list 无 `manual` 项，`issues-domain.md` 0 项，三处一致。
+- 提取量：候选 6 个（`match Match` 1 / `oc-cn-domain` 5）；主域归并后 5 个；公网裸 IP 0；skip-list 命中 0；manual 命中 0；伪域名 0、探针 0、私有 IP 0。
+- `check_coverage` 判定（5 主域）：covered 4 / uncovered 1（brand-anchor 1）。
+- 补录明细（1 条规则，1 文件）：
+  - **`proxy.yaml`（+1，payload 1189 → 1190）**：新组「海外站点 / 服务（2026-12-12 漏网之鱼补录）」追加 `DOMAIN-SUFFIX,tampermonkey.net`——`www.tampermonkey.net` ×1（firefox）。依据 **判据 2 同厂商兄弟域 + 文件内既有落盘**：`proxy.yaml:1042` 已有同厂商 `DOMAIN,blacklist.tampermonkey.net`（2026-09-29 补录，位于「网站功能组件」组），`check_coverage` 亦返回 BRAND-ANCHOR 指向该行；Tampermonkey 为浏览器用户脚本管理器官方站，海外需代理归 `proxy.yaml`。原精确主机规则保留（精确优先于 suffix，行为不变）。
+- 未收录及原因：无。无主端点 0、广告/追踪 0、伪域名/探针 0。
+- 整批跳过：covered 4 主域，全部为微信系 `oc-cn-domain` 命中——`qlogo.cn`（`wx.qlogo.cn` ×78）/ `qpic.cn`（`mmbiz.qpic.cn` ×34、`mmecoa.qpic.cn` ×1）/ `weixinbridge.com`（`cube.weixinbridge.com` ×20）/ `servicewechat.com`（×1），分别见 `wechat.yaml:10` / `:11` / `:12` / `:6`；进程 `WeChat` / `WeChatAppEx Helper`，规则集先于本地 yaml 匹配属预期现象。
+- 待人工确认：无新增（`issues-domain.md` 维持 0 项，skip-list `manual` / `skip` 新增均 0，本轮无新裁决项，AGENTS.md 清单无需同步）。
+- 自检结果：`find_duplicates.py` 扫描 20 文件，文件内重复 0；跨文件重复 1 条 `DOMAIN-SUFFIX,ibkr.com.cn`（`direct.yaml:923` + `ibkr.yaml:7`）——**非本轮引入**，`git log -S` 定位系 `fe60583`「全部 .cn 域名规则并入 direct.yaml」批量迁移误伤（`ibkr.yaml` 2026-12-03 拆出时已含该条），与 12-11 轮记录同源；因运行配置副本 `config.yaml` 已过期（无 `RULE-SET,ibkr` 引用），无法本地确认 `ibkr.yaml` 是否在运行配置中被引用，删除任一侧都可能改变实际匹配，故按 skill 第 9 节「历史重复不在本次处理范围」保留，留待交互式会话核对运行配置后定案；`yaml.safe_load` 校验 `proxy.yaml`（payload 1190）通过；`check_coverage` 复跑确认 `tampermonkey.net` 已 COVERED。
+- Git：main 提交（`proxy.yaml` + `scripts/find-duplicates/DUPLICATES.md` + `scripts/find-duplicates/duplicates.json` + `changelog.md` + `.agents/memory/2026-12-12.md`）→ push → 校验 `0  0`。
+
 ## 2026-12-11 漏网之鱼归类：12-10 日志 2 条规则补录（自动化轮）
 
 - 数据来源：`log/clashx-meta-log/2026-12-10_10-23-28`（`clashx.log` / `clashx_core_10_10-23-39.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；源目录 12-10 前缀仅此一个文件夹，仓库 `log/clashx-meta-log/` 侧此前为空）。`diff -rq` 确认仓库副本与源目录 4 文件完全一致。同步准备：`git fetch` 发现 bot 提交 `5e0b271`（reject.yaml 自动合并 +388 行），`git pull --rebase` 快进后双向 `0  0`，工作区仅 `config.yaml` 未跟踪；代理 7893 `nc -z` 通；skip-list 无 `manual` 项，`issues-domain.md` 0 项，三处一致。

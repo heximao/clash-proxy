@@ -6766,6 +6766,9 @@
     "DOMAIN-SUFFIX,agentclientprotocol.com": [
       "proxy.yaml"
     ],
+    "DOMAIN-SUFFIX,tampermonkey.net": [
+      "proxy.yaml"
+    ],
     "DOMAIN-SUFFIX,redd.it": [
       "social.yaml"
     ],

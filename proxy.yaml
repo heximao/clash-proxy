@@ -1533,3 +1533,9 @@ payload:
   - DOMAIN-SUFFIX,t3.codes
   - DOMAIN-SUFFIX,axiom.co
   - DOMAIN-SUFFIX,agentclientprotocol.com
+
+# === 海外站点 / 服务（2026-12-12 漏网之鱼补录）===
+# www.tampermonkey.net ×1（firefox）：Tampermonkey 浏览器用户脚本管理器官方站，需代理；
+# 同厂商兄弟域已在库（proxy.yaml:1042 `DOMAIN,blacklist.tampermonkey.net`，2026-09-29 补录），
+# 依判据 2（同厂商兄弟域 + 文件内既有落盘）补主域 suffix；原精确主机规则保留（精确优先，行为不变）
+  - DOMAIN-SUFFIX,tampermonkey.net
