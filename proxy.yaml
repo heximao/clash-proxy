@@ -1539,3 +1539,9 @@ payload:
 # 同厂商兄弟域已在库（proxy.yaml:1042 `DOMAIN,blacklist.tampermonkey.net`，2026-09-29 补录），
 # 依判据 2（同厂商兄弟域 + 文件内既有落盘）补主域 suffix；原精确主机规则保留（精确优先，行为不变）
   - DOMAIN-SUFFIX,tampermonkey.net
+
+# === 海外站点 / 服务（2026-12-13 漏网之鱼补录）===
+# www.canva.com ×1 + static.canva.com ×1（firefox）：Canva 在线设计 SaaS（澳洲 Canva Pty Ltd 海外服务），
+# RDAP 注册 2001-05-05 / 注册商 Gandi / NS 四段 AWSDNS，无国内实证；
+# 依 2026-10-28 用户裁定「无国内实证的海外公司杂项 → proxy.yaml」（不新建厂商文件）
+  - DOMAIN-SUFFIX,canva.com

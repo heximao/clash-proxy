@@ -1,5 +1,18 @@
 # 更新记录
 
+## 2026-12-13 漏网之鱼归类：12-12 日志 1 条规则补录（自动化轮）
+
+- 数据来源：`log/clashx-meta-log/2026-12-12_08-05-11`（`clashx.log` / `clashx_core_12_08-05-23.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；源目录 12-12 前缀仅此一个文件夹，仓库 `log/clashx-meta-log/` 侧此前为空，cp 前确认无同名目标、无套娃）。`diff -rq` 确认仓库副本与源目录 4 文件完全一致。同步准备：首次 `git fetch` 报 `LibreSSL SSL_connect: SSL_ERROR_SYSCALL`，按 skill 第 15 节诊断——同刻 7893 端口 `nc -z` 通、`rdap.org` / `cloudflare-dns.com` 走同一代理均 000（节点级问题），Clash API 查 `Github` 组当前节点「日本_自动回退」测速 Timeout，改测「香港自动」370ms，临时切换到「香港自动」（`PUT /proxies/Github` 返回 204）后 `git fetch`/`git pull --rebase` 立即恢复，本轮全部 git 操作完成后已切回原节点「日本_自动回退」；`git pull --rebase` 快进 bot 提交 `9665550`（reject.yaml 自动合并 +394 行）后双向 `0  0`，工作区仅 `config.yaml` 未跟踪（未跟踪不影响）；skip-list 无 `manual` 项，`issues-domain.md` 0 项，三处一致。
+- 提取量：候选 13 个（`match Match` 3 / `oc-cn-domain` 10）；主域归并后 8 个；公网裸 IP 0；skip-list 命中 0；manual 命中 0；伪域名 0、探针 0、私有 IP 0。
+- `check_coverage` 判定（8 主域）：covered 7 / uncovered 1（brand-anchor 0）。
+- 补录明细（1 条规则，1 文件）：
+  - **`proxy.yaml`（+1，payload 1190 → 1191）**：新组「海外站点 / 服务（2026-12-13 漏网之鱼补录）」追加 `DOMAIN-SUFFIX,canva.com`——`www.canva.com` ×1 + `static.canva.com` ×1（均 firefox，`match Match`）。依据：Canva 为在线设计 SaaS（澳洲 Canva Pty Ltd 海外服务，库内无 `canva.yaml` 亦无任何业务文件收录），RDAP（`rdap.verisign.com/com/v1`）实证注册 2001-05-05 / 注册商 Gandi（handle 81）/ NS 四段 AWSDNS（`NS-1421.AWSDNS-49.ORG` 等，AWS 托管，无国内 NS 痕迹），无国内实证 → 依 2026-10-28 用户裁定「无国内实证、无海外公司归属的域名统一归 `proxy.yaml`」兜底，不新建厂商文件。
+- 未收录及原因：无。无主端点 0、广告/追踪 0、伪域名/探针 0、公网裸 IP 0。
+- 整批跳过：covered 7 主域，全部为微信系 `oc-cn-domain` 命中——`qlogo.cn`（`wx.qlogo.cn` ×110，`WeChat` ×105 + `WeChatAppEx Helper` ×5）、`qpic.cn`（`mmbiz.qpic.cn` ×25、`mmecoa.qpic.cn` ×12、`wxpay.qpic.cn` ×1）、`weixin.com`（`shortcloud.weixin.com` ×8）、`servicewechat.com`（主域 ×2 + `res.` / `sh.` 各 ×1）、`wechat.com`（`mmhead.hk.wechat.com` ×2）、`weixinbridge.com`（`cube.weixinbridge.com` ×1），分别见 `wechat.yaml:10` / `:11` / `:4` / `:6` / `:5` / `:12`；`githubusercontent.com`（`gist.githubusercontent.com` ×1，无进程）见 `github.yaml:4`。规则集先于本地 yaml 匹配属预期现象。
+- 待人工确认：无新增（`issues-domain.md` 维持 0 项，skip-list `manual` / `skip` 新增均 0，本轮无新裁决项，AGENTS.md 清单无需同步）。
+- 自检结果：`find_duplicates.py` 扫描 20 文件，文件内重复 0；跨文件重复 1 条 `DOMAIN-SUFFIX,ibkr.com.cn`（`direct.yaml` + `ibkr.yaml`）——**非本轮引入**，系 2026-12-03 `.cn` 域名并入 `direct.yaml` 时误伤 `ibkr.yaml` 拆出内容的遗留基线（12-09 / 12-11 / 12-12 轮已连续记录，`git log -- ibkr.yaml direct.yaml` 定位至 `0548720` 之后的迁移提交），按 skill 第 9 节保留待交互式会话核对运行配置后定案；`yaml.safe_load` 校验 `proxy.yaml`（payload 1191）通过；`check_coverage` 复跑确认 `canva.com` 已 COVERED（`proxy.yaml:1547`）。
+- Git：main 提交（`proxy.yaml` + `scripts/find-duplicates/duplicates.json` + `changelog.md` + `.agents/memory/2026-12-13.md`；`DUPLICATES.md` 内容未变故未入库）→ push → 校验 `0  0`。
+
 ## 2026-12-12 漏网之鱼归类：12-11 日志 1 条规则补录（自动化轮）
 
 - 数据来源：`log/clashx-meta-log/2026-12-11_09-29-08`（`clashx.log` / `clashx_core_11_09-29-23.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；源目录 12-11 前缀仅此一个文件夹，仓库 `log/clashx-meta-log/` 侧此前为空，cp 前确认无同名目标无套娃）。`diff -rq` 确认仓库副本与源目录 4 文件完全一致。同步准备：`git fetch` 发现 bot 提交 `f29e91a`（reject.yaml 自动合并 +379 行），`git pull --rebase` 快进后双向 `0  0`，工作区仅 `config.yaml` 未跟踪（未跟踪不影响）；skip-list 无 `manual` 项，`issues-domain.md` 0 项，三处一致。

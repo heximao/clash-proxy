@@ -6769,6 +6769,9 @@
     "DOMAIN-SUFFIX,tampermonkey.net": [
       "proxy.yaml"
     ],
+    "DOMAIN-SUFFIX,canva.com": [
+      "proxy.yaml"
+    ],
     "DOMAIN-SUFFIX,redd.it": [
       "social.yaml"
     ],
