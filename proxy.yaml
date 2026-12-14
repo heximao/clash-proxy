@@ -1545,3 +1545,10 @@ payload:
 # RDAP 注册 2001-05-05 / 注册商 Gandi / NS 四段 AWSDNS，无国内实证；
 # 依 2026-10-28 用户裁定「无国内实证的海外公司杂项 → proxy.yaml」（不新建厂商文件）
   - DOMAIN-SUFFIX,canva.com
+
+# === 海外站点 / 服务（2026-12-14 漏网之鱼补录）===
+# logos.composio.dev ×12（Hermes Helper，match Match）：Composio —— AI Agent 工具集成平台（海外 SaaS，
+# 官网首页 200 title「Composio」）；DoH 显示 logos 子域 CNAME 指向 vercel-dns-013.com，RDAP 注册商
+# GoDaddy + NS serenity/simon.ns.cloudflare.com，无国内实证；依 2026-10-28 用户裁定
+# 「无国内实证的海外公司杂项 → proxy.yaml」（不新建厂商文件）
+  - DOMAIN-SUFFIX,composio.dev

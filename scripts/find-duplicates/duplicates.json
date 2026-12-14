@@ -1263,6 +1263,9 @@
     "DOMAIN-SUFFIX,dfcfw.com": [
       "direct.yaml"
     ],
+    "DOMAIN-SUFFIX,dftzj.com": [
+      "direct.yaml"
+    ],
     "DOMAIN-SUFFIX,95516.com": [
       "direct.yaml"
     ],
@@ -6770,6 +6773,9 @@
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,canva.com": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,composio.dev": [
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,redd.it": [

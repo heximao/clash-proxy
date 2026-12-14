@@ -1,5 +1,19 @@
 # 更新记录
 
+## 2026-12-14 漏网之鱼归类：12-13 日志 2 条规则补录（自动化轮）
+
+- 数据来源：`log/clashx-meta-log/2026-12-13_08-33-03`（`clashx.log` / `clashx_core_13_08-33-16.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；源目录 12-13 前缀仅此一个文件夹，仓库 `log/clashx-meta-log/` 侧此前为空，cp 前确认无同名目标、无套娃）。`diff -rq` 确认仓库副本与源目录 4 文件完全一致。同步准备：`git fetch` 发现 bot 提交 `5deaeed`（reject.yaml 自动合并 +310 行），`git pull --rebase` 快进后双向 `0  0`，工作区仅 `config.yaml` 未跟踪（未跟踪不影响）；skip-list 无 `manual` 项，`issues-domain.md` 0 项，三处一致。
+- 提取量：候选 9 个（`match Match` 1 / `oc-cn-domain` 8）；主域归并后 6 个；公网裸 IP 0；skip-list 命中 0；manual 命中 0；伪域名 0、探针 0、私有 IP 0。
+- `check_coverage` 判定（6 主域）：covered 4 / uncovered 2（brand-anchor 0）。
+- 补录明细（2 条规则，2 文件）：
+  - **`direct.yaml`（+1，payload 595 → 596）**：既有组「东方财富 / 东方财富证券（2026-10-23 漏网之鱼补录）」追加 `DOMAIN-SUFFIX,dftzj.com`——`a1.dftzj.com` ×2 + `a2.dftzj.com` ×2 + `emcharts.dftzj.com` ×10（均 firefox，`oc-cn-domain`）。依据 **判据 5 品牌字面+厂商语义实证**：RDAP（`rdap.verisign.com/com/v1`）注册商 Alibaba Cloud Computing (Beijing) Co., Ltd.（handle 420）+ NS `VIP3/VIP4.ALIDNS.COM`（国内解析）；首页 `https://dftzj.com` 200，页面文案实证「东方财富网 / 天天基金网 / 运维平台」；DoH 显示 `emcharts` 子域 CNAME → `eo.dnse1.com`（腾讯 EdgeOne）+ `queniukt.com`（七牛）——国内 CDN、国内服务归 `direct.yaml`，并入文件内既有东方财富分组而非新建。
+  - **`proxy.yaml`（+1，payload 1191 → 1192）**：新组「海外站点 / 服务（2026-12-14 漏网之鱼补录）」追加 `DOMAIN-SUFFIX,composio.dev`——`logos.composio.dev` ×12（`Hermes Helper`，`match Match`）。依据：Composio 为海外 AI Agent 工具集成平台（官网 200 title「Composio」）；RDAP（`pubapi.registry.google`）注册商 GoDaddy.com, LLC + NS `serenity/simon.ns.cloudflare.com`；DoH 显示 `logos` 子域 CNAME → `vercel-dns-013.com`（Vercel 托管）；无国内实证 → 依 2026-10-28 用户裁定「无国内实证的海外公司杂项统一归 `proxy.yaml`」，不新建厂商文件。
+- 未收录及原因：无。无主端点 0、广告/追踪 0、伪域名/探针 0、公网裸 IP 0。
+- 整批跳过：covered 4 主域，全部为微信系 `oc-cn-domain` 命中——`qlogo.cn`（`wx.qlogo.cn` ×88）、`qpic.cn`（`mmbiz.qpic.cn` ×16、`wework.qpic.cn` ×4）、`servicewechat.com`（主域 ×2）、`weixin.com`（`shortcloud.weixin.com` ×2），分别见 `wechat.yaml:10` / `:11` / `:6` / `:4`；进程 `WeChat` / `WeChatAppEx Helper`，规则集先于本地 yaml 匹配属预期现象。
+- 待人工确认：无新增（`issues-domain.md` 维持 0 项，skip-list `manual` / `skip` 新增均 0，本轮无新裁决项，AGENTS.md 清单无需同步）。
+- 自检结果：`find_duplicates.py` 扫描 20 文件，文件内重复 0；跨文件重复 1 条 `DOMAIN-SUFFIX,ibkr.com.cn`（`direct.yaml:923` + `ibkr.yaml:7`）——**非本轮引入**，系 2026-12-03 `.cn` 域名并入 `direct.yaml` 的迁移遗留基线（12-09 起连续记录），按 skill 第 9 节保留待交互式会话定案；`yaml.safe_load` 校验 `direct.yaml`（payload 596）/ `proxy.yaml`（payload 1192）通过；`check_coverage` 复跑确认 `dftzj.com` / `composio.dev` 均已 COVERED（covered 2 / uncovered 0）。
+- Git：main 提交（`direct.yaml` + `proxy.yaml` + `scripts/find-duplicates/duplicates.json` + `changelog.md` + `.agents/memory/2026-12-14.md`；`DUPLICATES.md` 内容未变故未入库）→ push → 校验 `0  0`。
+
 ## 2026-12-13 漏网之鱼归类：12-12 日志 1 条规则补录（自动化轮）
 
 - 数据来源：`log/clashx-meta-log/2026-12-12_08-05-11`（`clashx.log` / `clashx_core_12_08-05-23.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；源目录 12-12 前缀仅此一个文件夹，仓库 `log/clashx-meta-log/` 侧此前为空，cp 前确认无同名目标、无套娃）。`diff -rq` 确认仓库副本与源目录 4 文件完全一致。同步准备：首次 `git fetch` 报 `LibreSSL SSL_connect: SSL_ERROR_SYSCALL`，按 skill 第 15 节诊断——同刻 7893 端口 `nc -z` 通、`rdap.org` / `cloudflare-dns.com` 走同一代理均 000（节点级问题），Clash API 查 `Github` 组当前节点「日本_自动回退」测速 Timeout，改测「香港自动」370ms，临时切换到「香港自动」（`PUT /proxies/Github` 返回 204）后 `git fetch`/`git pull --rebase` 立即恢复，本轮全部 git 操作完成后已切回原节点「日本_自动回退」；`git pull --rebase` 快进 bot 提交 `9665550`（reject.yaml 自动合并 +394 行）后双向 `0  0`，工作区仅 `config.yaml` 未跟踪（未跟踪不影响）；skip-list 无 `manual` 项，`issues-domain.md` 0 项，三处一致。

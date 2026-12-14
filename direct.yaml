@@ -401,9 +401,13 @@ payload:
   - DOMAIN,rdap.nic.co
 
 # === 东方财富 / 东方财富证券（2026-10-23 漏网之鱼补录）===
+# 2026-12-14 补录 dftzj.com：a1/a2/emcharts.dftzj.com ×14（firefox，oc-cn-domain）；
+# RDAP 注册商 Alibaba Cloud (Beijing) + NS vip3/vip4.alidns.com，首页 200 实证
+# 站点内容为「东方财富网 / 天天基金网 运维平台」，判据 5 品牌实证归本厂商分组
   - DOMAIN-SUFFIX,eastmoney.com
   - DOMAIN-SUFFIX,eastmoneysec.com
   - DOMAIN-SUFFIX,dfcfw.com
+  - DOMAIN-SUFFIX,dftzj.com
 
 # === 银联 UnionPay（2026-10-23 漏网之鱼补录）===
   - DOMAIN-SUFFIX,95516.com
