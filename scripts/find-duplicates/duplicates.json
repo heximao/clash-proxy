@@ -1464,6 +1464,9 @@
     "DOMAIN-SUFFIX,bendibao.com": [
       "direct.yaml"
     ],
+    "DOMAIN-SUFFIX,wellcee.com": [
+      "direct.yaml"
+    ],
     "DOMAIN-SUFFIX,book118.com": [
       "direct.yaml"
     ],
@@ -1528,6 +1531,9 @@
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,migu.cn": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,cmecloud.cn": [
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,189.cn": [
@@ -2116,6 +2122,9 @@
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,tlivedns.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,my-imcloud.com": [
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,codebuddy.cn": [

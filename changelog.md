@@ -1,5 +1,21 @@
 # 更新记录
 
+## 2026-12-15 漏网之鱼归类：12-14 日志 3 条规则补录（自动化轮）
+
+- 数据来源：`log/clashx-meta-log/2026-12-14_07-37-10`（`clashx.log` / `clashx_core_14_16-00-43.log` / `clashx_core_14_16-03-39.log` / `clashx_core_14_16-06-54.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；源目录 12-14 前缀仅此一个文件夹，仓库 `log/clashx-meta-log/` 侧此前为空，cp 前确认无同名目标、无套娃）。`diff -rq` 确认仓库副本与源目录 6 文件完全一致。同步准备：首次 `git fetch` 报 `LibreSSL SSL_connect: SSL_ERROR_SYSCALL`，按 skill 第 15 节诊断——7893 端口 `nc -z` 通、`cdn.jsdelivr.net` 走同一代理 200，Clash API 查 `Github` 组当前节点「日本_自动回退」测速 775ms（香港自动 375ms / 美国自动 539ms / PROXY 554ms），重试 `git pull` 仍报同错，遂临时切换到「香港自动」（`PUT /proxies/Github` 返回 204），`git pull --rebase` 立即成功，快进 bot 提交 `a2beaf9`（reject.yaml 自动合并 +365 行）后双向 `0  0`；本轮全部 git 操作完成后已切回原节点「日本_自动回退」；工作区仅 `config.yaml` 未跟踪（未跟踪不影响）；skip-list 无 `manual` 项，`issues-domain.md` 0 项，三处一致。
+- 提取量：候选 15 个（`match Match` 0 / `oc-cn-domain` 15）；主域归并后 8 个；公网裸 IP 0；skip-list 命中 0；manual 命中 0；伪域名 0、探针 0、私有 IP 0。
+- `check_coverage` 判定（8 主域）：covered 5 / uncovered 3（brand-anchor 0）。
+- 补录明细（3 条规则，1 文件）：
+  - **`direct.yaml`（+3，payload 596 → 599）**：
+    - 「国内房产 / 家居 / 生活服务（2026-12-05 漏网之鱼补录）」组追加 `DOMAIN-SUFFIX,wellcee.com`——`hp.wellcee.com` ×6 + `www.wellcee.com` ×4 + `qnimg1.wellcee.com` ×4 + `hv.wellcee.com` ×2 + `upp.wellcee.com` ×2（均 `WeChatAppEx Helper`，`oc-cn-domain`）。依据：RDAP（`rdap.org`）注册商 Alibaba Cloud Computing (Beijing)（handle 420）+ NS `DNS9/DNS10.HICHINA.COM`；DoH 显示 CNAME → `alb-sek500z679ucqyo5rv.cn-beijing.aliyuncsslb.com`（阿里云北京 ALB）；HTTP 200 title「Wellcee | Find Your Place Anywhere in the World」（唯家租房，国内平台）→ 国内服务归 `direct.yaml`。
+    - 「中国移动」组追加 `DOMAIN-SUFFIX,cmecloud.cn`——`cmcloud-cn-east-00001.eos.central-suzhou.cmecloud.cn` ×4（`IMTransferAgent`，`oc-cn-domain`）。依据：`.cn` 域名按用户 2026-10-22 裁定全部归 `direct.yaml`；DoH NS `vip5/vip6.cmedns.com`（中移云解析）；子域 `eos.central-suzhou` 为移动云（China Mobile Ecloud）对象存储端点 → 按 AGENTS.md「中国移动系 → direct.yaml 中国移动组」并入该组。
+    - 「腾讯云（2026-10-02 漏网之鱼补录）」组追加 `DOMAIN-SUFFIX,my-imcloud.com`——`1600027668w4c.my-imcloud.com` ×4（`WeChatAppEx Helper`，`oc-cn-domain`）。依据：RDAP（`rdap.org`）注册商 DNSPod, Inc.（handle 1697）+ NS `NS3/NS4.DNSV5.COM`（腾讯云 DNSPod）；子域格式 `${SDKAppID}w4c.my-imcloud.com` 与腾讯云即时通信 IM 官方文档「微信小程序域名配置」的 IM 独立域名完全一致 → 腾讯云 IM 服务，归 `direct.yaml` 腾讯云组。
+- 未收录及原因：无。无主端点 0、广告/追踪 0、伪域名/探针 0、公网裸 IP 0。
+- 整批跳过：covered 5 主域，全部为微信系 `oc-cn-domain` 命中——`qlogo.cn`（`wx.qlogo.cn` ×67）、`qpic.cn`（`mmecoa.qpic.cn` ×34、`mmbiz.qpic.cn` ×27、`mapstyle.qpic.cn` ×2）、`servicewechat.com`（主域 ×4 + `sh.` ×2）、`weixinbridge.com`（`cube.` ×5）、`weixin.com`（`shortcloud.` ×2），分别见 `wechat.yaml:10` / `:11` / `:6` / `:12` / `:4`；进程 `WeChat` / `WeChatAppEx Helper`，规则集先于本地 yaml 匹配属预期现象。
+- 待人工确认：无新增（`issues-domain.md` 维持 0 项，skip-list `manual` / `skip` 新增均 0，本轮无新裁决项，AGENTS.md 清单无需同步）。
+- 自检结果：`find_duplicates.py` 扫描 20 文件，文件内重复 0；跨文件重复 1 条 `DOMAIN-SUFFIX,ibkr.com.cn`（`direct.yaml` + `ibkr.yaml`）——**非本轮引入**，系 2026-12-03 `.cn` 域名并入 `direct.yaml` 的迁移遗留基线（12-09 起连续记录），按 skill 第 9 节保留待交互式会话定案；`yaml.safe_load` 校验 `direct.yaml`（payload 599）通过；`check_coverage` 复跑确认 `wellcee.com` / `cmecloud.cn` / `my-imcloud.com` 均已 COVERED（covered 3 / uncovered 0）。
+- Git：main 提交（`direct.yaml` + `scripts/find-duplicates/duplicates.json` + `changelog.md` + `.agents/memory/2026-12-15.md`；`DUPLICATES.md` 内容未变故未入库）→ push → 校验 `0  0`。
+
 ## 2026-12-14 漏网之鱼归类：12-13 日志 2 条规则补录（自动化轮）
 
 - 数据来源：`log/clashx-meta-log/2026-12-13_08-33-03`（`clashx.log` / `clashx_core_13_08-33-16.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；源目录 12-13 前缀仅此一个文件夹，仓库 `log/clashx-meta-log/` 侧此前为空，cp 前确认无同名目标、无套娃）。`diff -rq` 确认仓库副本与源目录 4 文件完全一致。同步准备：`git fetch` 发现 bot 提交 `5deaeed`（reject.yaml 自动合并 +310 行），`git pull --rebase` 快进后双向 `0  0`，工作区仅 `config.yaml` 未跟踪（未跟踪不影响）；skip-list 无 `manual` 项，`issues-domain.md` 0 项，三处一致。

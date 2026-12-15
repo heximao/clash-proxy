@@ -544,6 +544,10 @@ payload:
   - DOMAIN-SUFFIX,yiche.com
   - DOMAIN-SUFFIX,58.com
   - DOMAIN-SUFFIX,bendibao.com
+# 2026-12-15 漏网之鱼补录：wellcee.com 唯家租房（hp/hv/qnimg1/upp/www 共 18 次，WeChatAppEx Helper，oc-cn-domain；
+# RDAP 注册商 Alibaba Cloud (Beijing) + NS dns9/dns10.hichina.com，DoH CNAME 至 cn-beijing.aliyuncsslb.com，
+# 首页 200 title「Wellcee | Find Your Place Anywhere in the World」，国内平台归直连）
+  - DOMAIN-SUFFIX,wellcee.com
 
 # === 国内文档分享 / 学术 / 行业社区（2026-12-05 漏网之鱼补录）===
 # 首页 title 实证：book118.com E 书联盟（max.book118.com）、doc88.com 道客巴巴、co188.com 土木在线（bbs.co188.com）、
@@ -584,6 +588,9 @@ payload:
   - DOMAIN-SUFFIX,cmicrwx.cn
   - DOMAIN-SUFFIX,5gnewcall.cn
   - DOMAIN-SUFFIX,migu.cn
+# 2026-12-15 漏网之鱼补录：cmecloud.cn 移动云（cmcloud-cn-east-00001.eos.central-suzhou.cmecloud.cn ×4，
+# IMTransferAgent，oc-cn-domain；NS vip5/vip6.cmedns.com 中移云解析，.cn 按裁定归直连）
+  - DOMAIN-SUFFIX,cmecloud.cn
 
 # === 中国电信 ===
   - DOMAIN-SUFFIX,189.cn
@@ -882,6 +889,10 @@ payload:
 # tlivedns.com（sdkconfig.tlivedns.com，DoH NS ns3/ns4.dnsv5.com 即腾讯 DNSPod 企业版）——同 tlive* 族腾讯云直播
   - DOMAIN-SUFFIX,tlivesource.com
   - DOMAIN-SUFFIX,tlivedns.com
+# 2026-12-15 漏网之鱼补录：my-imcloud.com 腾讯云即时通信 IM 独立域名（1600027668w4c.my-imcloud.com ×4，
+# WeChatAppEx Helper，oc-cn-domain；RDAP 注册商 DNSPod + NS ns3/ns4.dnsv5.com，子域格式与腾讯云 IM
+# 官方文档「${SDKAppID}w4c.my-imcloud.com」一致）
+  - DOMAIN-SUFFIX,my-imcloud.com
 # === 腾讯主域 / CodeBuddy（2026-10-04 漏网之鱼补录）===
   - DOMAIN-SUFFIX,codebuddy.cn
   - DOMAIN-SUFFIX,ardot.tencent.com
