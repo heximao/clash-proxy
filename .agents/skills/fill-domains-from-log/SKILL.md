@@ -412,6 +412,6 @@ push 并确认 `0 0` 后做四件收尾（changelog 条目本体已在第 10 步
   curl -s -X PUT -H 'Content-Type: application/json' \
     -d '{"name":"日本_自动回退"}' http://127.0.0.1:9090/proxies/Github
   ```
-  切组后 `git fetch` 立即恢复。**这是改用户运行态，本轮所有 git 操作完成后必须切回原节点**，并在汇报中说明「X 节点连不上 GitHub，本轮临时切 Y，已切回」。
+  切组后 `git fetch` 立即恢复。**这是改用户运行态，本轮所有 git 操作完成后必须切回原节点**，并在汇报中说明「X 节点连不上 GitHub，本轮临时切 Y，已切回」。**判定纪律：`curl -x 127.0.0.1:7893 https://github.com` 返回 200 不足以证明 git 可用**（2026-12-16 实测 curl 200 而 git fetch/push 仍报 SSL_ERROR_SYSCALL）——git 走 `/info/refs?service=git-upload-pack` 这条长连接路径，诊断时必须直接测该 URL（`curl -s -o /dev/null -w "%{http_code}" -x http://127.0.0.1:7893 "https://github.com/<owner>/<repo>.git/info/refs?service=git-upload-pack"`，000 = 该节点对 git 不可用），且 `delay` 测速正常也可能实际超时，报错时直接切组（`PROXY` / `香港自动` 通常可用）验证比反复重试更快。
 - **并发会话冲突（2026-10-21 实测）**：同一工作区可能有用户交互会话在 automation 轮运行途中直接提交（本轮交互轮 `e2a6302` 补录 sora.com 与本轮独立裁决撞车）。症状：find_duplicates 报出某文件 intra-file 重复，而自己确认只编辑过一处。排查法：`git diff HEAD -- <file>` + `git show HEAD:<file>` 三方状态定位——若 HEAD 版本已含该域（他人已提交），撤销本轮自己的追加、保留他人版本，并在 changelog 注明并发去重；DUPLICATES.md 重跑结果可能与他人提交的基线版本雷同，属正常。提交前 fetch + 双向 `0 0` 的窗口检查把碰撞概率降到最低，但查重→编辑窗口内仍可能被插队，发现症状先查 git 三方状态再动手。
 
