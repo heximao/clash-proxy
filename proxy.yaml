@@ -530,6 +530,7 @@ payload:
   - DOMAIN-SUFFIX,api.urbandictionary.com
   - DOMAIN-SUFFIX,archive.is
   - DOMAIN-SUFFIX,archive.org
+  - DOMAIN-SUFFIX,benzinga.com
   - DOMAIN-SUFFIX,blog.com
   - DOMAIN-SUFFIX,blogcdn.com
   - DOMAIN-SUFFIX,blogger.com
@@ -1552,3 +1553,12 @@ payload:
 # GoDaddy + NS serenity/simon.ns.cloudflare.com，无国内实证；依 2026-10-28 用户裁定
 # 「无国内实证的海外公司杂项 → proxy.yaml」（不新建厂商文件）
   - DOMAIN-SUFFIX,composio.dev
+
+# === 海外站点 / 服务（2026-12-15 漏网之鱼补录）===
+# www.gurufocus.com ×4（Google Chrome for Testing Helper (Aperitif)，21:13，match Match）：GuruFocus ——
+#   美股价值投资数据 / 分析平台（海外 SaaS）；RDAP 注册商 Tucows + NS fay/pete.ns.cloudflare.com，
+#   注册 2004-12-11，直连 403、首页走代理为 CF 挑战页，无国内实证；同类先例 stockanalysis.com /
+#   tipranks.com（proxy.yaml 已落盘的海外投资数据站）；依 2026-10-28 用户裁定
+#   「无国内实证的海外公司杂项 → proxy.yaml」（不新建厂商文件）
+# 同批 www.benzinga.com（美国财经新闻媒体）已按同类分组追加至上方「媒体 / 新闻 / 出版」组
+  - DOMAIN-SUFFIX,gurufocus.com

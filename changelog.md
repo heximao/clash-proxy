@@ -1,5 +1,20 @@
 # 更新记录
 
+## 2026-12-16 漏网之鱼归类：12-15 日志 2 条规则补录（自动化轮）
+
+- 数据来源：`log/clashx-meta-log/2026-12-15_08-04-36`（`clashx.log` / `clashx_core_15_08-04-49.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；源目录 12-15 前缀仅此一个文件夹，仓库 `log/clashx-meta-log/` 侧此前为空，cp 前确认无同名目标、无套娃）。`diff -rq` 确认仓库副本与源目录 4 文件完全一致。同步准备：`git fetch` 发现 bot 提交 `b314f38`（reject.yaml 自动合并 +5100 行），`git pull --rebase` 快进后双向 `0  0`，工作区仅 `config.yaml` 未跟踪（未跟踪不影响）；skip-list 无 `manual` 项，`issues-domain.md` 0 项，三处一致。本轮代理与 Git 均正常，无需切 Clash 节点。
+- 提取量：候选 7 个（`match Match` 2 / `oc-cn-domain` 5）；主域归并后 6 个；公网裸 IP 0；skip-list 命中 0；manual 命中 0；伪域名 0、探针 0、私有 IP 0。
+- `check_coverage` 判定（6 主域）：covered 4 / uncovered 2（brand-anchor 0）。
+- 补录明细（2 条规则，1 文件）：
+  - **`proxy.yaml`（+2，payload 1192 → 1194）**：
+    - 既有组「媒体 / 新闻 / 出版（原「Top blocked sites」组，2026-10-28 拆分）」按字母序追加 `DOMAIN-SUFFIX,benzinga.com`——`www.benzinga.com` ×4（`Google Chrome for Testing Helper (Aperitif)`，`match Match`，21:10）。依据：Benzinga 为美国财经新闻 / 行情媒体，**同组既有财经媒体先例** `bloomberg.com` / `marketwatch.com` / `reuters.com` / `wsj.com`；RDAP（`rdap.org`）注册商 NameCheap, Inc. + NS 四段 `AWSDNS`（注册 2009-05-18），无国内实证；直连 403、走代理为 Cloudflare 挑战页 → 需代理，归 `proxy.yaml` 同类分组。
+    - 新组「海外站点 / 服务（2026-12-15 漏网之鱼补录）」追加 `DOMAIN-SUFFIX,gurufocus.com`——`www.gurufocus.com` ×4（同进程，`match Match`，21:13）。依据：GuruFocus 为美股价值投资数据 / 分析平台（海外 SaaS），**同类先例** `stockanalysis.com` / `tipranks.com`（`proxy.yaml` 已落盘的海外投资数据站）；RDAP 注册商 Tucows Domains Inc. + NS `FAY` / `PETE.NS.CLOUDFLARE.COM`（注册 2004-12-11），无国内实证；直连 403、首页走代理为 CF 挑战页 → 依 2026-10-28 用户裁定「无国内实证的海外公司杂项 → `proxy.yaml`」，不新建厂商文件。
+- 未收录及原因：无。无主端点 0、广告/追踪 0、伪域名/探针 0、公网裸 IP 0。
+- 整批跳过：covered 4 主域——`qlogo.cn`（`wx.qlogo.cn` ×46，`WeChat` ×45 + `WeChatAppEx Helper` ×1，见 `wechat.yaml:10`）、`qpic.cn`（`mmbiz.qpic.cn` ×4、`mmecoa.qpic.cn` ×2，见 `wechat.yaml:11`）、`servicewechat.com`（主域 ×1，`WeChatAppEx Helper`，见 `wechat.yaml:6`）、`cmecloud.cn`（×1，进程 `curl`，见 `direct.yaml:593`，系上一轮 12-14 补录中国移动组）。前三者为微信系 `oc-cn-domain` 命中，规则集先于本地 yaml 匹配属预期现象；`cmecloud.cn` 为本机自查脚本回放，规则已到位。
+- 待人工确认：无新增（`issues-domain.md` 维持 0 项，skip-list `manual` / `skip` 新增均 0，本轮无新裁决项，AGENTS.md 清单无需同步）。
+- 自检结果：`find_duplicates.py` 扫描 20 文件，文件内重复 0；跨文件重复 1 条 `DOMAIN-SUFFIX,ibkr.com.cn`（`direct.yaml` + `ibkr.yaml`）——**非本轮引入**，系 2026-12-03 `.cn` 域名并入 `direct.yaml` 的迁移遗留基线（12-09 起连续记录），按 skill 第 9 节保留待交互式会话定案；`yaml.safe_load` 校验 `proxy.yaml`（payload 1194）通过；`check_coverage` 复跑确认 `benzinga.com`（`proxy.yaml:533`）/ `gurufocus.com`（`proxy.yaml:1564`）均已 COVERED（covered 2 / uncovered 0）。
+- Git：main 提交（`proxy.yaml` + `scripts/find-duplicates/duplicates.json` + `changelog.md` + `.agents/memory/2026-12-16.md`；`DUPLICATES.md` 内容未变故未入库）→ push → 校验 `0  0`。
+
 ## 2026-12-15 漏网之鱼归类：12-14 日志 3 条规则补录（自动化轮）
 
 - 数据来源：`log/clashx-meta-log/2026-12-14_07-37-10`（`clashx.log` / `clashx_core_14_16-00-43.log` / `clashx_core_14_16-03-39.log` / `clashx_core_14_16-06-54.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；源目录 12-14 前缀仅此一个文件夹，仓库 `log/clashx-meta-log/` 侧此前为空，cp 前确认无同名目标、无套娃）。`diff -rq` 确认仓库副本与源目录 6 文件完全一致。同步准备：首次 `git fetch` 报 `LibreSSL SSL_connect: SSL_ERROR_SYSCALL`，按 skill 第 15 节诊断——7893 端口 `nc -z` 通、`cdn.jsdelivr.net` 走同一代理 200，Clash API 查 `Github` 组当前节点「日本_自动回退」测速 775ms（香港自动 375ms / 美国自动 539ms / PROXY 554ms），重试 `git pull` 仍报同错，遂临时切换到「香港自动」（`PUT /proxies/Github` 返回 204），`git pull --rebase` 立即成功，快进 bot 提交 `a2beaf9`（reject.yaml 自动合并 +365 行）后双向 `0  0`；本轮全部 git 操作完成后已切回原节点「日本_自动回退」；工作区仅 `config.yaml` 未跟踪（未跟踪不影响）；skip-list 无 `manual` 项，`issues-domain.md` 0 项，三处一致。
