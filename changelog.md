@@ -2,7 +2,7 @@
 
 ## 2026-12-16 漏网之鱼归类：12-15 日志 2 条规则补录（自动化轮）
 
-- 数据来源：`log/clashx-meta-log/2026-12-15_08-04-36`（`clashx.log` / `clashx_core_15_08-04-49.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；源目录 12-15 前缀仅此一个文件夹，仓库 `log/clashx-meta-log/` 侧此前为空，cp 前确认无同名目标、无套娃）。`diff -rq` 确认仓库副本与源目录 4 文件完全一致。同步准备：`git fetch` 发现 bot 提交 `b314f38`（reject.yaml 自动合并 +5100 行），`git pull --rebase` 快进后双向 `0  0`，工作区仅 `config.yaml` 未跟踪（未跟踪不影响）；skip-list 无 `manual` 项，`issues-domain.md` 0 项，三处一致。本轮代理与 Git 均正常，无需切 Clash 节点。
+- 数据来源：`log/clashx-meta-log/2026-12-15_08-04-36`（`clashx.log` / `clashx_core_15_08-04-49.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；源目录 12-15 前缀仅此一个文件夹，仓库 `log/clashx-meta-log/` 侧此前为空，cp 前确认无同名目标、无套娃）。`diff -rq` 确认仓库副本与源目录 4 文件完全一致。同步准备：`git fetch` 发现 bot 提交 `b314f38`（reject.yaml 自动合并 +5100 行），`git pull --rebase` 快进后双向 `0  0`，工作区仅 `config.yaml` 未跟踪（未跟踪不影响）；skip-list 无 `manual` 项，`issues-domain.md` 0 项，三处一致。本轮同步准备阶段 fetch / pull 正常，push 阶段触发 Clash 节点切换（见下条修正补记）。
 - 提取量：候选 7 个（`match Match` 2 / `oc-cn-domain` 5）；主域归并后 6 个；公网裸 IP 0；skip-list 命中 0；manual 命中 0；伪域名 0、探针 0、私有 IP 0。
 - `check_coverage` 判定（6 主域）：covered 4 / uncovered 2（brand-anchor 0）。
 - 补录明细（2 条规则，1 文件）：
@@ -14,6 +14,7 @@
 - 待人工确认：无新增（`issues-domain.md` 维持 0 项，skip-list `manual` / `skip` 新增均 0，本轮无新裁决项，AGENTS.md 清单无需同步）。
 - 自检结果：`find_duplicates.py` 扫描 20 文件，文件内重复 0；跨文件重复 1 条 `DOMAIN-SUFFIX,ibkr.com.cn`（`direct.yaml` + `ibkr.yaml`）——**非本轮引入**，系 2026-12-03 `.cn` 域名并入 `direct.yaml` 的迁移遗留基线（12-09 起连续记录），按 skill 第 9 节保留待交互式会话定案；`yaml.safe_load` 校验 `proxy.yaml`（payload 1194）通过；`check_coverage` 复跑确认 `benzinga.com`（`proxy.yaml:533`）/ `gurufocus.com`（`proxy.yaml:1564`）均已 COVERED（covered 2 / uncovered 0）。
 - Git：main 提交（`proxy.yaml` + `scripts/find-duplicates/duplicates.json` + `changelog.md` + `.agents/memory/2026-12-16.md`；`DUPLICATES.md` 内容未变故未入库）→ push → 校验 `0  0`。
+- 修正补记（2026-12-16 同轮）：首推前 `git fetch` 报 `LibreSSL SSL_connect: SSL_ERROR_SYSCALL`，按 skill 第 15 节诊断——7893 端口通、`rdap.org`（302）/`cdn.jsdelivr.net`（200）走同一代理正常，`curl -x 127.0.0.1:7893 https://github.com/heximao/clash-proxy.git/info/refs?service=git-upload-pack` 返回 000，Clash API 显示 `Github` 组当前节点「日本_自动回退」对 github.com 测速 `Timeout`（「香港自动」1372ms / `PROXY` 528ms）→ 节点级问题；`PUT /proxies/Github` 临时切到 `PROXY`（204）后 fetch/push 立即恢复，本轮全部 git 操作完成后已切回原节点「日本_自动回退」。首次提交 `5371001` 已推送后才发现该条原写「无需切 Clash 节点」与实际不符，故同轮新建修正提交更新本条与本轮 memory 日志（不改写已推送的 `5371001`，无 force push）。
 
 ## 2026-12-15 漏网之鱼归类：12-14 日志 3 条规则补录（自动化轮）
 
