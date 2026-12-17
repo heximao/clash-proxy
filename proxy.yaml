@@ -1562,3 +1562,13 @@ payload:
 #   「无国内实证的海外公司杂项 → proxy.yaml」（不新建厂商文件）
 # 同批 www.benzinga.com（美国财经新闻媒体）已按同类分组追加至上方「媒体 / 新闻 / 出版」组
   - DOMAIN-SUFFIX,gurufocus.com
+
+# === 海外站点 / 服务（2026-12-16 漏网之鱼补录）===
+# alphapilot.tech ×2 + p.alphapilot.tech ×12（firefox，19:40-22:32，match Match）：AlphaPilot ——
+#   海外 AI 交易策略构建 / 回测 SaaS（首页 200 title「AlphaPilot | AI Trading Strategy Builder &
+#   Backtesting」，覆盖美股与加密）；RDAP（rdap.radix.host，.tech 注册局）注册商 GoDaddy.com, LLC
+#   （handle 146）+ NS rayden/sloan.ns.cloudflare.com，注册 2024-06-28；DoH 显示 p. 子域 CNAME →
+#   cf-prod-us-proxy.proxyhog.com（Cloudflare 代理，无国内 CNAME/NS 痕迹），无国内实证；同类先例
+#   stockanalysis.com / tipranks.com / gurufocus.com（proxy.yaml 已落盘的海外投资数据/分析站）；
+#   依 2026-10-28 用户裁定「无国内实证的海外公司杂项 → proxy.yaml」（不新建厂商文件）
+  - DOMAIN-SUFFIX,alphapilot.tech

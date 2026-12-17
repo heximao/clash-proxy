@@ -6793,6 +6793,9 @@
     "DOMAIN-SUFFIX,gurufocus.com": [
       "proxy.yaml"
     ],
+    "DOMAIN-SUFFIX,alphapilot.tech": [
+      "proxy.yaml"
+    ],
     "DOMAIN-SUFFIX,redd.it": [
       "social.yaml"
     ],
