@@ -399,6 +399,8 @@ payload:
   - DOMAIN,rdap.nic.me
 # 2026-12-05 漏网之鱼补录：rdap.nic.co ×1（进程 curl），.co 注册局 RDAP 端点（判据 1 同标签 TLD 变体，同族已有 whois.nic.io / rdap.nic.me）
   - DOMAIN,rdap.nic.co
+# 2026-12-18 漏网之鱼补录：rdap.nic.tech ×1（进程 curl），.tech 注册局 RDAP 端点（判据 1 同标签 TLD 变体，同族已有 rdap.nic.download/.me/.co/.fit/.ms）
+  - DOMAIN,rdap.nic.tech
 
 # === 东方财富 / 东方财富证券（2026-10-23 漏网之鱼补录）===
 # 2026-12-14 补录 dftzj.com：a1/a2/emcharts.dftzj.com ×14（firefox，oc-cn-domain）；
@@ -627,6 +629,9 @@ payload:
 
 # === 国内教育网 ===
   - DOMAIN-SUFFIX,tsinghua.edu.cn
+# 2026-12-18 漏网之鱼补录：chinesetest.cn 汉语考试服务网（HSK，www.chinesetest.cn ×2，firefox，oc-cn-domain）；
+# .cn 按用户裁定归直连，DoH NS vip3/vip4.alidns.com 国内实证
+  - DOMAIN-SUFFIX,chinesetest.cn
 
 # === 国内 CDN / 图片 ===
   - DOMAIN-SUFFIX,sinaimg.cn

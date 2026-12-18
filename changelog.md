@@ -1,5 +1,20 @@
 # 更新记录
 
+## 2026-12-18 漏网之鱼归类：12-17 日志 2 条规则补录（自动化轮）
+
+- 数据来源：`log/clashx-meta-log/2026-12-17_08-56-59`（`clashx.log` / `clashx_core_17_08-57-12.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；源目录 12-17 前缀仅此一个文件夹，仓库 `log/clashx-meta-log/` 侧此前为空，cp 前确认无同名目标、无套娃）。`diff -rq` 确认副本与源目录 4 文件完全一致。同步准备：`git fetch` 发现 bot 提交 `a0e6859..92e44bd`（2 个 reject.yaml 自动合并提交），`git pull --rebase` 快进后双向 `0  0`，工作区仅 `config.yaml` 未跟踪（未跟踪不影响）；skip-list 无 `manual` 项，`issues-domain.md` 0 项，三处一致。
+- 提取量：候选 11 个（`match Match` 2 / `oc-cn-domain` 9）；主域归并后 9 个；公网裸 IP 0；skip-list 命中 0；manual 命中 0；伪域名 0、探针 0、私有 IP 0。
+- `check_coverage` 判定（9 主域）：covered 7 / uncovered 2（brand-anchor 1 主域 `nic.tech` 13 条锚点）。
+- 补录明细（2 条规则，1 文件）：
+  - **`direct.yaml`（+2，payload 599 → 601）**：
+    - 「域名查询 / RDAP（2026-11-28 漏网之鱼补录）」组追加 `DOMAIN,rdap.nic.tech`——`rdap.nic.tech` ×1（`curl`，`match Match`）。依据：判据 1 同标签 TLD 变体，同族已有 `rdap.nic.download` / `.me` / `.co` / `.fit` / `.ms` 精确主机规则；`.tech` 注册局 RDAP 端点，agent 自用查询（AGENTS.md 已裁决先例：agent 自用查询端点 → direct.yaml「域名查询 / RDAP」组）；用精确 `DOMAIN` 而非后缀，避免覆盖他人 `*.nic.tech`。
+    - 「国内教育网」组追加 `DOMAIN-SUFFIX,chinesetest.cn`——`www.chinesetest.cn` ×2（`firefox`，`oc-cn-domain`）。依据：`.cn` 域名按用户 2026-10-22 裁定全部归 `direct.yaml`；DoH NS `vip3/vip4.alidns.com`（阿里云 DNS）国内实证；站点为汉语考试服务网（HSK 官方报名）。
+- 未收录及原因：无。无主端点 0、广告/追踪 0、伪域名/探针 0、公网裸 IP 0。
+- 整批跳过：covered 7 主域——`qlogo.cn`（`wx.qlogo.cn` ×133，`WeChat` ×127 + `WeChatAppEx Helper` ×6，见 `wechat.yaml:10`）、`qpic.cn`（`mmecoa.qpic.cn` ×36 + `mmbiz.qpic.cn` ×13 + `wxpay.qpic.cn` ×2，见 `wechat.yaml:11`）、`wechat.com`（`mmhead.c2c.wechat.com` ×8，见 `wechat.yaml:5`）、`weixinbridge.com`（`cube.weixinbridge.com` ×2，见 `wechat.yaml:12`）、`servicewechat.com`（主域 ×1，见 `wechat.yaml:6`）——五者均为微信系 `oc-cn-domain` 命中，规则集先于本地 yaml 匹配属预期现象；`cmecloud.cn`（`cmcloud-cn-east-00001.eos.central-suzhou.cmecloud.cn` ×4，`IMTransferAgent`，见 `direct.yaml:593`，12-14 轮已补录中国移动组）；`alphapilot.tech`（主域 ×3，`curl`，见 `proxy.yaml:1574`，12-16 轮已补录，系本机自查脚本回放，规则已到位）。
+- 待人工确认：无新增（`issues-domain.md` 维持 0 项，skip-list `manual` / `skip` 新增均 0，本轮无新裁决项，AGENTS.md 清单无需同步）。
+- 自检结果：`find_duplicates.py` 扫描 20 文件，文件内重复 0；跨文件重复 1 条 `DOMAIN-SUFFIX,ibkr.com.cn`（`direct.yaml` + `ibkr.yaml`）——**非本轮引入**，系 2026-12-03 `.cn` 域名并入 `direct.yaml` 的迁移遗留基线（12-09 起连续记录），按 skill 第 9 节保留待交互式会话定案；`yaml.safe_load` 校验 `direct.yaml`（payload 601）通过；`check_coverage` 复跑确认 `chinesetest.cn` / `rdap.nic.tech` 均已 COVERED。
+- Git：main 提交（`direct.yaml` + `scripts/find-duplicates/duplicates.json` + `changelog.md` + `.agents/memory/2026-12-18.md`；`DUPLICATES.md` 内容未变故未入库）→ push → 校验 `0  0`。
+
 ## 2026-12-17 漏网之鱼归类：12-16 日志 1 条规则补录（自动化轮）
 
 - 数据来源：`log/clashx-meta-log/2026-12-16_08-35-35`（`clashx.log` / `clashx_core_16_08-35-48.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；源目录 12-16 前缀仅此一个文件夹，仓库 `log/clashx-meta-log/` 侧此前仅有 `.DS_Store`，cp 前确认无同名目标、无套娃）。`diff -rq` 确认仓库副本与源目录 4 文件完全一致。同步准备：首次 `git fetch` 报 `LibreSSL SSL_connect: SSL_ERROR_SYSCALL in connection to github.com:443`，按 skill 第 15 节诊断——7893 端口 `nc -z` 通、`curl -x 127.0.0.1:7893 https://github.com/heximao/clash-proxy.git/info/refs?service=git-upload-pack` 返回 000，Clash API 查 `Github` 组当前节点「日本_自动回退」，但隔约 1 分钟后直接重测同一 URL 即返回 200，`git fetch` / `git pull --rebase` 随即成功（**未切节点**，无需收尾切回），快进 bot 提交 `26f8b07`（reject.yaml 自动合并 +365 行）后双向 `0  0`，工作区仅 `config.yaml` 未跟踪（未跟踪不影响）；skip-list 无 `manual` 项，`issues-domain.md` 0 项，三处一致。

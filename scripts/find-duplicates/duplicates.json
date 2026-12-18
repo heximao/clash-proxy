@@ -1254,6 +1254,9 @@
     "DOMAIN,rdap.nic.co": [
       "direct.yaml"
     ],
+    "DOMAIN,rdap.nic.tech": [
+      "direct.yaml"
+    ],
     "DOMAIN-SUFFIX,eastmoney.com": [
       "direct.yaml"
     ],
@@ -1597,6 +1600,9 @@
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,tsinghua.edu.cn": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,chinesetest.cn": [
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,sinaimg.cn": [
