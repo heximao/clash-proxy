@@ -1623,6 +1623,9 @@
     "DOMAIN-SUFFIX,zimgs.cn": [
       "direct.yaml"
     ],
+    "DOMAIN-SUFFIX,smtcdns.net": [
+      "direct.yaml"
+    ],
     "DOMAIN-SUFFIX,dcloud.net.cn": [
       "direct.yaml"
     ],
@@ -6062,6 +6065,15 @@
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,vk.com": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,vk.ru": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,userapi.com": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,vkuserphoto.ru": [
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,er-api.com": [

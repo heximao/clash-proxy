@@ -1173,6 +1173,13 @@ payload:
 
 # === 漏网之鱼（2026-11-05 补录）海外杂项 ===
   - DOMAIN-SUFFIX,vk.com
+# 2026-12-20 漏网之鱼补录：VK 俄罗斯社交平台同族三域（firefox，match Match，同一会话 17:16-17:19）
+#   vk.ru：psv4 图片 CDN 主域，判据 1 同标签 TLD 变体（库内已有 vk.com，标签逐字符相同）
+#   userapi.com（psv4.userapi.com ×2）与 vkuserphoto.ru（psv4.vkuserphoto.ru ×2）：DoH NS 均为
+#   ns1-4.vkontakte.ru（VK 自有 DNS），RDAP userapi.com 注册商 RU-CENTER 注册 2008，判据 2 同厂商兄弟域
+  - DOMAIN-SUFFIX,vk.ru
+  - DOMAIN-SUFFIX,userapi.com
+  - DOMAIN-SUFFIX,vkuserphoto.ru
   - DOMAIN-SUFFIX,er-api.com
   - DOMAIN-SUFFIX,frankfurter.app
   - DOMAIN-SUFFIX,frankfurter.dev

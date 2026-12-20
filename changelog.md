@@ -1,5 +1,22 @@
 # 更新记录
 
+## 2026-12-20 漏网之鱼归类：12-19 日志 4 条规则补录（自动化轮）
+
+- 数据来源：`~/.config/clash.meta/logs/2026-12-18_23-50-24`（6 个日志文件：`clashx.log` / `clashx_core_19_07-38-16.log` / `clashx_core_19_07-41-51.log` / `clashx_core_19_19-34-21.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`）。12-19 轮 cp 的静态快照只到 12-19 13:00，而该文件夹在 12-19 全天续写至 23:17:59（`clashx.log` 行数 155 → 181、新增 `clashx_core_19_19-34-21.log`），故本轮 `cp -R` 全量重取至 `log/clashx-meta-log/2026-12-18_23-50-24`（cp 前 `log/clashx-meta-log/` 为空、无同名目标、无套娃；未 mv/rm 源目录），`diff -rq` 确认副本与源目录 6 文件完全一致。源目录无 12-19 前缀文件夹（app 跨日续写同一文件夹）。同步准备：`git fetch` 发现 bot 提交 `c1e48aa..32bcd71`（reject.yaml 自动合并 +391 行），`git pull --rebase` 快进后双向 `0  0`，工作区仅 `config.yaml` 与 `.agents/memory/2026-12-19.md` 未跟踪；skip-list 无 `manual` 项，`issues-domain.md` 0 项，三处一致。
+- 提取量：候选 13 个（`match Match` 3 / `oc-cn-domain` 10）；主域归并后 11 个；公网裸 IP 0；skip-list 命中 0；manual 命中 0；伪域名 0、探针 0、私有 IP 0。
+- `check_coverage` 判定（11 主域）：covered 8 / uncovered 4（brand-anchor 1 主域 `vk.ru` → `vk.com` @ proxy.yaml:1175）。
+- 补录明细（4 条规则，2 文件）：
+  - **`direct.yaml`（+1，payload 601 → 602）**：「国内 CDN / 图片」组追加 `DOMAIN-SUFFIX,smtcdns.net`——`cff7ab5b317a75242a21fe2ad6da0315.h2.smtcdns.net` ×2（`firefox`，20:55，`oc-cn-domain` 走 DIRECT）。依据：RDAP 注册商 MarkMonitor Information Technology (Shanghai) Co., Ltd.（handle 3838）、registrant CN / 广东、注册 2017-04-17、NS ns1-5.smtcdns.net 自建；同会话相邻请求为 `api.live.bilibili.com` / `d1--cn-gotcha204b.bilivideo.com`（视频 CDN）；web 实证 `v.smtcdns.net` 为腾讯视频 CDN、`smtcdns.net` 亦见于国内直连规则清单；首页 502 无端点（CDN 域）；按「国内 CDN 杂项 → direct.yaml」定案。
+  - **`proxy.yaml`（+3，payload 1195 → 1198）**：「漏网之鱼（2026-11-05 补录）海外杂项」组（已含 `vk.com`）追加三域：
+    - `DOMAIN-SUFFIX,vk.ru`——`vk.ru` ×1（`firefox`，17:16，`match Match` 走美国节点）。依据：判据 1 同标签 TLD 变体（库内 `vk.com` @ proxy.yaml:1175，标签逐字符相同）；DoH NS ns1-4.vk.ru、A 记录 6 个，VK 俄罗斯社交平台官方 .ru 主域。
+    - `DOMAIN-SUFFIX,userapi.com`——`psv4.userapi.com` ×2（`firefox`，17:16 / 17:19，`match Match`）。依据：判据 2 同厂商兄弟域——DoH NS ns1-4.vkontakte.ru（VK 自有 DNS），RDAP 注册商 RU-CENTER 注册 2008-09-24；VK 图片 CDN 域。
+    - `DOMAIN-SUFFIX,vkuserphoto.ru`——`psv4.vkuserphoto.ru` ×2（`firefox`，17:16 / 17:19，`match Match`）。依据：判据 2 同厂商兄弟域——DoH NS ns1-4.vkontakte.ru，与 `userapi.com` 同一对 psv4 图片 CDN（RDAP 404，.ru 无 RDAP 服务，NS 实证足够）。
+- 未收录及原因：无。无主端点 0、广告/追踪 0、伪域名/探针 0、公网裸 IP 0。
+- 整批跳过：covered 8 主域——`qlogo.cn`（`wx.qlogo.cn` ×167，`WeChat` ×142 + `WeChatAppEx Helper` ×25，见 `wechat.yaml:10`）、`qpic.cn`（`mmbiz.qpic.cn` ×40 + `mmecoa.qpic.cn` ×3，见 `wechat.yaml:11`）、`weixinbridge.com`（`cube.weixinbridge.com` ×18，见 `wechat.yaml:12`）、`weixin.com`（`shortcloud.weixin.com` ×10，见 `wechat.yaml:4`）、`wechat.com`（`mmhead.c2c.wechat.com` ×2，见 `wechat.yaml:5`）、`servicewechat.com`（主域 ×1，见 `wechat.yaml:6`）、`wechatpay.cn`（`short.snspay.wechatpay.cn` ×1，见 `wechat.yaml:15`）——七者均为微信系 `oc-cn-domain` 命中，规则集先于本地 yaml 匹配属预期现象；`ndcpp.com`（`vc-gate-edge.ndcpp.com` ×4，`firefox`，见 `direct.yaml:949`，12-06 轮已补录）。
+- 待人工确认：无新增（`issues-domain.md` 维持 0 项，skip-list `manual` / `skip` 新增均 0，本轮无新裁决项，AGENTS.md 清单无需同步）。
+- 自检结果：`find_duplicates.py` 扫描 20 文件，文件内重复 0；跨文件重复 1 条 `DOMAIN-SUFFIX,ibkr.com.cn`（`direct.yaml` + `ibkr.yaml`）——**非本轮引入**，系 2026-12-03 `.cn` 域名并入 `direct.yaml` 的迁移遗留基线（12-09 起连续记录），按 skill 第 9 节保留待交互式会话定案；`yaml.safe_load` 校验 `direct.yaml`（payload 602）、`proxy.yaml`（payload 1198）均通过；`check_coverage` 复跑确认四域均已 COVERED。
+- Git：main 提交（`direct.yaml` + `proxy.yaml` + `scripts/find-duplicates/duplicates.json` + `changelog.md` + `.agents/memory/2026-12-20.md`；`DUPLICATES.md` 内容未变故未入库）→ push → 校验 `0  0`。
+
 ## 2026-12-18 漏网之鱼归类：12-17 日志 2 条规则补录（自动化轮）
 
 - 数据来源：`log/clashx-meta-log/2026-12-17_08-56-59`（`clashx.log` / `clashx_core_17_08-57-12.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；源目录 12-17 前缀仅此一个文件夹，仓库 `log/clashx-meta-log/` 侧此前为空，cp 前确认无同名目标、无套娃）。`diff -rq` 确认副本与源目录 4 文件完全一致。同步准备：`git fetch` 发现 bot 提交 `a0e6859..92e44bd`（2 个 reject.yaml 自动合并提交），`git pull --rebase` 快进后双向 `0  0`，工作区仅 `config.yaml` 未跟踪（未跟踪不影响）；skip-list 无 `manual` 项，`issues-domain.md` 0 项，三处一致。

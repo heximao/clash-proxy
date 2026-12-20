@@ -646,6 +646,11 @@ payload:
 # 2026-12-09 漏网之鱼补录：zimgs.cn 自建图床（zimg 图片服务，s2.zimgs.cn ×1，NS ns3-5.aliyun.com，
 # 根路径 404 无端点；.cn 按用户裁定归直连）
   - DOMAIN-SUFFIX,zimgs.cn
+# 2026-12-20 漏网之鱼补录：smtcdns.net 腾讯视频 CDN（cff7ab5b317a75242a21fe2ad6da0315.h2.smtcdns.net ×2，
+# firefox，oc-cn-domain 走 DIRECT，同会话相邻请求为 bilibili 视频 CDN）；RDAP 注册商 MarkMonitor
+# Information Technology (Shanghai)（registrant CN / 广东），DoH NS ns1-5.smtcdns.net 自建 DNS，
+# web 实证 v.smtcdns.net 为腾讯视频 CDN
+  - DOMAIN-SUFFIX,smtcdns.net
 
 # === 开发者工具 / 网络查询 ===
   - DOMAIN-SUFFIX,dcloud.net.cn
