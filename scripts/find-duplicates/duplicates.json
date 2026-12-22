@@ -3325,6 +3325,9 @@
     "DOMAIN-SUFFIX,brightcove.com": [
       "proxy.yaml"
     ],
+    "DOMAIN-SUFFIX,brightcovecdn.com": [
+      "proxy.yaml"
+    ],
     "DOMAIN-SUFFIX,cnbc.com": [
       "proxy.yaml"
     ],
@@ -3512,6 +3515,9 @@
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,developers.workers.dev": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,imagedelivery.net": [
       "proxy.yaml"
     ],
     "IP-CIDR,1.0.0.1/32,no-resolve": [
@@ -5806,6 +5812,12 @@
     "DOMAIN,privacyportal-uk.onetrust.com": [
       "proxy.yaml"
     ],
+    "DOMAIN,geolocation.onetrust.com": [
+      "proxy.yaml"
+    ],
+    "DOMAIN,consent.cmp.oath.com": [
+      "proxy.yaml"
+    ],
     "DOMAIN,cdn.cookielaw.org": [
       "proxy.yaml"
     ],
@@ -6812,6 +6824,24 @@
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,alphapilot.tech": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,vlsi.kr": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,vlsi-engage-static.pages.dev": [
+      "proxy.yaml"
+    ],
+    "DOMAIN,storage.ghost.io": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,pure.cloud": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,aplsconnect.com": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,smartphoneaisettlement.com": [
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,redd.it": [

@@ -194,3 +194,6 @@ aswpsdkeu.com skip:广告/追踪类（WPS 广告 SDK 欧盟端点，命名 as+wp
 
 # --- 2026-12-09 automation 轮新裁决（12-08 日志）---
 roiplusad.com skip:广告/追踪类（adx.roiplusad.com ADX 广告交易平台，19:55-19:56 共 9 次命中，oc-cn-domain），整批不落盘
+
+# --- 2026-12-22 automation 轮新裁决（12-21 日志）---
+veritaresources.com skip:无主端点（Key-Systems 注册 2026-07-28 + Cloudflare NS sergi/zoe + RDAP 无注册人实体 + 首页仅 <title>Verita Resources</title> 居中占位页（无内容，仅 favicon）+ 仅 firefox 无产品指向，2 次命中），同 proigor/antpeak 特征，不归类

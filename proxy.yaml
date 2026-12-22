@@ -80,6 +80,9 @@ payload:
   - DOMAIN-SUFFIX,alchemer.com
   - DOMAIN-SUFFIX,boltdns.net
   - DOMAIN-SUFFIX,brightcove.com
+# 2026-12-22 漏网之鱼补录（判据 2 同厂商兄弟域）：brightcovecdn.com 为 Brightcove 视频 CDN
+# （fastly-signed-us-east-1-prod. ×6；CNAME dualstack.brightcove.map.fastly.net，Amazon Registrar + AWS NS）
+  - DOMAIN-SUFFIX,brightcovecdn.com
   - DOMAIN-SUFFIX,cnbc.com
   - DOMAIN-SUFFIX,efty.com
   - DOMAIN-SUFFIX,expo.dev
@@ -157,6 +160,9 @@ payload:
 # （tail.developers.workers.dev ×4，22:42 与 quick-edit-workers.devprod.cloudflare.dev / cloudflarepreviews.com 同批）
   - DOMAIN-SUFFIX,cloudflarepreviews.com
   - DOMAIN-SUFFIX,developers.workers.dev
+# 2026-12-22 漏网之鱼补录（判据 2 同厂商兄弟域）：imagedelivery.net 为 Cloudflare Images 共享交付域
+# （imagedelivery.net ×6，firefox，Cloudflare 官方文档实证；DoH NS dee/kipp.ns.cloudflare.com）
+  - DOMAIN-SUFFIX,imagedelivery.net
   - IP-CIDR,1.0.0.1/32,no-resolve
   - IP-CIDR,1.1.1.1/32,no-resolve
 
@@ -1037,6 +1043,12 @@ payload:
   - DOMAIN-SUFFIX,smartlook.cloud
   - DOMAIN,cdn-ukwest.onetrust.com
   - DOMAIN,privacyportal-uk.onetrust.com
+# 2026-12-22 漏网之鱼补录（精确主机）：geolocation.onetrust.com OneTrust 同意管理组件地理定位端点
+# （firefox ×2）；同组既有 onetrust 精确主机先例，避免遮蔽 reject 追踪子域
+  - DOMAIN,geolocation.onetrust.com
+# 2026-12-22 漏网之鱼补录（精确主机）：consent.cmp.oath.com Yahoo/Oath（Verizon Media）同意管理平台 CMP
+# （×2；NS ns1-5.yahoo.com + foundationdns，MarkMonitor 注册 1996）；同组既有 CMP 精确主机先例（cookielaw/osano）
+  - DOMAIN,consent.cmp.oath.com
   - DOMAIN,cdn.cookielaw.org
   - DOMAIN,cmp.osano.com
   - DOMAIN,cdp.customer.io
@@ -1579,3 +1591,24 @@ payload:
 #   stockanalysis.com / tipranks.com / gurufocus.com（proxy.yaml 已落盘的海外投资数据/分析站）；
 #   依 2026-10-28 用户裁定「无国内实证的海外公司杂项 → proxy.yaml」（不新建厂商文件）
   - DOMAIN-SUFFIX,alphapilot.tech
+
+# === 海外站点 / 服务（2026-12-22 漏网之鱼补录）===
+# vlsi.kr：VLSI Korea 韩国半导体产业媒体（www.vlsi.kr ×6 + vlsi.kr，Google Chrome for Testing Helper，
+#   21:11，match Match）；首页 title「반도체 설계·산업 인사이트 | VLSI Korea」；RDAP 空 / DoH NS
+#   rodrigo/vera.ns.cloudflare.com，无国内实证；Ghost 博客，页面图片资源来自 storage.ghost.io。
+# vlsi-engage-static.pages.dev：VLSI Korea 静态资源域（×8 同批）；pages.dev 为 Cloudflare 公共后缀（PSL）
+#   不可加主域规则，按具体子域收录。
+# storage.ghost.io：Ghost 托管平台共享图片存储主机（×2 同批，vlsi.kr 首页图片路径实证）；ghost.io 为
+#   PSL 私有后缀，不扩主域，按精确主机收录（先例 claude.yaml 的 DOMAIN,anthropic-com.ghost.io）。
+# pure.cloud：Genesys Cloud（原 PureCloud）客服云平台（apps./api-cdn.usw2.pure.cloud ×2+2，firefox 16:50，
+#   match Match）；DoH NS 四段 awsdns；web 实证 PureCloud by Genesys（AWS usw2），无国内实证 → 海外 SaaS 杂项。
+# aplsconnect.com：Apple Intelligence/Siri $250M 集体诉讼官方索赔门户（×2，firefox 16:50，match Match）；
+#   RDAP Key-Systems GmbH + CF NS anuj/bingo，注册 2026-09-09；web 实证为法院指定索赔管理站。
+# smartphoneaisettlement.com：同 Apple Siri 集体诉讼官方索赔站（www. ×2，firefox 16:50，t.co 链接进入）；
+#   RDAP Key-Systems GmbH + CF NS anuj/bingo，注册 2026-04-08；web 实证 Official claim site。
+  - DOMAIN-SUFFIX,vlsi.kr
+  - DOMAIN-SUFFIX,vlsi-engage-static.pages.dev
+  - DOMAIN,storage.ghost.io
+  - DOMAIN-SUFFIX,pure.cloud
+  - DOMAIN-SUFFIX,aplsconnect.com
+  - DOMAIN-SUFFIX,smartphoneaisettlement.com

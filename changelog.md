@@ -1,5 +1,28 @@
 # 更新记录
 
+## 2026-12-22 漏网之鱼归类：12-21 日志 10 条规则补录 + 1 无主端点裁决（自动化轮）
+
+- 数据来源：`log/clashx-meta-log/2026-12-21_09-04-52`（4 个日志文件：`clashx.log` / `clashx_core_21_09-05-05.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`；`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；cp 前确认 `log/clashx-meta-log/` 为空、源目录 12-21 前缀仅此一个文件夹，无同名目标、无套娃）。同步准备：`git fetch origin` 无新远程提交，双向 `0  0`；工作区仅 `config.yaml` 与上轮遗留未跟踪 `.agents/memory/2026-12-21.md`（本轮随提交入库）；skip-list 无 `manual` 项，`issues-domain.md` 0 项，三处一致。
+- 提取量：候选 18 个（`match Match` 12 / `oc-cn-domain` 6）；主域归并 16 个；公网裸 IP 0；skip-list 命中 0；manual 命中 0；伪域名 0、探针 0、私有 IP 0。
+- `check_coverage` 判定（16 主域）：covered 5 / uncovered 11（brand-anchor 3 条：`ghost.io` ×1、`onetrust.com` ×2，锚点系同标签子域/精确主机，按具体主机处理；`veritaresources.com` 无锚点）。
+- 补录明细（10 条规则，1 文件）：
+  - **`proxy.yaml`（+10，payload 1198 → 1208）**：
+    - 既有组「漏网之鱼（2026-12-03 补录）」追加 `DOMAIN-SUFFIX,brightcovecdn.com`——`fastly-signed-us-east-1-prod.brightcovecdn.com` ×6（Google Chrome for Testing Helper，21:07，`match Match`；同批 `edge.api.brightcove.com` 走规则集）。依据：**判据 2 同厂商兄弟域**，同组已有 `brightcove.com` + `boltdns.net`（Brightcove 主域与 CDN 成对，12-03 轮同批收录）；DoH CNAME `dualstack.brightcove.map.fastly.net`，RDAP Amazon Registrar + NS 四段 AWSDNS。
+    - 既有组「CF」追加 `DOMAIN-SUFFIX,imagedelivery.net`——`imagedelivery.net` ×6（`firefox`，16:50，`match Match`）。依据：**判据 2 同厂商兄弟域**，CF 组已含 `cloudflare.com` / `.dev` / `.net`；Cloudflare 官方文档实证 `imagedelivery.net` 为 Cloudflare Images 共享交付域；DoH NS `dee/kipp.ns.cloudflare.com`。
+    - 既有组「漏网之鱼（2026-09-29 补录）网站功能组件」追加 2 条精确主机：`DOMAIN,geolocation.onetrust.com`（`geolocation.onetrust.com` ×2，`firefox`，20:01，`match Match`；同组已有 `cdn-ukwest.onetrust.com` / `privacyportal-uk.onetrust.com` 精确主机先例，避免遮蔽 reject 追踪子域；RDAP NameCheap + CF NS `bob/sharon`，首页 OneTrust 合规组件 title 实证）；`DOMAIN,consent.cmp.oath.com`（`consent.cmp.oath.com` ×2，21:07，`match Match`；Yahoo/Oath（Verizon Media）同意管理平台 CMP，DoH NS `ns1-5.yahoo.com` + `foundationdns`，RDAP MarkMonitor 注册 1996；同组既有 CMP 精确主机先例 `cdn.cookielaw.org` / `cmp.osano.com`）。
+    - 新组「海外站点 / 服务（2026-12-22 漏网之鱼补录）」追加 6 条：
+      - `DOMAIN-SUFFIX,vlsi.kr`——`www.vlsi.kr` ×6 + `vlsi.kr`（Google Chrome for Testing Helper (Aperitif)，21:11，`match Match`）。依据：首页 title「반도체 설계·산업 인사이트 | VLSI Korea」（韩国半导体产业媒体，Ghost 博客）；DoH NS `rodrigo/vera.ns.cloudflare.com`，RDAP 空；无国内实证 → 按 2026-10-28 用户裁定「无国内实证的海外公司杂项 → `proxy.yaml`」。
+      - `DOMAIN-SUFFIX,vlsi-engage-static.pages.dev`——`vlsi-engage-static.pages.dev` ×8（同进程，21:11，`match Match`），VLSI Korea 静态资源域。`pages.dev` 为 Cloudflare 公共后缀（PSL）不可加主域规则，按具体子域收录（同 workers.dev 先例；`vlsi-mor-bridge.vercel.app` 已由外部规则集覆盖同批佐证）。
+      - `DOMAIN,storage.ghost.io`——`storage.ghost.io` ×2（同进程，21:11，`match Match`），vlsi.kr 首页图片路径实证（`storage.ghost.io/c/.../2026/12/...`）；`ghost.io` 为 PSL 私有后缀，不扩主域，按精确主机收录（先例 `claude.yaml:17` `DOMAIN,anthropic-com.ghost.io`）。
+      - `DOMAIN-SUFFIX,pure.cloud`——`apps.usw2.pure.cloud` ×2 + `api-cdn.usw2.pure.cloud` ×2（`firefox`，16:50，`match Match`）。依据：Genesys Cloud（原 PureCloud）客服云平台（AWS usw2 区域，web 实证）；DoH NS 四段 awsdns，RDAP 空；海外 SaaS 杂项 → `proxy.yaml`。
+      - `DOMAIN-SUFFIX,aplsconnect.com`——`aplsconnect.com` ×2（`firefox`，16:50，`match Match`）。依据：Apple Intelligence/Siri $250M 集体诉讼**官方索赔门户**（web 实证），RDAP Key-Systems GmbH + CF NS `anuj/bingo`，注册 2026-09-09；海外站点无国内实证 → `proxy.yaml`。
+      - `DOMAIN-SUFFIX,smartphoneaisettlement.com`——`www.smartphoneaisettlement.com` ×2（`firefox`，16:50，`t.co` 链接进入，`match Match`）。依据：同 Apple Siri 集体诉讼官方索赔站（web 实证 Official claim site），RDAP Key-Systems GmbH + CF NS `anuj/bingo`，注册 2026-04-08；海外站点 → `proxy.yaml`。
+- 未收录及原因：`veritaresources.com`（×2，`firefox`，16:50，`match Match`）——**无主端点，不归类**：RDAP Key-Systems GmbH 注册 2026-07-28 + CF NS `sergi/zoe` + 无注册人实体；首页仅 `<title>Verita Resources</title>` 居中占位页（无内容，仅 favicon）；仅浏览器进程无产品指向。同 proigor/antpeak/zorvian 特征，已同步追加 skip-list（`skip` 模式），不进 `issues-domain.md`。分类依据「广告/追踪 0、伪域名/探针 0、公网裸 IP 0」。
+- 整批跳过：covered 5 主域——`qlogo.cn`（`wx.qlogo.cn` ×76，`WeChat` ×72 + `WeChatAppEx Helper` ×4，见 `wechat.yaml:10`）、`qpic.cn`（`mmbiz.qpic.cn` ×28 + `mmecoa.qpic.cn` ×8，见 `wechat.yaml:11`）、`weixinbridge.com`（`cube.weixinbridge.com` ×12，见 `wechat.yaml:12`）、`weixin.com`（`shortcloud.weixin.com` ×9，见 `wechat.yaml:4`）、`servicewechat.com`（主域 ×1，见 `wechat.yaml:6`）——五者均为微信系 `oc-cn-domain` 命中，规则集先于本地 yaml 匹配属预期现象。
+- 待人工确认：无新增 manual 项（`issues-domain.md` 维持 0 项）；skip-list 新增 `skip` 1 项 `veritaresources.com`（AGENTS.md 已裁决清单同步延后至交互式会话）。
+- 自检结果：`find_duplicates.py` 扫描 20 文件，文件内重复 0；跨文件重复 1 条 `DOMAIN-SUFFIX,ibkr.com.cn`（`direct.yaml` + `ibkr.yaml`）——**非本轮引入**，系既有迁移遗留基线（12-09 起连续记录），按 skill 第 9 节保留待交互式会话定案；`yaml.safe_load` 校验 `proxy.yaml`（payload 1208）通过；`check_coverage` 复跑确认本轮 10 域全部 COVERED（`ghost.io` / `oath.com` / `onetrust.com` 主域仍 UNCOVERED 属精确主机规则预期；`pages.dev` 为 PSL 不扩）。
+- Git：main 提交（`proxy.yaml` + skip-list.txt + `scripts/find-duplicates/duplicates.json` + `changelog.md` + `.agents/memory/2026-12-21.md` + `.agents/memory/2026-12-22.md`；`DUPLICATES.md` 内容未变故未入库）→ push → 校验 `0  0`。
+
 ## 2026-12-20 漏网之鱼归类：12-19 日志 4 条规则补录（自动化轮）
 
 - 数据来源：`~/.config/clash.meta/logs/2026-12-18_23-50-24`（6 个日志文件：`clashx.log` / `clashx_core_19_07-38-16.log` / `clashx_core_19_07-41-51.log` / `clashx_core_19_19-34-21.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`）。12-19 轮 cp 的静态快照只到 12-19 13:00，而该文件夹在 12-19 全天续写至 23:17:59（`clashx.log` 行数 155 → 181、新增 `clashx_core_19_19-34-21.log`），故本轮 `cp -R` 全量重取至 `log/clashx-meta-log/2026-12-18_23-50-24`（cp 前 `log/clashx-meta-log/` 为空、无同名目标、无套娃；未 mv/rm 源目录），`diff -rq` 确认副本与源目录 6 文件完全一致。源目录无 12-19 前缀文件夹（app 跨日续写同一文件夹）。同步准备：`git fetch` 发现 bot 提交 `c1e48aa..32bcd71`（reject.yaml 自动合并 +391 行），`git pull --rebase` 快进后双向 `0  0`，工作区仅 `config.yaml` 与 `.agents/memory/2026-12-19.md` 未跟踪；skip-list 无 `manual` 项，`issues-domain.md` 0 项，三处一致。
