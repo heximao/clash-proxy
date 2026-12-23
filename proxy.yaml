@@ -1046,6 +1046,10 @@ payload:
 # 2026-12-22 漏网之鱼补录（精确主机）：geolocation.onetrust.com OneTrust 同意管理组件地理定位端点
 # （firefox ×2）；同组既有 onetrust 精确主机先例，避免遮蔽 reject 追踪子域
   - DOMAIN,geolocation.onetrust.com
+# 2026-12-23 漏网之鱼补录（精确主机）：www.onetrust.com OneTrust 合规管理平台官网
+# （首页 200 title「Responsible AI Governance & Compliance Solutions | OneTrust」；RDAP NameCheap 注册
+# 2004-01-12 + CF NS bob/sharon）；同组既有 onetrust 精确主机先例，避免遮蔽 reject 追踪子域
+  - DOMAIN,www.onetrust.com
 # 2026-12-22 漏网之鱼补录（精确主机）：consent.cmp.oath.com Yahoo/Oath（Verizon Media）同意管理平台 CMP
 # （×2；NS ns1-5.yahoo.com + foundationdns，MarkMonitor 注册 1996）；同组既有 CMP 精确主机先例（cookielaw/osano）
   - DOMAIN,consent.cmp.oath.com
@@ -1612,3 +1616,8 @@ payload:
   - DOMAIN-SUFFIX,pure.cloud
   - DOMAIN-SUFFIX,aplsconnect.com
   - DOMAIN-SUFFIX,smartphoneaisettlement.com
+# 2026-12-23 漏网之鱼补录：ghost.org Ghost 开源博客 / 新闻通讯平台官方站（curl 首页 200 title「Ghost: The
+#   best open source blog & newsletter platform」；RDAP 1API GmbH 注册 2005-06-25 + CF NS sara/woz）；
+#   ghost.io 跳转至 ghost.org（同源 Curl 实证），ghost.io 为 PSL 私有后缀不扩主域，按精确主机收录。
+  - DOMAIN-SUFFIX,ghost.org
+  - DOMAIN,ghost.io

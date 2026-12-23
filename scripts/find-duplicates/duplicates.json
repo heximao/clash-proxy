@@ -5815,6 +5815,9 @@
     "DOMAIN,geolocation.onetrust.com": [
       "proxy.yaml"
     ],
+    "DOMAIN,www.onetrust.com": [
+      "proxy.yaml"
+    ],
     "DOMAIN,consent.cmp.oath.com": [
       "proxy.yaml"
     ],
@@ -6842,6 +6845,12 @@
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,smartphoneaisettlement.com": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,ghost.org": [
+      "proxy.yaml"
+    ],
+    "DOMAIN,ghost.io": [
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,redd.it": [

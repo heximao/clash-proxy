@@ -1,5 +1,20 @@
 # 更新记录
 
+## 2026-12-23 漏网之鱼归类：12-22 日志 3 条规则补录（自动化轮）
+
+- 数据来源：`log/clashx-meta-log/2026-12-22_10-01-36`（`clashx.log` / `clashx_core_22_10-01-57.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，4 文件；`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；源目录 12-22 前缀仅此一个文件夹，cp 前 `log/clashx-meta-log/` 为空、无同名目标无套娃；`diff -rq` 确认副本与源目录完全一致）。同步准备：`git fetch` 发现 bot 提交 `b5ebdfb..4e537e6`（reject.yaml 自动合并 +759 行），`git pull --rebase` 快进后双向 `0  0`，工作区仅 `config.yaml` 未跟踪；skip-list 无 `manual` 项，`issues-domain.md` 0 项，三处一致。
+- 提取量：候选 18 个（`match Match` 12 / `oc-cn-domain` 6）；主域归并 13 个；公网裸 IP 0；skip-list 命中 1（`veritaresources.com`）；manual 命中 0；伪域名 0、探针 0、私有 IP 0。
+- `check_coverage` 判定（13 主域）：covered 9 / uncovered 4（brand-anchor 8 条：`ghost.io`、`ghost.org`、`onetrust.com`、`oath.com`）。
+- 补录明细（3 条规则，1 文件）：
+  - **`proxy.yaml`（+3，payload 1208 → 1211）**：
+    - 既有组「漏网之鱼（2026-09-29 补录）网站功能组件（客服/合规/分析）」追加 `DOMAIN,www.onetrust.com`——`www.onetrust.com` ×1（`curl`，13:03，`match Match`）。依据：OneTrust 合规管理平台官网（首页 200 title「Responsible AI Governance & Compliance Solutions | OneTrust」），RDAP NameCheap, Inc. 注册 2004-01-12 + CF NS `bob/sharon`；同组既有 onetrust 精确主机先例（`cdn-ukwest.onetrust.com` / `geolocation.onetrust.com`），按精确主机收录以免遮蔽 reject 追踪子域；海外站点无国内实证 → `proxy.yaml`。
+    - 既有组「海外站点 / 服务（2026-12-22 漏网之鱼补录）」追加 `DOMAIN-SUFFIX,ghost.org` 与 `DOMAIN,ghost.io`——`ghost.org` ×1、`ghost.io` ×1（均 `curl`，13:03，`match Match`）；首页 200 title「Ghost: The best open source blog & newsletter platform」且 `ghost.io` 最终跳转 `https://ghost.org/` 实证同源；RDAP 1API GmbH 注册 2005-06-25 + CF NS `sara/woz`；`ghost.io` 为 PSL 私有后缀不扩主域，按精确主机收录（同组 `storage.ghost.io` 先例）。
+- 未收录及原因：`oath.com` 主域未扩（唯一命中 `consent.cmp.oath.com` 已由 12-22 轮精确主机规则覆盖，判据 8 精确主机≠主域）；`veritaresources.com`（×5，`curl`）已在 skip-list（已裁决无主端点，不归类）。
+- 整批跳过：covered 9 主域——`qlogo.cn`（`wx.qlogo.cn` ×89，`WeChat` ×84 + `WeChatAppEx Helper` ×5，见 `wechat.yaml:10`）、`qpic.cn`（`mmbiz.qpic.cn` ×15，见 `wechat.yaml:11`）、`weixin.com`（`shortcloud.weixin.com` ×4，见 `wechat.yaml:4`）、`weixinbridge.com`（`cube.weixinbridge.com` ×2，见 `wechat.yaml:12`）、`servicewechat.com`（主域 ×3 + `res.servicewechat.com` ×1，见 `wechat.yaml:6`）——微信系均为 `oc-cn-domain` 命中，规则集先于本地 yaml 匹配属预期现象；`vlsi.kr`（`www.vlsi.kr` ×3 + `vlsi.kr` ×1，见 `proxy.yaml:1609`）、`aplsconnect.com`（主域 + `www.` ×1，见 `proxy.yaml:1613`）、`imagedelivery.net`（×1，见 `proxy.yaml:165`）、`smartphoneaisettlement.com`（`www.` ×1，见 `proxy.yaml:1614`）——四者均系 12-22 轮补录后本机自查 `curl` 回放，规则已到位。
+- 待人工确认：无新增（`issues-domain.md` 维持 0 项，skip-list `manual` / `skip` 新增均 0，本轮无新裁决项，AGENTS.md 清单无需同步）。
+- 自检结果：`find_duplicates.py` 扫描 20 文件，文件内重复 0；跨文件重复 1 条 `DOMAIN-SUFFIX,ibkr.com.cn`（`direct.yaml` + `ibkr.yaml`）——**非本轮引入**，系 2026-12-03 `.cn` 域名并入 `direct.yaml` 的迁移遗留基线（12-09 起连续记录），按 skill 第 9 节保留待交互式会话定案；`yaml.safe_load` 校验 `proxy.yaml`（payload 1211）通过；`check_coverage` 复跑确认 `ghost.org` / `ghost.io` / `www.onetrust.com` 均已 COVERED（covered 3 / uncovered 0）。
+- Git：main 提交（`proxy.yaml` + `scripts/find-duplicates/duplicates.json` + `changelog.md` + `.agents/memory/2026-12-23.md`；`DUPLICATES.md` 内容未变故未入库）→ push → 校验 `0  0`。
+
 ## 2026-12-22 漏网之鱼归类：12-21 日志 10 条规则补录 + 1 无主端点裁决（自动化轮）
 
 - 数据来源：`log/clashx-meta-log/2026-12-21_09-04-52`（4 个日志文件：`clashx.log` / `clashx_core_21_09-05-05.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`；`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；cp 前确认 `log/clashx-meta-log/` 为空、源目录 12-21 前缀仅此一个文件夹，无同名目标、无套娃）。同步准备：`git fetch origin` 无新远程提交，双向 `0  0`；工作区仅 `config.yaml` 与上轮遗留未跟踪 `.agents/memory/2026-12-21.md`（本轮随提交入库）；skip-list 无 `manual` 项，`issues-domain.md` 0 项，三处一致。
