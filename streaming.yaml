@@ -37,6 +37,11 @@ payload:
 # === Crunchyroll（2026-10-21 漏网之鱼补录）===
   - DOMAIN-SUFFIX,crunchyroll.com
 
+# === 海外华人影视站（2026-12-23 漏网之鱼补录）===
+# iyf.tv 爱壹帆（首页 title「爱壹帆-海量高清视频免费在线观看」；static.iyf.tv ×2，firefox，match Match；
+# RDAP 注册商 OVH sas 注册 2022-01-12 + CF NS luke/teresa → 海外影视站，同类华视影院）
+  - DOMAIN-SUFFIX,iyf.tv
+
 # === Spotify（原 spotify.yaml 并入）===
 # Spotify App登录账号时需要使用账号个人资料所在国家的IP
 #  登录成功之后，使用其他IP最长可以保持登录状态14天，之后需要重新登录

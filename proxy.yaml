@@ -92,6 +92,10 @@ payload:
   - DOMAIN-SUFFIX,lpsnmedia.net
   - DOMAIN-SUFFIX,morningstar.com
   - DOMAIN-SUFFIX,trefis.com
+# 2026-12-23 漏网之鱼补录：meshplay.net Meshplay P2P 视频分发 CDN（cdn.meshplay.net ×2，firefox，match
+# Match；首页 title「Meshplay — CDN + P2P fusion delivery for video」，RDAP 注册商 NameSilo 注册
+# 2026-05-02 + CF NS itzel/karl → 海外服务杂项）
+  - DOMAIN-SUFFIX,meshplay.net
 
 # === 漏网之鱼（2026-06-07 补录） ===
   - DOMAIN-SUFFIX,oaistatsig.com

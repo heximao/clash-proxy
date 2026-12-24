@@ -113,6 +113,9 @@ payload:
   - DOMAIN-SUFFIX,weiphone.com
   - DOMAIN-SUFFIX,yach.me
   - DOMAIN-SUFFIX,zhangzishi.cc
+# 2026-12-23 漏网之鱼补录：huaban.com 花瓣网（huaban.com ×2，firefox，oc-cn-domain；RDAP 注册商
+# Alibaba Cloud Computing (Beijing)、注册 2003-08-22，DoH NS vip3/vip4.alidns.com → 国内图片社区）
+  - DOMAIN-SUFFIX,huaban.com
 
 # === CDN / 证书 / DNS（原「腾讯云-香港」组，2026-10-28 拆分）===
   - DOMAIN-SUFFIX,akadns.net
@@ -651,6 +654,16 @@ payload:
 # Information Technology (Shanghai)（registrant CN / 广东），DoH NS ns1-5.smtcdns.net 自建 DNS，
 # web 实证 v.smtcdns.net 为腾讯视频 CDN
   - DOMAIN-SUFFIX,smtcdns.net
+# 2026-12-23 漏网之鱼补录：hhmage.com 图片 CDN（hhmage.com ×2，firefox，oc-cn-domain；根路径 403，
+# TLS 证书 CN=image.jinyingimage.com 且两域同 NS vip7/vip8.alidns.com，wayback 2025-12 快照为中文
+# 宝塔默认页「恭喜，站点创建成功！」→ 国内图片资源域）
+  - DOMAIN-SUFFIX,hhmage.com
+# 2026-12-23 漏网之鱼补录：jisuimage.com 图片 CDN（img.jisuimage.com ×2，firefox，oc-cn-domain；
+# DoH NS vip7/vip8.alidns.com、RDAP GoDaddy 注册 2024-03-18、根路径 403 无端点 → 国内图片资源域）
+  - DOMAIN-SUFFIX,jisuimage.com
+# 2026-12-23 漏网之鱼补录：moduzytupian.com 图片资源域（tu.moduzytupian.com ×2，firefox；中文拼音域名，
+# 子域为 aaPanel 默认页「Site is created successfully!」，CNAME → jxzykbgwebr.com CDN → 国内图片资源域）
+  - DOMAIN-SUFFIX,moduzytupian.com
 
 # === 开发者工具 / 网络查询 ===
   - DOMAIN-SUFFIX,dcloud.net.cn
@@ -747,6 +760,10 @@ payload:
   - DOMAIN-SUFFIX,doubao.com
   - DOMAIN-SUFFIX,douyin.com
   - DOMAIN-SUFFIX,toutiao.com
+# 2026-12-23 漏网之鱼补录：usergrowth.com.cn 字节 UserGrowth 用户增长供应商平台（北京有竹居网络技术
+# 有限公司，京ICP备18026016号；safe.usergrowth.com.cn ×2，firefox，oc-cn-domain；DoH NS
+# vip3/vip4.alidns.com + CNAME bytedns1.com，urlscan 实证由 qishui.douyin.com 加载）；.cn 归直连
+  - DOMAIN-SUFFIX,usergrowth.com.cn
 # === Feishu / 飞书 ===
   - DOMAIN-SUFFIX,feishu.cn
   - DOMAIN-SUFFIX,feishucdn.com
@@ -805,6 +822,12 @@ payload:
 # toutiaostatic.com（lf-dw.toutiaostatic.com ×8 头条静态资源），判据 4 头条命名族
   - DOMAIN-SUFFIX,toutiaoimg.com
   - DOMAIN-SUFFIX,toutiaostatic.com
+# 2026-12-23 漏网之鱼补录：ixigua.com 西瓜视频主域（www.ixigua.com ×2，firefox，oc-cn-domain；DoH NS
+# ns1-5.bytedns.com 字节自有 DNS）与 bdxiguastatic.com 西瓜视频静态资源 CDN（lf3-cdn-tos.bdxiguastatic.com
+# ×12，firefox，oc-cn-domain；资源路径 /obj/ixigua-static/xigua_fe/xigua_video_web_pc/ + ixigua CSP 引用
+# 实证，RDAP 注册商 eName、NS alidns）——判据 4 字节命名族（同 lf3-cdn-tos 抖音静态前缀）
+  - DOMAIN-SUFFIX,ixigua.com
+  - DOMAIN-SUFFIX,bdxiguastatic.com
 
 # === ModelScope ===
   - DOMAIN-SUFFIX,modelscope.cn

@@ -681,6 +681,9 @@
     "DOMAIN-SUFFIX,zhangzishi.cc": [
       "direct.yaml"
     ],
+    "DOMAIN-SUFFIX,huaban.com": [
+      "direct.yaml"
+    ],
     "DOMAIN-SUFFIX,akadns.net": [
       "direct.yaml"
     ],
@@ -1626,6 +1629,15 @@
     "DOMAIN-SUFFIX,smtcdns.net": [
       "direct.yaml"
     ],
+    "DOMAIN-SUFFIX,hhmage.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,jisuimage.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,moduzytupian.com": [
+      "direct.yaml"
+    ],
     "DOMAIN-SUFFIX,dcloud.net.cn": [
       "direct.yaml"
     ],
@@ -1815,6 +1827,9 @@
     "DOMAIN-SUFFIX,toutiao.com": [
       "direct.yaml"
     ],
+    "DOMAIN-SUFFIX,usergrowth.com.cn": [
+      "direct.yaml"
+    ],
     "DOMAIN-SUFFIX,feishu.cn": [
       "direct.yaml"
     ],
@@ -1930,6 +1945,12 @@
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,toutiaostatic.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,ixigua.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,bdxiguastatic.com": [
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,modelscope.cn": [
@@ -3353,6 +3374,9 @@
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,trefis.com": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,meshplay.net": [
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,oaistatsig.com": [
@@ -7064,6 +7088,9 @@
       "streaming.yaml"
     ],
     "DOMAIN-SUFFIX,crunchyroll.com": [
+      "streaming.yaml"
+    ],
+    "DOMAIN-SUFFIX,iyf.tv": [
       "streaming.yaml"
     ],
     "DOMAIN-SUFFIX,spotify.com": [
