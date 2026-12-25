@@ -1,5 +1,20 @@
 # 更新记录
 
+## 2026-12-25 漏网之鱼归类：12-24 日志 2 条规则补录（自动化轮）
+
+- 数据来源：`log/clashx-meta-log/2026-12-24_09-15-38`（`clashx.log` / `clashx_core_24_09-15-57.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，4 文件；`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；源目录 12-24 前缀仅此一个文件夹，cp 前 `log/clashx-meta-log/` 为空、无同名目标无套娃；`diff -rq` 确认副本与源完全一致；今日 12-25 文件夹未处理）。同步准备：`git fetch` 发现 bot 提交 `63c0fda..e18a87e`（reject.yaml 自动合并 +373 行），`git pull --rebase` 快进后双向 `0  0`，工作区仅 `config.yaml` 未跟踪；skip-list 无 `manual` 项，`issues-domain.md` 0 项，三处一致。
+- 提取量：候选 20 个（`match Match` 7 / `oc-cn-domain` 13）；主域归并 16 个；公网裸 IP 0；skip-list 命中 1（`example.com`）；manual 命中 0；伪域名 0、探针 0、私有 IP 0。
+- `check_coverage` 判定（16 主域）：covered 14 / uncovered 2（brand-anchor 14 条均 `nic.tv` 系既有精确主机 `whois.nic.*` / `rdap.nic.*` @ direct.yaml）。
+- 补录明细（2 条规则，1 文件）：
+  - **`direct.yaml`（+2，payload 609 → 611）**：
+    - 「国内 CDN / 图片」组追加 `DOMAIN-SUFFIX,jinyingimage.com`——`image.jinyingimage.com` ×1（`curl`，`oc-cn-domain`）。依据：DoH NS `vip7/vip8.alidns.com`（与 12-23 轮补录的 `hhmage.com` / `jisuimage.com` 同一 NS 族），且 12-23 轮实证 `hhmage.com` 根路径 TLS 证书 CN=`image.jinyingimage.com`（同文件同组先例，判据 2 兄弟域 + 同文件成组约定）；主域 DoH CNAME → `image.jinyingimage.com`；Verisign RDAP 注册商 GoDaddy.com, LLC、注册 2023-09-20、到期 2027-09-20 + 中文拼音图床名 → 国内图片资源域。
+    - 「域名查询 / RDAP（2026-11-28 漏网之鱼补录）」组追加 `DOMAIN,rdap.nic.tv`——`rdap.nic.tv` ×1（`curl`，`match Match`）。依据：`.tv` 注册局 RDAP 端点（Verisign 运营），**判据 1 同标签 TLD 变体**（库内已有 `rdap.nic.download` / `.me` / `.co` / `.tech` / `.fit` / `.ms` 与 `whois.nic.io` 等整族）；按同组既有做法用精确 `DOMAIN` 主机收录，不扩 `nic.tv` 主域后缀（避免误覆盖他人子域，判据 8）。
+- 未收录及原因：`nic.tv` 主域未扩——唯一命中即 `rdap.nic.tv`，已按精确 `DOMAIN` 主机收录（同组 `whois.nic.*` / `rdap.nic.*` 一律精确主机策略，判据 8）。
+- 整批跳过：covered 14 主域——微信系 6 域 `qlogo.cn`（`wx.qlogo.cn` ×85，`WeChat` ×82 + `WeChatAppEx Helper` ×3，见 `wechat.yaml:10`）、`qpic.cn`（`mmbiz.qpic.cn` ×19，见 `wechat.yaml:11`）、`weixinbridge.com`（`cube.weixinbridge.com` ×3，见 `wechat.yaml:12`）、`wechat.com`（`mmhead.c2c.wechat.com` ×2，见 `wechat.yaml:5`）、`weixin.com`（`shortcloud.weixin.com` ×2，见 `wechat.yaml:4`）、`servicewechat.com`（主域 ×1，见 `wechat.yaml:6`）——均为 `oc-cn-domain` 命中，规则集先于本地 yaml 匹配属预期；`moduzytupian.com`、`hhmage.com`、`jisuimage.com`、`usergrowth.com.cn`、`bdxiguastatic.com`、`huaban.com`（见 `direct.yaml:660/663/666/766/830/118`）——六者均系 12-23 轮补录规则已到位，本轮为同批日志回放；`iyf.tv`（见 `streaming.yaml:43`）、`meshplay.net`（见 `proxy.yaml:98`）——12-23 轮补录已到位；skip-list 命中 `example.com` ×1（`curl`，IANA 保留测试域名）。
+- 待人工确认：无新增（`issues-domain.md` 维持 0 项，skip-list `manual` / `skip` 新增均 0，本轮无新裁决项，AGENTS.md 清单无需同步）。
+- 自检结果：`find_duplicates.py` 扫描 20 文件，文件内重复 0；跨文件重复 1 条 `DOMAIN-SUFFIX,ibkr.com.cn`（`direct.yaml` + `ibkr.yaml`）——**非本轮引入**，系 2026-12-03 `.cn` 域名并入 `direct.yaml` 的迁移遗留基线（12-09 起连续记录），按 skill 第 9 节保留待交互式会话定案；`yaml.safe_load` 校验 `direct.yaml`（payload 611）通过；`check_coverage` 复跑确认 `jinyingimage.com` / `rdap.nic.tv` 均 COVERED（covered 2 / uncovered 0，`nic.tv` 主域按设计未扩）。
+- Git：main 提交（`direct.yaml` + `scripts/find-duplicates/duplicates.json` + `changelog.md` + `.agents/memory/2026-12-25.md`；`DUPLICATES.md` 内容未变故未入库）→ push → 校验 `0  0`。
+
 ## 2026-12-24 漏网之鱼归类：12-23 日志 9 条规则补录（自动化轮）
 
 - 数据来源：`log/clashx-meta-log/2026-12-23_08-15-17`（`clashx.log` / `clashx_core_23_08-15-41.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，4 文件；`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；源目录 12-23 前缀仅此一个文件夹，cp 前 `log/clashx-meta-log/` 为空、无同名目标无套娃；`diff -rq` 确认副本与源目录完全一致；今日 12-24 文件夹未处理）。同步准备：`git fetch` 发现 bot 提交 `f82eb2b..4bc03d5`（reject.yaml 自动合并 +386 行），`git pull --rebase` 快进后双向 `0  0`，工作区仅 `config.yaml` 未跟踪；skip-list 无 `manual` 项，`issues-domain.md` 0 项，三处一致。

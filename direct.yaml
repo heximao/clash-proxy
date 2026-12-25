@@ -404,6 +404,8 @@ payload:
   - DOMAIN,rdap.nic.co
 # 2026-12-18 漏网之鱼补录：rdap.nic.tech ×1（进程 curl），.tech 注册局 RDAP 端点（判据 1 同标签 TLD 变体，同族已有 rdap.nic.download/.me/.co/.fit/.ms）
   - DOMAIN,rdap.nic.tech
+# 2026-12-25 漏网之鱼补录：rdap.nic.tv ×1（进程 curl），.tv 注册局 RDAP 端点（判据 1 同标签 TLD 变体，同族已有 rdap.nic.download/.me/.co/.tech/.fit/.ms）
+  - DOMAIN,rdap.nic.tv
 
 # === 东方财富 / 东方财富证券（2026-10-23 漏网之鱼补录）===
 # 2026-12-14 补录 dftzj.com：a1/a2/emcharts.dftzj.com ×14（firefox，oc-cn-domain）；
@@ -664,6 +666,10 @@ payload:
 # 2026-12-23 漏网之鱼补录：moduzytupian.com 图片资源域（tu.moduzytupian.com ×2，firefox；中文拼音域名，
 # 子域为 aaPanel 默认页「Site is created successfully!」，CNAME → jxzykbgwebr.com CDN → 国内图片资源域）
   - DOMAIN-SUFFIX,moduzytupian.com
+# 2026-12-25 漏网之鱼补录：jinyingimage.com 图片 CDN（image.jinyingimage.com ×1，curl，oc-cn-domain；
+# DoH NS vip7/vip8.alidns.com 与 hhmage.com / jisuimage.com 同族，且 12-23 轮实证 hhmage.com 根路径
+# TLS 证书 CN=image.jinyingimage.com；Verisign RDAP 注册商 GoDaddy、注册 2023-09-20 → 国内图片资源域）
+  - DOMAIN-SUFFIX,jinyingimage.com
 
 # === 开发者工具 / 网络查询 ===
   - DOMAIN-SUFFIX,dcloud.net.cn

@@ -1260,6 +1260,9 @@
     "DOMAIN,rdap.nic.tech": [
       "direct.yaml"
     ],
+    "DOMAIN,rdap.nic.tv": [
+      "direct.yaml"
+    ],
     "DOMAIN-SUFFIX,eastmoney.com": [
       "direct.yaml"
     ],
@@ -1636,6 +1639,9 @@
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,moduzytupian.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,jinyingimage.com": [
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,dcloud.net.cn": [
