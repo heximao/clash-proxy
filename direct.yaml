@@ -368,6 +368,28 @@ payload:
   - DOMAIN-SUFFIX,jdpay.com
   - DOMAIN-SUFFIX,300hu.com
   - DOMAIN-SUFFIX,jddebug.com
+# 2026-12-26 漏网之鱼补录：京东系 16 域（均 firefox 12:11:35 同会话 sso.* ×3 + dc.3.cn 等，
+#   全部 oc-cn-domain 命中；DoH NS 实证京东自有 DNS ns1-5.jd.com / jdcache.com / jdgslb.com，
+#   3.cn 首页 302 → www.jd.com 实证京东短域名）：3.cn（dc./jstatic./cds.3.cn，京东静态资源短域）、
+#   7fresh.com（七鲜）、healthjd.com / jdh.com / jingdonghealth.cn（京东健康）、jddj.com（京东到家）、
+#   jdl.com（京东物流）、jhscm.com（京东供应链）、jingxi.com（京喜）、jdcloud.com / jdcloud-oss.com（京东云）、
+#   vipmro.com（京东工业品）、yiyaojd.com（京东大药房）、jd.hk（京东香港）、jingdong.com（京东官网）、jkcsjd.com
+  - DOMAIN-SUFFIX,3.cn
+  - DOMAIN-SUFFIX,7fresh.com
+  - DOMAIN-SUFFIX,healthjd.com
+  - DOMAIN-SUFFIX,jd.hk
+  - DOMAIN-SUFFIX,jdcloud.com
+  - DOMAIN-SUFFIX,jdcloud-oss.com
+  - DOMAIN-SUFFIX,jddj.com
+  - DOMAIN-SUFFIX,jdh.com
+  - DOMAIN-SUFFIX,jdl.com
+  - DOMAIN-SUFFIX,jhscm.com
+  - DOMAIN-SUFFIX,jingdong.com
+  - DOMAIN-SUFFIX,jingdonghealth.cn
+  - DOMAIN-SUFFIX,jingxi.com
+  - DOMAIN-SUFFIX,jkcsjd.com
+  - DOMAIN-SUFFIX,vipmro.com
+  - DOMAIN-SUFFIX,yiyaojd.com
 
 # === 国内平台 / CDN 杂项（2026-10-22 漏网之鱼补录）===
   - DOMAIN-SUFFIX,oceanengine.com

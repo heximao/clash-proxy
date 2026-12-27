@@ -1191,6 +1191,54 @@
     "DOMAIN-SUFFIX,jddebug.com": [
       "direct.yaml"
     ],
+    "DOMAIN-SUFFIX,3.cn": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,7fresh.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,healthjd.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,jd.hk": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,jdcloud.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,jdcloud-oss.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,jddj.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,jdh.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,jdl.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,jhscm.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,jingdong.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,jingdonghealth.cn": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,jingxi.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,jkcsjd.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,vipmro.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,yiyaojd.com": [
+      "direct.yaml"
+    ],
     "DOMAIN-SUFFIX,oceanengine.com": [
       "direct.yaml"
     ],
