@@ -6931,6 +6931,9 @@
     "DOMAIN,ghost.io": [
       "proxy.yaml"
     ],
+    "DOMAIN-SUFFIX,openh264.org": [
+      "proxy.yaml"
+    ],
     "DOMAIN-SUFFIX,redd.it": [
       "social.yaml"
     ],

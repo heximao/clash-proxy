@@ -1625,3 +1625,12 @@ payload:
 #   ghost.io 跳转至 ghost.org（同源 Curl 实证），ghost.io 为 PSL 私有后缀不扩主域，按精确主机收录。
   - DOMAIN-SUFFIX,ghost.org
   - DOMAIN,ghost.io
+
+# === 海外站点 / 服务（2026-12-27 漏网之鱼补录）===
+# openh264.org：Cisco OpenH264 开源 H.264 编解码器项目官方域，ciscobinary.openh264.org 为二进制分发 CDN
+#   （×1，firefox，09:38:39，match Match；与 mozilla.org 更新请求同批，系 Firefox 下载 OpenH264 插件）。
+#   依据：RDAP rdap.publicinterestregistry.org 注册商 Amazon Registrar, Inc.（handle 468）、注册 2013-10-19
+#   + NS 四段 awsdns；DoH ciscobinary 子域 CNAME → d156sk07toobyl.cloudfront.net（AWS CloudFront），
+#   根路径 S3 AccessDenied、二进制路径 /openh264-2.6.0-win64.dll.bz2 返回 200（AmazonS3 452KB）；
+#   无国内实证 → 按 2026-10-28 裁定海外杂项归 proxy.yaml（同类先例 avacdn.net AWS S3/CloudFront 静态 CDN）。
+  - DOMAIN-SUFFIX,openh264.org

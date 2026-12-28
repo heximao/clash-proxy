@@ -1,5 +1,18 @@
 # 更新记录
 
+## 2026-12-28 漏网之鱼归类：12-27 日志 1 条规则补录（自动化轮）
+
+- 数据来源：`log/clashx-meta-log/2026-12-27_09-32-40`（`clashx.log` / `clashx_core_27_09-32-55.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，4 文件；`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；源目录 12-27 前缀仅此一个文件夹，cp 前 `log/clashx-meta-log/` 为空、无同名目标无套娃；`diff -rq` 确认副本与源完全一致；今日 12-28 文件夹未处理）。同步准备：`git fetch` 发现 bot 提交 `7f4abc1..fe35a88`（reject.yaml 自动合并 +395 行），`git pull --rebase` 快进后双向 `0  0`，工作区仅 `config.yaml` 未跟踪；skip-list 无 `manual` 项，`issues-domain.md` 0 项，三处一致。
+- 提取量：候选 9 个（`match Match` 1 / `oc-cn-domain` 8），合计 141 次命中；主域归并 8 个；公网裸 IP 0；skip-list 命中 0；manual 命中 0；伪域名 0、探针 0、私有 IP 0。
+- `check_coverage` 判定（8 主域）：covered 7 / uncovered 1（brand-anchor 0）。
+- 补录明细（1 条规则，1 文件）：
+  - **`proxy.yaml`（+1，payload 1212 → 1213）**：新组「海外站点 / 服务（2026-12-27 漏网之鱼补录）」追加 `DOMAIN-SUFFIX,openh264.org`——`ciscobinary.openh264.org` ×1（`firefox`，09:38:39，`match Match`，与 mozilla.org 更新请求同批，系 Firefox 下载 OpenH264 插件）。依据：Cisco OpenH264 开源 H.264 编解码器项目官方域；RDAP `rdap.publicinterestregistry.org` 注册商 Amazon Registrar, Inc.（handle 468）、注册 2013-10-19 + NS 四段 awsdns；DoH `ciscobinary` 子域 CNAME → `d156sk07toobyl.cloudfront.net`（AWS CloudFront），根路径 S3 AccessDenied、二进制路径 `/openh264-2.6.0-win64.dll.bz2` 返回 200；无国内实证 → 按 2026-10-28 裁定海外杂项归 `proxy.yaml`（同类先例 `avacdn.net` AWS S3/CloudFront 静态 CDN）。
+- 未收录及原因：无。无主端点 0、广告/追踪 0、伪域名/探针 0、公网裸 IP 0。
+- 整批跳过：covered 7 主域——微信系 6 域 `qlogo.cn`（`wx.qlogo.cn` ×100 + `thirdwx.qlogo.cn` ×1 = 101，`WeChat` ×91 / `WeChatAppEx Helper` ×9 / `firefox` ×1，见 `wechat.yaml:10`）、`qpic.cn`（`mmbiz.qpic.cn` ×21，`WeChatAppEx Helper` ×11 / `WeChat` ×10，见 `wechat.yaml:11`）、`weixin.com`（`shortcloud.weixin.com` ×11，见 `wechat.yaml:4`）、`weixinbridge.com`（`cube.weixinbridge.com` ×4，见 `wechat.yaml:12`）、`wechatpay.cn`（`short.snspay.wechatpay.cn` ×2，见 `wechat.yaml:15`）、`servicewechat.com`（主域 ×1，见 `wechat.yaml:6`）——均 `oc-cn-domain` 命中，规则集先于本地 yaml 匹配属预期；`3.cn`（`3.cn` ×1，`curl`，见 `direct.yaml:377`，12-27 轮京东组已补录）。
+- 待人工确认：无新增（`issues-domain.md` 维持 0 项，skip-list `manual` / `skip` 新增均 0，本轮无新裁决项，AGENTS.md 清单无需同步）。
+- 自检结果：`find_duplicates.py` 扫描 20 文件，文件内重复 0；跨文件重复 1 条 `DOMAIN-SUFFIX,ibkr.com.cn`（`direct.yaml` + `ibkr.yaml`）——**非本轮引入**，系 2026-12-03 `.cn` 域名并入 `direct.yaml` 的迁移遗留基线（12-09 起连续记录），按 skill 第 9 节保留待交互式会话定案；`yaml.safe_load` 校验 `proxy.yaml`（payload 1213）通过；`check_coverage` 复跑确认 `openh264.org` 已 COVERED（covered 1 / uncovered 0）。
+- Git：main 提交（`proxy.yaml` + `scripts/find-duplicates/duplicates.json` + `changelog.md` + `.agents/memory/2026-12-28.md`；`DUPLICATES.md` 内容未变故未入库）→ push → 校验 `0  0`。
+
 ## 2026-12-27 漏网之鱼归类：12-26 日志 16 条规则补录（自动化轮）
 
 - 数据来源：`log/clashx-meta-log/2026-12-26_09-25-07`（`clashx.log` / `clashx_core_26_09-25-22.log` / `clashx_core_26_18-39-26.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，5 文件；`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；源目录 12-26 前缀仅此一个文件夹，cp 前 `log/clashx-meta-log/` 为空、无同名目标无套娃；`diff -rq` 确认副本与源完全一致；今日 12-27 文件夹未处理）。同步准备：`git fetch` 发现 bot 提交 `514924f..c328a46`（两条 reject.yaml 自动合并提交，合计 +769 行），`git pull --rebase` 快进后双向 `0  0`，工作区仅 `config.yaml` 未跟踪；skip-list 无 `manual` 项，`issues-domain.md` 0 项，三处一致。
