@@ -116,6 +116,9 @@ payload:
 # 2026-12-23 漏网之鱼补录：huaban.com 花瓣网（huaban.com ×2，firefox，oc-cn-domain；RDAP 注册商
 # Alibaba Cloud Computing (Beijing)、注册 2003-08-22，DoH NS vip3/vip4.alidns.com → 国内图片社区）
   - DOMAIN-SUFFIX,huaban.com
+# 2026-12-28 漏网之鱼补录：deli-tools.com 得力工具官网（www.deli-tools.com ×2，oc-cn-domain，14:15；
+# 首页 200 title「得力工具官网」，DoH NS dns19/dns20.hichina.com 国内解析）→ 国内站点
+  - DOMAIN-SUFFIX,deli-tools.com
 
 # === CDN / 证书 / DNS（原「腾讯云-香港」组，2026-10-28 拆分）===
   - DOMAIN-SUFFIX,akadns.net
@@ -221,6 +224,12 @@ payload:
   - DOMAIN-SUFFIX,vmc.digicert.com
   - DOMAIN-SUFFIX,crt.r2m02.amazontrust.com
   - DOMAIN-SUFFIX,crt.rootg2.amazontrust.com
+# 2026-12-28 漏网之鱼补录：amazontrust 两个 CRL 端点 crt.r2m04 / crt.rootca1（trustd，×1+1，12:34，match Match）
+# 与 GoDaddy/Starfield CRL 端点 x.ss2.us（trustd，×1；DoH CNAME → sfcrl.godaddy.com.akadns.net，RDAP 注册商
+# GoDaddy.com, LLC 注册 2015-04-16），判据 8 精确证书端点，与同组 crt.r2m02 / crt.rootg2 同类，不扩主域
+  - DOMAIN-SUFFIX,crt.r2m04.amazontrust.com
+  - DOMAIN-SUFFIX,crt.rootca1.amazontrust.com
+  - DOMAIN-SUFFIX,x.ss2.us
 
 # === 漏网之鱼（2026-06-26 补录）占位图 CDN ===
   - DOMAIN-SUFFIX,picsum.photos
@@ -533,6 +542,9 @@ payload:
   - DOMAIN-SUFFIX,pake.run
   - DOMAIN-SUFFIX,navi-lang.org
   - DOMAIN-SUFFIX,libuv.org
+# 2026-12-28 漏网之鱼补录：kernel.org = Linux Kernel Archives 官方站（cdn.kernel.org ×2，curl，19:22，match Match；
+# 首页 200 title「The Linux Kernel Archives」），与同组 ffmpeg / videolan / postgresql / f-droid 同类开源资源站
+  - DOMAIN-SUFFIX,kernel.org
 
 # === Airbnb 中国站（2026-11-25 漏网之鱼补录）===
 # airbnb.cn / f02aa.airbnb.cn 命中 oc-cn-domain（国内可达），.cn 域名归 direct
@@ -954,6 +966,10 @@ payload:
 # WeChatAppEx Helper，oc-cn-domain；RDAP 注册商 DNSPod + NS ns3/ns4.dnsv5.com，子域格式与腾讯云 IM
 # 官方文档「${SDKAppID}w4c.my-imcloud.com」一致）
   - DOMAIN-SUFFIX,my-imcloud.com
+# 2026-12-28 漏网之鱼补录：cloud.tencent.com.cn（×1，curl，18:26，oc-cn-domain；DoH CNAME cloud.tencentcs.cn
+#   → eo.dnse5.com + 首页 200 title「腾讯云 产业智变·云启未来 - 腾讯」）——判据 1 同标签 .cn 变体
+#   （库内 cloud.tencent.com）+ 判据 6 精确子域不扩 tencent.com.cn 主域
+  - DOMAIN-SUFFIX,cloud.tencent.com.cn
 # === 腾讯主域 / CodeBuddy（2026-10-04 漏网之鱼补录）===
   - DOMAIN-SUFFIX,codebuddy.cn
   - DOMAIN-SUFFIX,ardot.tencent.com
@@ -1033,3 +1049,12 @@ payload:
 # 判据 2 同厂商兄弟域；.cn 按用户裁定归直连）
   - DOMAIN-SUFFIX,grn.cn
   - DOMAIN-SUFFIX,grnvip.cn
+
+# === 安恒信息 / DBAPPSecurity（2026-12-28 漏网之鱼补录）===
+# dbappsecurity.com.cn：安恒信息官网（tapi.dbappsecurity.com.cn ×1，oc-cn-domain，14:15；DoH NS ns3/ns4.dnsv4.com；
+#   首页 200 title「安恒信息-数字安全和数据要素领军企业」），.cn 按用户 2026-10-22 裁定归 direct.yaml。
+# websaas.cn：安恒信息 SaaS 网站安全 / WAF 平台域（custompages. ×3 + error. ×1，oc-cn-domain，14:15；DoH CNAME
+#   华为云 cdnhwc1.com，TLS 证书 O=杭州安恒信息技术股份有限公司 CN=*.websaas.cn，error 子域响应头
+#   server: DbAppWAF-Cache）——判据 2 同厂商兄弟域，与 dbappsecurity.com.cn 同归本组。
+  - DOMAIN-SUFFIX,dbappsecurity.com.cn
+  - DOMAIN-SUFFIX,websaas.cn

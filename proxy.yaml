@@ -1634,3 +1634,9 @@ payload:
 #   根路径 S3 AccessDenied、二进制路径 /openh264-2.6.0-win64.dll.bz2 返回 200（AmazonS3 452KB）；
 #   无国内实证 → 按 2026-10-28 裁定海外杂项归 proxy.yaml（同类先例 avacdn.net AWS S3/CloudFront 静态 CDN）。
   - DOMAIN-SUFFIX,openh264.org
+
+# === 海外站点 / 服务（2026-12-28 漏网之鱼补录）===
+# macvendors.com：MAC 地址厂商查询工具与公开 API（api.macvendors.com ×2，curl，16:14 / 16:16，match Match；
+#   首页 200 title「MAC Address Lookup Tool & Vendor Finder | MACVendors.com」；DoH NS ian/kiki.ns.cloudflare.com，
+#   无国内实证 → 按 2026-10-28 裁定海外杂项归 proxy.yaml）
+  - DOMAIN-SUFFIX,macvendors.com

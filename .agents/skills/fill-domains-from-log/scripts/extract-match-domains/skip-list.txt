@@ -197,3 +197,6 @@ roiplusad.com skip:广告/追踪类（adx.roiplusad.com ADX 广告交易平台�
 
 # --- 2026-12-22 automation 轮新裁决（12-21 日志）---
 veritaresources.com skip:无主端点（Key-Systems 注册 2026-07-28 + Cloudflare NS sergi/zoe + RDAP 无注册人实体 + 首页仅 <title>Verita Resources</title> 居中占位页（无内容，仅 favicon）+ 仅 firefox 无产品指向，2 次命中），同 proigor/antpeak 特征，不归类
+
+# --- 2026-12-29 automation 轮新裁决（12-28 日志）---
+flffetre.net skip:无主端点（Squarespace Domains II LLC 注册 2026-08-20 + Google Cloud DNS ns-cloud-b1-4.googledomains.com + 首页 HTTP/HTTPS 均 404 openresty 无内容 + wayback 无快照 + urlscan 仅 2 请求 750 字节 + 仅 firefox 无产品指向，3 次命中），同 proigor/veritaresources 特征，不归类

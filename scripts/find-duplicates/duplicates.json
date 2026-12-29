@@ -684,6 +684,9 @@
     "DOMAIN-SUFFIX,huaban.com": [
       "direct.yaml"
     ],
+    "DOMAIN-SUFFIX,deli-tools.com": [
+      "direct.yaml"
+    ],
     "DOMAIN-SUFFIX,akadns.net": [
       "direct.yaml"
     ],
@@ -949,6 +952,15 @@
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,crt.rootg2.amazontrust.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,crt.r2m04.amazontrust.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,crt.rootca1.amazontrust.com": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,x.ss2.us": [
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,picsum.photos": [
@@ -1471,6 +1483,9 @@
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,libuv.org": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,kernel.org": [
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,airbnb.cn": [
@@ -2211,6 +2226,9 @@
     "DOMAIN-SUFFIX,my-imcloud.com": [
       "direct.yaml"
     ],
+    "DOMAIN-SUFFIX,cloud.tencent.com.cn": [
+      "direct.yaml"
+    ],
     "DOMAIN-SUFFIX,codebuddy.cn": [
       "direct.yaml"
     ],
@@ -2315,6 +2333,12 @@
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,grnvip.cn": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,dbappsecurity.com.cn": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,websaas.cn": [
       "direct.yaml"
     ],
     "DOMAIN-SUFFIX,firefox.com": [
@@ -6932,6 +6956,9 @@
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,openh264.org": [
+      "proxy.yaml"
+    ],
+    "DOMAIN-SUFFIX,macvendors.com": [
       "proxy.yaml"
     ],
     "DOMAIN-SUFFIX,redd.it": [
