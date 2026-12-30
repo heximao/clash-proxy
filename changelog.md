@@ -1,5 +1,20 @@
 # 更新记录
 
+## 2026-12-30 漏网之鱼归类：12-29 日志 2 条 RDAP / 查询端点补录（自动化轮）
+
+- 数据来源：`log/clashx-meta-log/2026-12-29_08-44-28`（`clashx.log` / `clashx_core_29_08-44-40.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，4 文件；`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；源目录 12-29 前缀仅此一个文件夹，cp 前 `log/clashx-meta-log/` 为空、无同名目标无套娃；今日 12-30 文件夹未处理）。同步准备：`git fetch` 发现 bot 提交 `f8e9ad5..e297aed`（reject.yaml 自动合并 +3777 行），`git pull --rebase` 快进后双向 `0  0`，工作区仅 `config.yaml` 未跟踪；skip-list 无 `manual` 项，`issues-domain.md` 0 项，三处一致。
+- 提取量：候选 26 个（`match Match` 11 / `oc-cn-domain` 15），合计 163 次命中（mm 17 / oc 146）；主域归并 20 个；公网裸 IP 0；skip-list 命中 1（`flffetre.net` ×5）；`manual` 命中 0；伪域名 0、探针 0、私有 IP 0。
+- `check_coverage` 判定（20 主域）：covered 14 / uncovered 6（brand-anchor 30 条）；26 个实际主机复跑得 covered 24 / uncovered 2 → 本轮真缺口仅 2 个主机。
+- 补录明细（2 条规则，1 文件）：
+  - **`direct.yaml`（+2，payload 635 → 637）**：既有组「域名查询 / RDAP（2026-11-28 漏网之鱼补录）」追加：
+    - `DOMAIN,rdap.nic.us`——`rdap.nic.us` ×2（`curl`，`match Match`）。依据：**判据 1 同标签 TLD 变体**（同族 `rdap.nic.download` / `.me` / `.co` / `.tech` / `.tv` / `.fit` / `.ms` 与 `whois.nic.us` 均已落库），.us 注册局 RDAP 端点（NeuStar 运营）；AGENTS.md「agent 自用查询端点 → direct.yaml 域名查询/RDAP 组」已裁决。按同组既有做法用精确 `DOMAIN` 主机收录，不扩 `nic.us` 主域（判据 8，避免误覆盖他人 `*.nic.us` 子域）。
+    - `DOMAIN-SUFFIX,urlscan.io`——`urlscan.io` ×2（`curl`，`match Match`）。依据：AGENTS.md 已裁决 agent 自用查询端点归本组（同组先例 `rdap.org` @ :247、`verisign.com` @ :253、`crt.sh` @ :254）；历轮归属判定多次以 urlscan 抓取结果为实证来源，可直连。
+- 未收录及原因（判据 8 精确主机已覆盖，主域不扩）：`ss2.us`（唯一命中 `x.ss2.us` ×2，`curl`，已由 direct.yaml:232 `DOMAIN-SUFFIX,x.ss2.us` 覆盖，12-28 轮补录）；`ccwu.cc`（唯一命中 `go.cfapi.ccwu.cc` ×1，已由 proxy.yaml:129 覆盖，12-27 轮已裁定不扩）；`tencent.com.cn`（唯一命中 `cloud.tencent.com.cn` ×1，已由 direct.yaml:972 覆盖）；`workers.dev`（PSL 公共后缀，唯一命中 `rapid-disk-29c72222.he-ximao.workers.dev` ×1，已由 proxy.yaml:328 `DOMAIN-SUFFIX,he-ximao.workers.dev` 覆盖）。
+- 整批跳过：covered 14 主域——微信系 6 域 `qlogo.cn`（`wx.qlogo.cn` ×91，`WeChat` ×86 / `WeChatAppEx Helper` ×5，见 wechat.yaml:10）、`qpic.cn`（`mmbiz.qpic.cn` ×22 + `mmecoa.qpic.cn` ×5 + `wxpay.qpic.cn` ×1 = 28，见 wechat.yaml:11）、`weixin.com`（`shortcloud.weixin.com` ×6，见 wechat.yaml:4）、`weixinbridge.com`（`cube.weixinbridge.com` ×3，见 wechat.yaml:12）、`wechat.com`（`mmhead.c2c.wechat.com` ×2，见 wechat.yaml:5）、`servicewechat.com`（主域 ×1 + `res.servicewechat.com` ×1，见 wechat.yaml:6）——均 `oc-cn-domain` 命中，规则集先于本地 yaml 匹配属预期；`websaas.cn`（`www.` ×7 + `custompages.` ×1 + `error.` ×1 = 9，见 direct.yaml:1060）与 `dbappsecurity.com.cn`（`www.` ×1，见 direct.yaml:1059）——12-28 轮安恒信息组补录已到位；`deli-tools.com`（`www.deli-tools.com` ×3，见 direct.yaml:121）、`kernel.org`（`cdn.kernel.org` ×2，见 direct.yaml:547）、`macvendors.com`（`api.macvendors.com` ×3 + 主域 ×1，见 proxy.yaml:1642）——三者 12-28 轮补录；`smjcdh.top`（`sub-1.` ×2，见 proxy.yaml:61）、`githubusercontent.com`（`gist.` ×1，见 github.yaml:4）、`smallstrawberry.com`（`sub1.` ×1，见 direct.yaml:8）——三者 12-27 轮已跳过；skip-list 命中 `flffetre.net` ×5（`curl`，无主端点，12-29 轮定案 `skip`）。
+- 待人工确认：无新增（`issues-domain.md` 维持 0 项，skip-list `manual` / `skip` 新增均 0，本轮无新裁决项，AGENTS.md 清单无需同步）。
+- 自检结果：`find_duplicates.py` 扫描 20 文件，文件内重复 0；跨文件重复 1 条 `DOMAIN-SUFFIX,ibkr.com.cn`（`direct.yaml` + `ibkr.yaml`）——**非本轮引入**，系 2026-12-03 `.cn` 域名并入 `direct.yaml` 的迁移遗留基线（12-09 起连续记录），按 skill 第 9 节保留待交互式会话定案；`yaml.safe_load` 校验 `direct.yaml`（payload 637）通过；`check_coverage` 复跑确认 `rdap.nic.us` / `urlscan.io` 均 COVERED（covered 2 / uncovered 0）。
+- Git：main 提交（`direct.yaml` + `scripts/find-duplicates/duplicates.json` + `changelog.md` + `.agents/memory/2026-12-30.md`；`DUPLICATES.md` 内容未变故未入库）→ push → 校验 `0  0`。
+
 ## 2026-12-29 漏网之鱼归类：12-28 日志 9 条规则补录 + 1 无主端点裁决（自动化轮）
 
 - 数据来源：`log/clashx-meta-log/2026-12-28_08-33-56`（`clashx.log` / `clashx_core_28_08-34-06.log` / `clashx_core_28_18-02-27.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，5 文件；`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；源目录 12-28 前缀仅此一个文件夹，cp 前 `log/clashx-meta-log/` 为空、无同名目标无套娃；`diff -rq` 确认副本与源完全一致；今日 12-29 文件夹未处理）。同步准备：`git fetch` 发现 bot 提交 `8705978..8bd2c16`（reject.yaml 自动合并 +412 行），`git pull --rebase` 快进后双向 `0  0`，工作区仅 `config.yaml` 未跟踪；skip-list 无 `manual` 项，`issues-domain.md` 0 项，三处一致。

@@ -1323,6 +1323,12 @@
     "DOMAIN,rdap.nic.tv": [
       "direct.yaml"
     ],
+    "DOMAIN,rdap.nic.us": [
+      "direct.yaml"
+    ],
+    "DOMAIN-SUFFIX,urlscan.io": [
+      "direct.yaml"
+    ],
     "DOMAIN-SUFFIX,eastmoney.com": [
       "direct.yaml"
     ],

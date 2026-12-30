@@ -437,6 +437,11 @@ payload:
   - DOMAIN,rdap.nic.tech
 # 2026-12-25 漏网之鱼补录：rdap.nic.tv ×1（进程 curl），.tv 注册局 RDAP 端点（判据 1 同标签 TLD 变体，同族已有 rdap.nic.download/.me/.co/.tech/.fit/.ms）
   - DOMAIN,rdap.nic.tv
+# 2026-12-29 漏网之鱼补录：rdap.nic.us ×2（进程 curl），.us 注册局 RDAP 端点（判据 1 同标签 TLD 变体，
+# 同族已有 rdap.nic.download/.me/.co/.tech/.tv/.fit/.ms 与 whois.nic.us）；
+# urlscan.io ×2（进程 curl），agent 自用 urlscan 查询端点（AGENTS.md：自用查询端点归本组，同 rdap.org / crt.sh 先例）
+  - DOMAIN,rdap.nic.us
+  - DOMAIN-SUFFIX,urlscan.io
 
 # === 东方财富 / 东方财富证券（2026-10-23 漏网之鱼补录）===
 # 2026-12-14 补录 dftzj.com：a1/a2/emcharts.dftzj.com ×14（firefox，oc-cn-domain）；
