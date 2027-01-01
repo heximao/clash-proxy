@@ -1,5 +1,18 @@
 # 更新记录
 
+## 2027-01-01 漏网之鱼归类：12-31 日志 1 条网易易盾域补录（自动化轮）
+
+- 数据来源：`log/clashx-meta-log/2026-12-31_12-31-55`（`clashx.log` / `clashx_core_31_12-32-08.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，4 文件；`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；源目录 12-31 前缀仅此一个文件夹，cp 前 `log/clashx-meta-log/` 为空、无同名目标无套娃；`diff -rq` 确认副本与源完全一致；今日 2027-01-01 文件夹未处理）。同步准备：`git fetch` 发现 bot 提交 `6d0de32..f721204`（reject.yaml 自动合并 +306 行），`git pull --rebase` 快进后双向 `0  0`，工作区仅 `config.yaml` 未跟踪；skip-list 无 `manual` 项，`issues-domain.md` 0 项，三处一致。
+- 提取量：候选 10 个（`match Match` 0 / `oc-cn-domain` 10），合计 131 次命中；主域归并 8 个；公网裸 IP 0；skip-list 命中 0；`manual` 命中 0；伪域名 0、探针 0、私有 IP 0。本轮无 `match Match` 类别，全部为微信系 / 网易系 `oc-cn-domain` 命中。
+- `check_coverage` 判定（8 主域）：covered 7 / uncovered 1（`163.com`，附 4 条 BRAND-ANCHOR 均系同主域子域）。
+- 补录明细（1 条规则，1 文件）：
+  - **`direct.yaml`（+1，payload 637 → 638）**：既有组「网易门户 / CDN（2026-10-21 漏网之鱼补录）」追加 `DOMAIN-SUFFIX,dun.163.com`——`c.dun.163.com` ×2（`firefox`，`oc-cn-domain`）。依据：**判据 8**（既有 `DOMAIN,www.163.com` @ :938 / `DOMAIN-SUFFIX,api.iplay.163.com` @ :914 / `DOMAIN-SUFFIX,house.163.com` @ :943 精确规则均不覆盖 `c.dun.163.com`）+ **同组同族先例**（12-08 已按易盾域在该组收 `126.net`，注释明确「cstaticdun.126.net 为网易易盾验证码静态资源」；本轮 `c.dun.163.com` 为网易易盾验证码接口，同属 Yidun 服务）。按本组既有「精确子域、不铺厂商主域」约定只收 `dun.163.com` 子域，不加 `DOMAIN-SUFFIX,163.com`（与 `tencent.com` 同理，避免宽主域与其它文件子域分组语义冲突）。
+- 未收录及原因：无（除 covered 外无剩余候选，无无主端点、无广告追踪类）。
+- 整批跳过（covered 7 主域，共 129 次命中）：微信系 6 域——`qlogo.cn`（`wx.qlogo.cn` ×95，`WeChat` ×91 / `WeChatAppEx Helper` ×4，见 wechat.yaml:10）、`qpic.cn`（`mmbiz.qpic.cn` ×18 + `mmecoa.qpic.cn` ×4 + `wework.qpic.cn` ×1 = 23，见 wechat.yaml:11）、`weixin.com`（`shortcloud.weixin.com` ×4，见 wechat.yaml:4）、`wechat.com`（`mmhead.c2c.wechat.com` ×2，见 wechat.yaml:5）、`servicewechat.com`（`res.servicewechat.com` ×1，见 wechat.yaml:6）、`weixinbridge.com`（`cube.weixinbridge.com` ×1，见 wechat.yaml:12）；网易系 1 域——`126.net`（`cstaticdun.126.net` ×3，见 direct.yaml:947，12-08 已按易盾域收录）。均为 `oc-cn-domain` 命中、规则集先于本地 yaml 匹配属预期，不逐个处理。
+- 待人工确认：无新增（`issues-domain.md` 维持 0 项，skip-list `manual` / `skip` 新增均 0，本轮无新裁决项，AGENTS.md 清单无需同步）。
+- 自检结果：`find_duplicates.py` 扫描 20 文件，文件内重复 0；跨文件重复 1 条 `DOMAIN-SUFFIX,ibkr.com.cn`（`direct.yaml` + `ibkr.yaml`）——**非本轮引入**，系 2026-12-03 `.cn` 域名并入 `direct.yaml` 的迁移遗留基线（12-09 起连续记录，本轮未动：两文件路由分组归属未实证，擅自删行可能改变实际策略，留交互式会话定案）；`yaml.safe_load` 校验 `direct.yaml`（payload 638）通过；`check_coverage` 复跑确认 `dun.163.com` / `c.dun.163.com` 均 COVERED（covered 2 / uncovered 0）。
+- Git：main 提交（`direct.yaml` + `scripts/find-duplicates/duplicates.json` + `changelog.md` + `.agents/memory/2026-12-31.md`（上轮空轮遗留未跟踪）+ `.agents/memory/2027-01-01.md`；`DUPLICATES.md` 内容未变故未入库）→ push → 校验 `0  0`。
+
 ## 2026-12-30 漏网之鱼归类：12-29 日志 2 条 RDAP / 查询端点补录（自动化轮）
 
 - 数据来源：`log/clashx-meta-log/2026-12-29_08-44-28`（`clashx.log` / `clashx_core_29_08-44-40.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，4 文件；`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；源目录 12-29 前缀仅此一个文件夹，cp 前 `log/clashx-meta-log/` 为空、无同名目标无套娃；今日 12-30 文件夹未处理）。同步准备：`git fetch` 发现 bot 提交 `f8e9ad5..e297aed`（reject.yaml 自动合并 +3777 行），`git pull --rebase` 快进后双向 `0  0`，工作区仅 `config.yaml` 未跟踪；skip-list 无 `manual` 项，`issues-domain.md` 0 项，三处一致。

@@ -945,6 +945,9 @@ payload:
 # 2026-12-08 漏网之鱼补录（判据 2 同厂商兄弟域：同组已有 127.net，DoH NS ns1-8.nease.net / 166.com）：
 # 126.net 网易静态资源 / 易盾域（cstaticdun.126.net ×2 为网易易盾验证码静态资源）
   - DOMAIN-SUFFIX,126.net
+# 2027-01-01 漏网之鱼补录（判据 8：既有 www.163.com(DOMAIN) / api.iplay.163.com / house.163.com 精确规则不覆盖下列子域）：
+# c.dun.163.com ×2 网易易盾验证码接口（与上方 126.net 易盾静态资源同族，firefox 进程）
+  - DOMAIN-SUFFIX,dun.163.com
 
 # === QQ / 腾讯通用（2026-09-30 漏网之鱼补录）===
   - DOMAIN-SUFFIX,qq.com

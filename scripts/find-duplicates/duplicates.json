@@ -2181,6 +2181,9 @@
     "DOMAIN-SUFFIX,126.net": [
       "direct.yaml"
     ],
+    "DOMAIN-SUFFIX,dun.163.com": [
+      "direct.yaml"
+    ],
     "DOMAIN-SUFFIX,qq.com": [
       "direct.yaml"
     ],
