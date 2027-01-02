@@ -200,3 +200,6 @@ veritaresources.com skip:无主端点（Key-Systems 注册 2026-07-28 + Cloudfla
 
 # --- 2026-12-29 automation 轮新裁决（12-28 日志）---
 flffetre.net skip:无主端点（Squarespace Domains II LLC 注册 2026-08-20 + Google Cloud DNS ns-cloud-b1-4.googledomains.com + 首页 HTTP/HTTPS 均 404 openresty 无内容 + wayback 无快照 + urlscan 仅 2 请求 750 字节 + 仅 firefox 无产品指向，3 次命中），同 proigor/veritaresources 特征，不归类
+
+# --- 2027-01-02 automation 轮新裁决（2027-01-01 日志）---
+ascendeum.com skip:广告/追踪类（Ascendeum 广告技术咨询公司，首页 title「Ascendeum - Ad Tech Strategy Consulting」/ desc「digital advertising infrastructure」；hb-stockanalysis.ascendeum.com 为 header bidding 投放页、DoH CNAME → stockanalysis-66v.pages.dev（CF Pages），RDAP GoDaddy + AWS Route53 NS，Google Chrome for Testing Helper (Aperitif) 4 次命中无产品指向），整批不落盘

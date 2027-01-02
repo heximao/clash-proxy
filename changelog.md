@@ -1,5 +1,17 @@
 # 更新记录
 
+## 2027-01-02 漏网之鱼归类：01-01 日志 0 条补录（候选全部已覆盖 / 广告类不落盘，自动化轮）
+
+- 数据来源：`log/clashx-meta-log/2027-01-01_10-30-47`（`clashx.log` / `clashx_core_01_10-30-59.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，4 文件；`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；源目录 01-01 前缀仅此一个文件夹，cp 前 `log/clashx-meta-log/` 为空、无同名目标无套娃；今日 2027-01-02 文件夹未处理）。同步准备：本轮开头 `git fetch` 无新提交，双向 `0  0`，工作区仅 `config.yaml` 未跟踪；skip-list 无 `manual` 项，`issues-domain.md` 0 项，三处一致。
+- 提取量：候选 8 个（`match Match` 2 / `oc-cn-domain` 6），合计 231 次命中（mm 5 / oc 226）；主域归并 7 个；公网裸 IP 1（`1.1.1.1` ×1，`match Match`，无进程）；skip-list 命中 0（本轮裁决后复跑为 1，见下）；`manual` 命中 0；伪域名 0、探针 0、私有 IP 0。类别结构：微信系 `oc-cn-domain` 6 域占 226 次，`match Match` 仅 2 个主机（`hb-stockanalysis.ascendeum.com` ×4、`go.cfapi.ccwu.cc` ×1）。
+- `check_coverage` 判定（7 主域 + 1 裸 IP）：covered 6 / uncovered 2（brand-anchor 1 条）。7 个实际主机复跑得 covered 3 / uncovered 1 → 本轮**真缺口 0 个**，无新增规则。
+- 补录明细：无（0 条规则，0 文件）。7 个主域逐一落点如下，均无需补录。
+- 未收录及原因：`ccwu.cc`（BRAND-ANCHOR 唯一锚点 `go.cfapi.ccwu.cc` @ proxy.yaml:129）——**判据 8 精确主机 ≠ 主域**：唯一命中子域 `go.cfapi.ccwu.cc` ×1 已由该 `DOMAIN-SUFFIX` 精确规则覆盖（实际主机复跑 COVERED），主域不扩，维持 2026-11-12 / 12-27 / 12-28 历轮裁决，避免冗余宽覆盖；`ascendeum.com`（`hb-stockanalysis.ascendeum.com` ×4，`match Match`，无进程字段）——RDAP 查证 GoDaddy.com, LLC 注册 + AWS Route53 NS，首页 title「Ascendeum - Ad Tech Strategy Consulting」、desc「Plan, shape, and manage the mechanics of your digital advertising infrastructure」，DoH CNAME → `stockanalysis-66v.pages.dev`（Cloudflare Pages），`hb-` 前缀 + stockanalysis 页面为 header bidding 投放页，判为**广告/追踪类**，按 AGENTS.md「广告/追踪类整批不落盘」纪律只记录不判断（不落 yaml、不进 issues-domain.md），已追加 skip-list `skip`（2027-01-02 轮新裁决）。
+- 整批跳过（covered 5 主域 + 1 裸 IP，共 227 次命中）：微信系 5 域——`qlogo.cn`（`wx.qlogo.cn` ×158，`WeChat` ×151 / `WeChatAppEx Helper` ×7，见 wechat.yaml:10）、`qpic.cn`（`mmecoa.qpic.cn` ×34 + `mmbiz.qpic.cn` ×25（`WeChatAppEx Helper` ×13 / `WeChat` ×11 / `firefox` ×1）= 59，见 wechat.yaml:11）、`weixin.com`（`shortcloud.weixin.com` ×4，见 wechat.yaml:4）、`weixinbridge.com`（`cube.weixinbridge.com` ×4，见 wechat.yaml:12）、`servicewechat.com`（主域 ×1，见 wechat.yaml:6）；裸 IP `1.1.1.1` ×1（见 proxy.yaml:171 `IP-CIDR,1.1.1.1/32,no-resolve`）。均 `oc-cn-domain` 命中、规则集先于本地 yaml 匹配属预期，不逐个处理。
+- 待人工确认：无新增（`issues-domain.md` 维持 0 项，skip-list `manual` 新增 0、`skip` 新增 1（`ascendeum.com`）；AGENTS.md「已裁决结论」清单与新 `skip` 项的同步按受保护文件纪律延后至交互式会话第 0 节对齐检查）。
+- 自检结果：本轮无 yaml 编辑，仍执行 `find_duplicates.py`（扫描 20 文件）：文件内重复 0；跨文件重复 1 条 `DOMAIN-SUFFIX,ibkr.com.cn`（`direct.yaml` + `ibkr.yaml`）——**非本轮引入**，系 2026-12-03 `.cn` 域名并入 `direct.yaml` 的迁移遗留基线（12-09 起连续记录，留交互式会话定案），`DUPLICATES.md` / `duplicates.json` 内容未变故未入库；`check_coverage` 复跑确认 7 个实际主机 covered 3 / uncovered 1（唯一 uncovered 为广告类 `hb-stockanalysis.ascendeum.com`，已裁决不落盘）；skip-list 追加后重跑提取脚本，候选降为 7、`# skipped` 段正确收录 `ascendeum.com`。
+- Git：main 提交（`changelog.md` + `.agents/skills/fill-domains-from-log/scripts/extract-match-domains/skip-list.txt` + `.agents/memory/2027-01-02.md`）→ push → 校验 `0  0`（commit hash 回填顺延下轮）。
+
 ## 2027-01-01 漏网之鱼归类：12-31 日志 1 条网易易盾域补录（自动化轮）
 
 - 数据来源：`log/clashx-meta-log/2026-12-31_12-31-55`（`clashx.log` / `clashx_core_31_12-32-08.log` / `clashx_mihomo.log` / `clashx_mihomo_error.log`，4 文件；`cp -R` 自 `~/.config/clash.meta/logs` 只读复制，未 mv/rm 源目录；源目录 12-31 前缀仅此一个文件夹，cp 前 `log/clashx-meta-log/` 为空、无同名目标无套娃；`diff -rq` 确认副本与源完全一致；今日 2027-01-01 文件夹未处理）。同步准备：`git fetch` 发现 bot 提交 `6d0de32..f721204`（reject.yaml 自动合并 +306 行），`git pull --rebase` 快进后双向 `0  0`，工作区仅 `config.yaml` 未跟踪；skip-list 无 `manual` 项，`issues-domain.md` 0 项，三处一致。
